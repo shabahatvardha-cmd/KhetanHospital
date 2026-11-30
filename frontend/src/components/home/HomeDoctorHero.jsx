@@ -1,5 +1,6 @@
-import React, { useRef } from 'react';
+﻿import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import JointScene3D from './JointScene3D';
 import {
   ShieldCheck,
   Play,
@@ -14,7 +15,7 @@ import { AnimatedCounter } from '../motion/AnimatedCounter';
 import { WaveGradientText } from '../motion/WaveGradientText';
 
 /**
- * 🎬 HomeDoctorHero (Connected Kinetic Opening)
+ * ðŸŽ¬ HomeDoctorHero (Connected Kinetic Opening)
  * 
  * Strict Doctor Image Rule: Uses authentic original `doctorImages.hero` (/images/dr-vatsal-main.webp).
  * 
@@ -40,12 +41,9 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
     offset: ['start start', 'end start']
   });
 
-  // ── Gentle Scroll Drift (keeps items stable and readable until section scrolls past) ──
+  // â”€â”€ Gentle Scroll Drift (keeps items stable and readable until section scrolls past) â”€â”€
   const leftScrollX = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const leftScrollOpacity = useTransform(scrollYProgress, [0.75, 1], [1, 0.15]);
-
-  const ringsScrollX = useTransform(scrollYProgress, [0, 1], [0, 40]);
-  const ringsScrollOpacity = useTransform(scrollYProgress, [0.75, 1], [1, 0.15]);
 
   const photoScrollX = useTransform(scrollYProgress, [0, 1], [0, 30]);
   const photoScrollOpacity = useTransform(scrollYProgress, [0.75, 1], [1, 0.15]);
@@ -60,25 +58,25 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
   return (
     <section
       ref={heroRef}
-      className="relative w-full min-h-[calc(100vh-60px)] lg:h-[calc(100vh-60px)] bg-[#030712] text-[#F8FAFC] flex flex-col justify-between pt-3 sm:pt-6 pb-2 select-none overflow-hidden font-sans border-b border-white/10"
+      className="relative w-full h-full bg-gradient-to-b from-[#0a1626] via-[#0b1220] to-[#08101c] text-[#F8FAFC] flex flex-col justify-center gap-3 pt-3 sm:pt-5 pb-2 select-none overflow-hidden font-sans border-b border-white/10"
     >
-      {/* ── AMBIENT SCIENTIFIC LIGHTING & MICRO-GRID BACKGROUND ── */}
+      {/* Cinematic 3D shoulder + knee joints (scroll-driven) */}
+      <JointScene3D className="z-0" />
+
+      {/* â”€â”€ AMBIENT MICRO-GRID BACKGROUND â”€â”€ */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-[#38BDF8]/15 blur-[160px] -z-10" />
-        <div className="absolute bottom-1/3 left-1/5 w-[420px] h-[420px] rounded-full bg-[#08284D]/40 blur-[150px] -z-10" />
-        <div className="absolute top-1/2 left-1/3 w-[380px] h-[380px] rounded-full bg-[#10B981]/10 blur-[170px] -z-10" />
-        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:28px_28px]" />
+        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:28px_28px]" />
       </div>
 
-      {/* ── MAIN CONTENT GRID ── */}
+      {/* â”€â”€ MAIN CONTENT GRID â”€â”€ */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 my-auto flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
 
-          {/* ═════════════════════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               LEFT COLUMN: UK ACCREDITATION, DOCTOR IDENTITY & EDITORIAL TEXT
-              • Entrance: Slides in from VERY LEFT end (-100vw)
-              • Scroll Exit: Slides back to the left (-600px)
-          ═════════════════════════════════════════════════════════════════ */}
+              â€¢ Entrance: Slides in from VERY LEFT end (-100vw)
+              â€¢ Scroll Exit: Slides back to the left (-600px)
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           <motion.div
             style={{ x: leftScrollX, opacity: leftScrollOpacity }}
             className="lg:col-span-7 space-y-3 sm:space-y-4"
@@ -93,13 +91,13 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-400/40 text-[10.5px] sm:text-xs font-mono text-cyan-300 shadow-sm shadow-cyan-950/50">
                 <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
                 <span className="font-semibold tracking-wider uppercase">
-                  ROYAL COLLEGE OF SURGEONS (EDINBURGH) • UK NHS FELLOWSHIP
+                  ROYAL COLLEGE OF SURGEONS (EDINBURGH) â€¢ UK NHS FELLOWSHIP
                 </span>
               </div>
 
               {/* Doctor Name & Editorial Statement */}
               <div className="space-y-1 sm:space-y-1.5">
-                <div className="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-black uppercase tracking-tight text-white leading-[0.95]">
+                <div className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-[0.95]">
                   <WaveGradientText words={["Dr.", "Vatsal", "Khetan"]} />
                 </div>
 
@@ -152,61 +150,16 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
             </motion.div>
           </motion.div>
 
-          {/* ═════════════════════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               RIGHT COLUMN: SURGICAL RINGS & ORIGINAL DOCTOR PHOTO CUTOUT
-              • Rings Entrance: Slides in from VERY RIGHT side (+100vw, delay 0.35s)
-              • Photo Entrance: Slides in from VERY RIGHT side (+100vw, delay 0.55s)
-              • STRICT ASSET: Preserves original `doctorImages.hero` (/images/dr-vatsal-main.webp)
-              • Scroll Exit: Both slide back out to the right (+650px / +700px)
-          ═════════════════════════════════════════════════════════════════ */}
-          <div className="lg:col-span-5 relative flex justify-center items-center min-h-[290px] sm:min-h-[360px] lg:min-h-[390px]">
-            
-            {/* 1. SURGICAL OPTICAL RINGS (Slides in first from right) */}
-            <motion.div
-              style={{ x: ringsScrollX, opacity: ringsScrollOpacity }}
-              className="absolute inset-0 flex items-center justify-center pointer-events-none"
-            >
-              <motion.div
-                initial={{ x: 60, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-                className="relative w-[300px] sm:w-[380px] lg:w-[410px] h-[300px] sm:h-[380px] lg:h-[410px] flex items-center justify-center"
-              >
-                {/* Outer Rotating Calibration Ring */}
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-                  className="absolute inset-0 flex items-center justify-center"
-                >
-                  <svg viewBox="0 0 400 400" className="w-full h-full text-cyan-500/35">
-                    <circle cx="200" cy="200" r="185" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 8" />
-                    <circle cx="200" cy="200" r="195" fill="none" stroke="currentColor" strokeWidth="0.75" strokeOpacity="0.6" />
-                    <circle cx="200" cy="15" r="3.5" fill="#38bdf8" />
-                    <circle cx="385" cy="200" r="3.5" fill="#38bdf8" />
-                    <circle cx="200" cy="385" r="3.5" fill="#38bdf8" />
-                    <circle cx="15" cy="200" r="3.5" fill="#38bdf8" />
-                  </svg>
-                </motion.div>
+              â€¢ Rings Entrance: Slides in from VERY RIGHT side (+100vw, delay 0.35s)
+              â€¢ Photo Entrance: Slides in from VERY RIGHT side (+100vw, delay 0.55s)
+              â€¢ STRICT ASSET: Preserves original `doctorImages.hero` (/images/dr-vatsal-main.webp)
+              â€¢ Scroll Exit: Both slide back out to the right (+650px / +700px)
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+          <div className="lg:col-span-5 relative flex justify-center items-center min-h-[210px] sm:min-h-[260px] lg:min-h-[290px]">
 
-                {/* Inner Counter-Rotating Target Ring */}
-                <motion.div
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-                  className="absolute inset-6 flex items-center justify-center"
-                >
-                  <svg viewBox="0 0 350 350" className="w-full h-full text-teal-400/30">
-                    <circle cx="175" cy="175" r="160" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 10" />
-                    <circle cx="175" cy="15" r="2.5" fill="#10b981" />
-                    <circle cx="335" cy="175" r="2.5" fill="#10b981" />
-                  </svg>
-                </motion.div>
-
-                {/* Ambient Center Glow */}
-                <div className="absolute w-44 h-44 rounded-full bg-gradient-to-tr from-cyan-500/25 to-teal-500/20 blur-2xl -z-10" />
-              </motion.div>
-            </motion.div>
-
-            {/* 2. DOCTOR ORIGINAL PHOTO CUTOUT & FRCS BADGE (Slides in after rings from right, then adjusts) */}
+            {/* DOCTOR ORIGINAL PHOTO CUTOUT & FRCS BADGE (floating over the 3D scene) */}
             <motion.div
               style={{ x: photoScrollX, opacity: photoScrollOpacity }}
               className="relative z-10 flex flex-col items-center justify-end"
@@ -232,7 +185,7 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
                 >
                   <img
                     src={doctorImages.hero}
-                    alt="Dr. Vatsal Khetan — FRCS Edinburgh, M.Ch Knee UK"
+                    alt="Dr. Vatsal Khetan â€” FRCS Edinburgh, M.Ch Knee UK"
                     className="w-auto h-auto max-h-[260px] sm:max-h-[300px] lg:max-h-[330px] object-contain drop-shadow-[0_20px_35px_rgba(56,189,248,0.25)] select-none pointer-events-none"
                     loading="eager"
                   />
@@ -243,12 +196,12 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
           </div>
         </div>
 
-        {/* ═════════════════════════════════════════════════════════════════
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             BOTTOM PART: 4 CLINICAL BENCHMARK METRIC CARDS
             (12+, 1,500+, 10,000+, 100%)
-            • Entrance: Slides UP from bottom (y: 100%, delay: 0.85s)
-            • Scroll Exit: Slides back DOWN to bottom (y: +320px)
-        ═════════════════════════════════════════════════════════════════ */}
+            â€¢ Entrance: Slides UP from bottom (y: 100%, delay: 0.85s)
+            â€¢ Scroll Exit: Slides back DOWN to bottom (y: +320px)
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <motion.div
           style={{ y: bottomScrollY, opacity: bottomScrollOpacity }}
           className="mt-3 sm:mt-5 pt-2.5 sm:pt-3.5 border-t border-white/10"
@@ -332,7 +285,7 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
 
       </div>
 
-      {/* ── SUBTLE DOWNWARD HINT ── */}
+      {/* â”€â”€ SUBTLE DOWNWARD HINT â”€â”€ */}
       <div className="w-full flex justify-center pt-1 pb-1 shrink-0 z-10">
         <button
           onClick={scrollToNext}

@@ -3,11 +3,13 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { HomeDoctorHero } from '../components/home/HomeDoctorHero';
 import { HomeCarouselSection } from '../components/home/HomeCarouselSection';
 import { HomeIntroSection } from '../components/home/HomeIntroSection';
+import { HomeDoctorsShowcase } from '../components/home/HomeDoctorsShowcase';
 import { HomeLocationsHighlight } from '../components/home/HomeLocationsHighlight';
 import { HomeBlogsHighlight } from '../components/home/HomeBlogsHighlight';
 import { DoctorVideoModal } from '../components/home/DoctorVideoModal';
 import { HorizontalMarquee } from '../components/motion/HorizontalMarquee';
 import { ScrollSplitTypography } from '../components/motion/ScrollSplitTypography';
+import { PinRevealStack } from '../components/motion/PinRevealStack';
 import { Footer } from '../components/layout/Footer';
 
 /**
@@ -26,8 +28,17 @@ import { Footer } from '../components/layout/Footer';
 export const HomePage = ({ onBookClick }) => {
   const footerRef = useRef(null);
   const shutterContainerRef = useRef(null);
+  const introRef = useRef(null);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [activeReelIndex, setActiveReelIndex] = useState(0);
+
+  // Intro section: scroll-linked entrance (starts entering → fully in view)
+  const { scrollYProgress: introScroll } = useScroll({
+    target: introRef,
+    offset: ['start end', 'start 0.35'],
+  });
+  const introY = useTransform(introScroll, [0, 1], [80, 0]);
+  const introOpacity = useTransform(introScroll, [0, 1], [0, 1]);
 
   // Shutter scroll tracking: controls the depth recessing of blogs as shutter footer rises over it
   const { scrollYProgress: shutterScroll } = useScroll({
@@ -38,6 +49,7 @@ export const HomePage = ({ onBookClick }) => {
   const blogsScale = useTransform(shutterScroll, [0, 0.75], [1, 0.94]);
   const blogsOpacity = useTransform(shutterScroll, [0, 0.75], [1, 0.4]);
   const blogsY = useTransform(shutterScroll, [0, 0.75], [0, -35]);
+  const footerY = useTransform(shutterScroll, [0.3, 0.85], ['100%', '0%']);
 
   const openVideoModal = (index = 0) => {
     setActiveReelIndex(index);
@@ -56,10 +68,29 @@ export const HomePage = ({ onBookClick }) => {
 
   return (
     <div className="relative w-full bg-white text-slate-900 select-none">
-      {/* 1. DOCTOR HERO (Screen 1 with animated editorial typography & credentials) */}
-      <HomeDoctorHero
-        onBookClick={onBookClick}
-        onWatchReelsClick={() => openVideoModal(0)}
+      {/* 1–4. PIN & REVEAL SHOWCASE SEQUENCE (each panel pins, next slides over) */}
+      <PinRevealStack
+        variants={['zoom', 'slide', 'curtain', 'zoom']}
+        panels={[
+          <HomeDoctorHero
+            key="hero"
+            onBookClick={onBookClick}
+            onWatchReelsClick={() => openVideoModal(0)}
+          />,
+          <HomeCarouselSection key="carousel" onNextClick={scrollToIntro} />,
+          <ScrollSplitTypography
+            key="type"
+            line1={["SUB-MILLIMETER", "ROBOTIC", "PRECISION"]}
+            line2={["UK", "ROYAL", "COLLEGE", "RIGOR"]}
+            line3={["MOBILITY", "WITHIN", "24", "HOURS"]}
+            caption="Bringing world-class sub-millimeter joint reconstruction, arthroscopy, and sports medicine directly to Gorakhpur and Eastern Uttar Pradesh."
+          />,
+          <HomeDoctorsShowcase
+            key="doctors"
+            onBookClick={onBookClick}
+            onExpandModal={openVideoModal}
+          />,
+        ]}
       />
 
       {/* 2. POLPHARMA-STYLE CONTINUOUS CLINICAL EXCELLENCE MARQUEE */}
@@ -77,47 +108,36 @@ export const HomePage = ({ onBookClick }) => {
         className="border-y border-[#08284d]/20 bg-[#08284d]"
       />
 
-      {/* 3. INTERACTIVE 3D SURGICAL SERVICES CAROUSEL (Screen 2) */}
-      <HomeCarouselSection onNextClick={scrollToIntro} />
-
-      {/* 4. KINETIC SCROLL-LINKED SPLIT TYPOGRAPHY (Polpharma Technique) */}
-      <ScrollSplitTypography
-        line1={["SUB-MILLIMETER", "ROBOTIC", "PRECISION"]}
-        line2={["UK", "ROYAL", "COLLEGE", "RIGOR"]}
-        line3={["MOBILITY", "WITHIN", "24", "HOURS"]}
-        caption="Bringing world-class sub-millimeter joint reconstruction, arthroscopy, and sports medicine directly to Gorakhpur and Eastern Uttar Pradesh."
-      />
-
       {/* 5. CLINICAL OVERVIEW, EXPERTISE, FREE KNEE CAMP & CASHLESS TRUST */}
-      <HomeIntroSection
-        onNextClick={scrollToFooter}
-        onExpandModal={(idx) => openVideoModal(idx)}
+      <motion.div ref={introRef} style={{ y: introY, opacity: introOpacity }} className="will-change-transform">
+        <HomeIntroSection
+          onNextClick={scrollToFooter}
+          onExpandModal={(idx) => openVideoModal(idx)}
+        />
+      </motion.div>
+
+      {/* 6. OUTREACH — pinned slide reveal */}
+      <PinRevealStack
+        variants={['slide']}
+        panels={[<HomeLocationsHighlight onBookClick={onBookClick} />]}
       />
 
-      {/* 6. HOSPITAL & REGIONAL OUTREACH NETWORK (Gorakhpur, Deoria, Basti, Padrauna) */}
-      <HomeLocationsHighlight onBookClick={onBookClick} />
-
-      {/* 8. PATIENT GUIDES COVERED BY SHUTTER FOOTER */}
-      <div ref={shutterContainerRef} className="relative w-full">
-        {/* Sticky Blogs Stage: Stays in viewport as shutter footer rises over it */}
-        <div className="sticky top-0 z-10 w-full py-8 sm:py-12 bg-white overflow-hidden">
+      {/* 8 & 9. PATIENT GUIDES pinned + SHUTTER FOOTER rising to cover it */}
+      <div ref={shutterContainerRef} className="relative w-full" style={{ height: '175vh' }}>
+        <div className="sticky top-[72px] z-10 h-[calc(100vh-72px)] w-full overflow-hidden bg-white">
           <motion.div
-            style={{
-              scale: blogsScale,
-              opacity: blogsOpacity,
-              y: blogsY,
-              transformOrigin: 'center center',
-            }}
-            className="w-full will-change-transform"
+            style={{ scale: blogsScale, opacity: blogsOpacity, y: blogsY, transformOrigin: 'center center' }}
+            className="h-full w-full will-change-transform"
           >
             <HomeBlogsHighlight />
           </motion.div>
         </div>
-
-        {/* Shutter Footer: Heavy physical curtain rising from bottom and covering everything */}
-        <div className="relative z-20 w-full">
+        <motion.div
+          style={{ y: footerY }}
+          className="sticky bottom-0 z-20 w-full will-change-transform"
+        >
           <Footer ref={footerRef} isShutter={true} onBookClick={onBookClick} />
-        </div>
+        </motion.div>
       </div>
 
       {/* 10. FULLSCREEN HIGH-RES DOCTOR REEL MODAL */}

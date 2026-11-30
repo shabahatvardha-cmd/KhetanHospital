@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown, ArrowRight } from 'lucide-react';
@@ -6,7 +6,7 @@ import { Footer } from '../components/layout/Footer';
 import { RevolvingHospitalLogo } from '../components/common/RevolvingHospitalLogo';
 
 /**
- * 🏥 Khetan Hospital - Services Page
+ * ðŸ¥ Khetan Hospital - Services Page
  * 
  * Master Multi-Stage Stacked Shutter Architecture with Strict Sequencing:
  * 1. Intro Section (Layer 0 - Sticky Base):
@@ -35,76 +35,17 @@ import { RevolvingHospitalLogo } from '../components/common/RevolvingHospitalLog
  */
 
 const slide1Services = [
-  {
-    index: '01',
-    id: 'knee-replacement',
-    name: 'Knee Replacement',
-    detail: 'Expert knee replacement care for pain-free mobility and improved quality of life.',
-    image: '/images/surgeries/knee-replacement.webp',
-    route: '/services/knee-replacement'
-  },
-  {
-    index: '02',
-    id: 'knee-arthroscopy',
-    name: 'Knee Arthroscopy',
-    detail: 'Advanced knee arthroscopy for precise diagnosis and minimally invasive treatment.',
-    image: '/images/surgeries/robotic-knee.webp',
-    route: '/services/knee-arthroscopy'
-  },
-  {
-    index: '03',
-    id: 'shoulder-arthroscopy',
-    name: 'Shoulder Arthroscopy',
-    detail: 'Innovative shoulder arthroscopy for accurate diagnosis and effective minimally invasive treatment.',
-    image: '/images/surgeries/reverse-shoulder.webp',
-    route: '/services/shoulder-replacement'
-  },
-  {
-    index: '04',
-    id: 'ankle-surgery',
-    name: 'Ankle Surgery',
-    detail: 'Specialized ankle surgery for restoring function and relieving discomfort effectively.',
-    image: '/images/surgeries/ankle-surgery.webp',
-    route: '/services/ankle-surgery'
-  }
+  { index: '01', id: 'knee-replacement', name: 'Knee Replacement', detail: 'Expert knee replacement care for pain-free mobility.', image: '/images/surgeries/knee-replacement.webp', route: '/services/knee-replacement' },
+  { index: '02', id: 'knee-arthroscopy', name: 'Knee Arthroscopy', detail: 'Advanced knee arthroscopy for precise diagnosis.', image: '/images/surgeries/robotic-knee.webp', route: '/services/knee-replacement' },
+  { index: '03', id: 'shoulder-arthroscopy', name: 'Shoulder Arthroscopy', detail: 'Innovative shoulder arthroscopy and repair.', image: '/images/surgeries/reverse-shoulder.webp', route: '/services/shoulder-replacement' },
+  { index: '04', id: 'acl-surgery', name: 'ACL & Sports Ligament', detail: 'ACL reconstruction for sports ligament injuries.', image: '/images/surgeries/acl-surgery.webp', route: '/services/acl-surgery' },
+  { index: '05', id: 'hip-replacement', name: 'Hip Replacement', detail: 'Comprehensive hip replacement for mobility.', image: '/images/surgeries/hip-ceramic-implant.webp', route: '/services/hip-replacement' },
+  { index: '06', id: 'spine-surgery', name: 'Spine Surgery', detail: 'Advanced spine surgery for spinal function.', image: '/images/surgeries/spine-stabilization.webp', route: '/services/spine-surgery' }
 ];
 
-const slide2Services = [
-  {
-    index: '05',
-    id: 'hip-replacement',
-    name: 'Hip Replacement',
-    detail: 'Comprehensive hip replacement surgery for improved mobility and pain relief.',
-    image: '/images/surgeries/hip-ceramic-implant.webp',
-    route: '/services/hip-replacement'
-  },
-  {
-    index: '06',
-    id: 'spine-surgery',
-    name: 'Spine Surgery',
-    detail: 'Advanced spine surgery for alleviating pain and restoring spinal function effectively.',
-    image: '/images/surgeries/spine-stabilization.webp',
-    route: '/services/spine-surgery'
-  },
-  {
-    index: '07',
-    id: 'back-pain',
-    name: 'Back Pain Management',
-    detail: 'Tailored medical management to alleviate back pain and improve overall well-being.',
-    image: '/images/surgeries/indian-back-pain-therapy.webp',
-    route: '/services/spine-surgery'
-  },
-  {
-    index: '08',
-    id: 'rheumatology',
-    name: 'Rheumatology',
-    detail: 'Comprehensive rheumatology management for relief and improved quality of life.',
-    image: '/images/dr-vatsal-rehab.webp',
-    route: '/services/knee-replacement'
-  }
-];
+const slide2Services = [];
 
-const servicesEditorialWords = "From sub-millimeter robotic knee replacements and keyhole joint arthroscopy to complex spine stabilization — every surgical procedure is governed by UK Royal College standards for rapid 24-hour walking and lifelong joint preservation.".split(' ');
+const servicesEditorialWords = "From sub-millimeter robotic knee replacements and keyhole joint arthroscopy to complex spine stabilization â€” every surgical procedure is governed by UK Royal College standards for rapid 24-hour walking and lifelong joint preservation.".split(' ');
 
 const heroWordsContainer = {
   hidden: {},
@@ -189,12 +130,20 @@ export const ServicesPage = ({ onBookClick }) => {
   const p4X = useTransform(slide1Progress, [0.36, 0.40, 0.44, 0.48], [slideDistance, slideDistance * 0.42, slideDistance * 0.09, 0]);
   const p4Opacity = useTransform(slide1Progress, [0.36, 0.40, 0.46], [0, 0.8, 1]);
 
+  const p4bX = useTransform(slide1Progress, [0.46, 0.50, 0.54, 0.58], [slideDistance, slideDistance * 0.42, slideDistance * 0.09, 0]);
+  const p4bOpacity = useTransform(slide1Progress, [0.46, 0.50, 0.56], [0, 0.8, 1]);
+
+  const p4cX = useTransform(slide1Progress, [0.56, 0.60, 0.64, 0.68], [slideDistance, slideDistance * 0.42, slideDistance * 0.09, 0]);
+  const p4cOpacity = useTransform(slide1Progress, [0.56, 0.60, 0.66], [0, 0.8, 1]);
+
   // Points 01-04 transforms array
   const slide1PointTransforms = [
     { x: p1X, opacity: p1Opacity },
     { x: p2X, opacity: p2Opacity },
     { x: p3X, opacity: p3Opacity },
-    { x: p4X, opacity: p4Opacity }
+    { x: p4X, opacity: p4Opacity },
+    { x: p4bX, opacity: p4bOpacity },
+    { x: p4cX, opacity: p4cOpacity }
   ];
 
   // 3. Slide 2 Scroll Tracking (Pinned container height: 350vh)
@@ -220,12 +169,18 @@ export const ServicesPage = ({ onBookClick }) => {
   const p8X = useTransform(slide2Progress, [0.36, 0.40, 0.44, 0.48], [-slideDistance, -slideDistance * 0.42, -slideDistance * 0.09, 0]);
   const p8Opacity = useTransform(slide2Progress, [0.36, 0.40, 0.46], [0, 0.8, 1]);
 
+  const p8bX = useTransform(slide2Progress, [0.46, 0.50, 0.54, 0.58], [-slideDistance, -slideDistance * 0.42, -slideDistance * 0.09, 0]);
+  const p8bOpacity = useTransform(slide2Progress, [0.46, 0.50, 0.56], [0, 0.8, 1]);
+
   // Points 05-08 transforms array
+  const footerY = useTransform(slide1Progress, [0.82, 1], ['100%', '0%']);
+
   const slide2PointTransforms = [
     { x: p5X, opacity: p5Opacity },
     { x: p6X, opacity: p6Opacity },
     { x: p7X, opacity: p7Opacity },
-    { x: p8X, opacity: p8Opacity }
+    { x: p8X, opacity: p8Opacity },
+    { x: p8bX, opacity: p8bOpacity }
   ];
 
   const scrollToSlide1 = () => {
@@ -259,7 +214,7 @@ export const ServicesPage = ({ onBookClick }) => {
   return (
     <div className="relative w-full bg-[#030712] text-[#F8FAFC] select-none font-sans min-h-screen">
 
-      {/* ── AMBIENT SCIENTIFIC LIGHTING & MICRO-GRID ── */}
+      {/* â”€â”€ AMBIENT SCIENTIFIC LIGHTING & MICRO-GRID â”€â”€ */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-1/4 right-1/4 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] rounded-full bg-[#38BDF8]/15 blur-[120px] sm:blur-[160px] -z-10" />
         <div className="absolute bottom-1/3 left-1/5 w-[300px] sm:w-[420px] h-[300px] sm:h-[420px] rounded-full bg-[#08284D]/40 blur-[110px] sm:blur-[150px] -z-10" />
@@ -267,12 +222,12 @@ export const ServicesPage = ({ onBookClick }) => {
         <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:24px_24px] sm:[background-size:28px_28px]" />
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           STAGE 0: SERVICES INTRO HEADER (Sticky Base Layer - Covered by Slide 1 Shutter)
-          • Stays pinned in viewport as Slide 1 rises up from bottom like a physical curtain
-          • Punchy, Bold Headline (Strictly NO tag line)
-          • Small Paragraph: words appear one-by-one, enlarge on hover (scale: 1.18)
-      ────────────────────────────────────────────────────────────── */}
+          â€¢ Stays pinned in viewport as Slide 1 rises up from bottom like a physical curtain
+          â€¢ Punchy, Bold Headline (Strictly NO tag line)
+          â€¢ Small Paragraph: words appear one-by-one, enlarge on hover (scale: 1.18)
+      â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section
         ref={introSectionRef}
         id="services-intro"
@@ -327,22 +282,22 @@ export const ServicesPage = ({ onBookClick }) => {
         </div>
       </section>
 
-      {/* ═════════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           STAGE 1: SLIDE 1 (DARK SHUTTER CURTAIN RISING OVER INTRO)
-          • Container height: 350vh.
-          • Sticky Viewport at top: 58px (z-10).
-          • ON SCROLL: Points 01-04 slide in from RIGHT and ALL SET on LEFT side.
-          • Dwell window (0.40 -> 0.60): All 4 points stay resting on screen.
-          • ONLY AFTER all 4 points are set and dwelled does Slide 2 rise from below!
-          • REVOLVING HOSPITAL LOGO in the background (theme="dark", position="right")
-      ═════════════════════════════════════════════════════════════════════ */}
+          â€¢ Container height: 350vh.
+          â€¢ Sticky Viewport at top: 58px (z-10).
+          â€¢ ON SCROLL: Points 01-04 slide in from RIGHT and ALL SET on LEFT side.
+          â€¢ Dwell window (0.40 -> 0.60): All 4 points stay resting on screen.
+          â€¢ ONLY AFTER all 4 points are set and dwelled does Slide 2 rise from below!
+          â€¢ REVOLVING HOSPITAL LOGO in the background (theme="dark", position="right")
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div
         id="slide-1"
         ref={slide1Ref}
-        className="relative z-10 w-full h-[200vh]"
+        className="relative z-10 w-full h-[170vh]"
       >
         {/* Sticky Slide 1 Shutter Viewport: Rises from bottom and covers Stage 0 */}
-        <div className="sticky top-[58px] sm:top-[60px] z-10 w-full h-[calc(100dvh-58px)] sm:h-[calc(100vh-60px)] rounded-t-[32px] sm:rounded-t-[48px] border-t-2 border-cyan-500/40 shadow-[0_-35px_80px_rgba(0,0,0,0.9)] bg-[#030712] overflow-hidden flex flex-col justify-between py-2.5 sm:py-6 px-3.5 sm:px-8 lg:px-14">
+        <div className="sticky top-[58px] sm:top-[60px] z-10 w-full h-[calc(100dvh-58px)] sm:h-[calc(100vh-60px)] rounded-t-[32px] sm:rounded-t-[48px] border-t-2 border-cyan-500/40 shadow-[0_-35px_80px_rgba(0,0,0,0.9)] bg-[#030712] overflow-hidden flex flex-col justify-between py-1 sm:py-3 px-3.5 sm:px-8 lg:px-14">
 
           <div className="w-full h-full flex flex-col justify-between relative">
             {/* Shutter Pull Handle */}
@@ -350,12 +305,12 @@ export const ServicesPage = ({ onBookClick }) => {
               <div className="w-14 sm:w-16 h-1 rounded-full bg-slate-700/80 shadow-inner" />
             </div>
 
-            {/* 🌟 REVOLVING HOSPITAL LOGO (DARK OBSIDIAN THEME - ANCHORED ON RIGHT / CENTER WATERMARK ON MOBILE) */}
+            {/* ðŸŒŸ REVOLVING HOSPITAL LOGO (DARK OBSIDIAN THEME - ANCHORED ON RIGHT / CENTER WATERMARK ON MOBILE) */}
             <RevolvingHospitalLogo theme="dark" position="right" />
 
             {/* Main Stage: 4 Points Settling on LEFT Side Directly Bound to Scroll */}
             <div className="relative z-10 max-w-7xl mx-auto w-full my-auto flex items-center">
-              <div className="w-full lg:w-[62%] xl:w-[56%] mr-auto flex flex-col gap-2.5 sm:gap-3.5">
+              <div className="w-full lg:w-[62%] xl:w-[56%] mr-auto flex flex-col gap-0.5 sm:gap-1">
                 {slide1Services.map((point, idx) => {
                   const { x, opacity } = slide1PointTransforms[idx];
                   return (
@@ -366,13 +321,13 @@ export const ServicesPage = ({ onBookClick }) => {
                     >
                       <Link
                         to={point.route}
-                        className="group relative bg-slate-900/90 backdrop-blur-md rounded-2xl p-2.5 sm:p-4 border border-slate-700/80 hover:border-cyan-400 shadow-md hover:shadow-cyan-500/20 transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 overflow-hidden cursor-pointer"
+                        className="group relative bg-slate-900/90 backdrop-blur-md rounded-2xl p-1 sm:p-2 border border-slate-700/80 hover:border-cyan-400 shadow-md hover:shadow-cyan-500/20 transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 overflow-hidden cursor-pointer"
                       >
                         {/* Interactive subtle light sheen on hover */}
                         <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-1000 bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent transition-transform pointer-events-none" />
 
                         {/* Left Block: Index Number & Pulsing Beacon Dot */}
-                        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                        <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
                           <span className="font-mono text-xs sm:text-sm font-extrabold text-cyan-400 tracking-wider">
                             {point.index}
                           </span>
@@ -427,121 +382,18 @@ export const ServicesPage = ({ onBookClick }) => {
           </div>
         </div>
       </div>
-
-      {/* ═════════════════════════════════════════════════════════════════════
-          STAGE 2: SLIDE 2 (CRISP WHITE SHUTTER CURTAIN RISING OVER SLIDE 1)
-          • Container height: 350vh. Positioned with -mt-[100vh] to rise over Slide 1.
-          • Sticky Viewport at top: 58px (z-20).
-          • ON SCROLL: Points 05-08 slide in from LEFT and ALL SET on RIGHT side.
-          • Dwell window (0.40 -> 0.60): All 4 points stay resting on screen.
-          • ONLY AFTER all 4 points are set and dwelled does the Footer rise from below!
-          • REVOLVING HOSPITAL LOGO in the background (theme="light", position="left")
-      ═════════════════════════════════════════════════════════════════════ */}
-      <div
-        id="slide-2-stage"
-        ref={slide2Ref}
-        className="relative z-20 w-full h-[200vh] -mt-[100vh]"
-      >
-        {/* Sticky Slide 2 Shutter Viewport: Rises from bottom and covers Slide 1 */}
-        <div className="sticky top-[58px] sm:top-[60px] z-20 w-full h-[calc(100dvh-58px)] sm:h-[calc(100vh-60px)] rounded-t-[32px] sm:rounded-t-[48px] border-t-2 border-slate-300 shadow-[0_-35px_80px_rgba(0,0,0,0.25)] bg-white overflow-hidden flex flex-col justify-between py-2.5 sm:py-6 px-3.5 sm:px-8 lg:px-14">
-
-          <div className="w-full h-full flex flex-col justify-between relative">
-            {/* Shutter Pull Handle */}
-            <div className="w-full pt-1 pb-1 flex justify-center shrink-0 select-none z-10">
-              <div className="w-14 sm:w-16 h-1 rounded-full bg-slate-300 shadow-inner" />
-            </div>
-
-            {/* 🌟 REVOLVING HOSPITAL LOGO (CRISP WHITE THEME - ANCHORED ON LEFT / CENTER WATERMARK ON MOBILE) */}
-            <RevolvingHospitalLogo theme="light" position="left" />
-
-            {/* Main Stage: 4 Points Settling on RIGHT Side Directly Bound to Scroll */}
-            <div className="relative z-10 max-w-7xl mx-auto w-full my-auto flex items-center justify-end">
-              <div className="w-full lg:w-[62%] xl:w-[56%] ml-auto flex flex-col gap-2.5 sm:gap-3.5">
-                {slide2Services.map((point, idx) => {
-                  const { x, opacity } = slide2PointTransforms[idx];
-                  return (
-                    <motion.div
-                      key={point.id}
-                      style={{ x, opacity }}
-                      className="w-full will-change-transform"
-                    >
-                      <Link
-                        to={point.route}
-                        className="group relative bg-white/95 backdrop-blur-md rounded-2xl p-2.5 sm:p-4 border border-slate-200 hover:border-sky-500 shadow-sm hover:shadow-xl hover:shadow-sky-500/15 transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 overflow-hidden cursor-pointer"
-                      >
-                        {/* Interactive subtle light sheen on hover */}
-                        <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-1000 bg-gradient-to-r from-transparent via-sky-500/10 to-transparent transition-transform pointer-events-none" />
-
-                        {/* Left Block: Index Number & Pulsing Beacon Dot */}
-                        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-                          <span className="font-mono text-xs sm:text-sm font-extrabold text-sky-600 tracking-wider">
-                            {point.index}
-                          </span>
-                          <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-500 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 sm:h-2 sm:w-2 bg-sky-500" />
-                          </span>
-                        </div>
-
-                        {/* Thumbnail Preview */}
-                        <div className="relative w-11 h-11 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-slate-200 bg-slate-50">
-                          <img
-                            src={point.image}
-                            alt={point.name}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
-                            loading="lazy"
-                          />
-                        </div>
-
-                        {/* Middle Block: Surgical Title & 1-Line Detail */}
-                        <div className="flex-1 min-w-0 pr-1">
-                          <h3 className="text-xs sm:text-base font-extrabold text-slate-900 group-hover:text-sky-600 transition-colors truncate leading-tight">
-                            {point.name}
-                          </h3>
-                          <p className="text-[11px] sm:text-xs text-slate-500 font-normal truncate mt-0.5 leading-normal">
-                            {point.detail}
-                          </p>
-                        </div>
-
-                        {/* Right Action Button with Arrow */}
-                        <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 group-hover:bg-sky-600 group-hover:text-white group-hover:border-sky-600 transition-all duration-300 shrink-0 shadow-xs">
-                          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                        </div>
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Pure Symbol at Bottom of Screen to scroll to Footer */}
-            <div className="relative z-10 w-full flex justify-center pt-2 pb-1">
-              <button
-                onClick={scrollToFooter}
-                aria-label="Scroll to Hospital Footer"
-                className="p-1.5 sm:p-2 text-slate-400 hover:text-sky-600 transition-colors cursor-pointer group"
-              >
-                <ChevronDown className="w-5 h-5 sm:w-6 sm:h-6 animate-bounce text-slate-400 group-hover:text-sky-600" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ─────────────────────────────────────────────────────────────
-          STAGE 3: THE FOOTER (MASTER SHUTTER CURTAIN RISING OVER SLIDE 2)
-          • Positioned with -mt-[100vh] to rise over Slide 2.
-          • Shutter Motion: Rises from bottom like a physical curtain and COVERS Slide 2 completely
-          • Curve is on top edge (rounded-t-[32px] sm:rounded-t-[48px])
-          • Top pull handle & 24/7 Clinical Excellence Banner
-          • Fully reversible when scrolling back up
-          ───────────────────────────────────────────────────────────── */}
-      <div ref={footerRef} className="relative z-30 w-full -mt-[100vh]">
+      <motion.div ref={footerRef} style={{ y: footerY }} className="sticky bottom-0 z-30 w-full will-change-transform">
         <Footer isShutter={true} onBookClick={onBookClick} />
-      </div>
+      </motion.div>
 
     </div>
   );
 };
 
 export default ServicesPage;
+
+
+
+
+
+

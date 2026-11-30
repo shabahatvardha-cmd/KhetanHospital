@@ -8,8 +8,8 @@ export const HomeBlogsHighlight = () => {
   const featuredGuides = allBlogs.slice(0, 3);
 
   return (
-    <section className="relative w-full bg-white py-8 sm:py-12 select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <section className="relative w-full bg-white py-4 sm:py-6 select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
 
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -32,20 +32,20 @@ export const HomeBlogsHighlight = () => {
         </div>
 
         {/* 3-Column Editorial Grid - Catchy Up & Down Myntra Rhythm */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start pb-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start pb-0 max-w-5xl mx-auto">
           {featuredGuides.map((guide, idx) => {
             const isDown = idx === 1; // Middle card shifted down in Myntra rhythm
             return (
               <div
                 key={guide.id || idx}
-                className={`transition-all duration-300 ${isDown ? 'md:pt-10' : 'md:pt-0'}`}
+                className="transition-all duration-300 md:pt-0"
               >
                 <Link
                   to="/blogs"
-                  className="bg-white rounded-2xl border-2 border-slate-900 shadow-xs hover:shadow-xl hover:-translate-y-1 hover:border-sky-600 transition-all duration-300 flex flex-col justify-between group cursor-pointer p-3.5 sm:p-4 h-full"
+                  className="bg-white border border-slate-900 shadow-xs hover:shadow-xl hover:-translate-y-1 hover:border-sky-600 transition-all duration-300 flex flex-col group cursor-pointer p-0 h-full"
                 >
-                  {/* Thumbnail with inside padding & rounded corners */}
-                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shrink-0">
+                  {/* Full-bleed sharp thumbnail */}
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 shrink-0">
                     <img
                       src={guide.featuredImage || '/images/dr-vatsal-rehab.webp'}
                       alt={guide.title}
@@ -58,28 +58,11 @@ export const HomeBlogsHighlight = () => {
                     />
                   </div>
 
-                  {/* Body */}
-                  <div className="pt-3.5 sm:pt-4 flex-1 flex flex-col justify-between space-y-3">
-                    <div className="space-y-1.5">
-                      <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-sky-600 transition-colors leading-snug line-clamp-2 h-10 sm:h-11 flex items-start">
-                        {guide.title}
-                      </h3>
-                      <p className="text-xs text-slate-500 font-light leading-relaxed line-clamp-2 h-8 sm:h-9">
-                        {guide.excerpt || guide.textContent?.slice(0, 120)}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
-                      <span className="inline-flex items-center gap-1 text-slate-400">
-                        <Clock className="w-3 h-3 text-amber-500" />
-                        <span>{guide.readTime || '3 min read'}</span>
-                      </span>
-
-                      <span className="font-bold text-[#08284d] group-hover:text-sky-600 inline-flex items-center gap-1 transition-colors">
-                        <span>Read Article</span>
-                        <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                      </span>
-                    </div>
+                  {/* Single-line heading only */}
+                  <div className="p-2.5">
+                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors leading-snug line-clamp-1">
+                      {guide.title}
+                    </h3>
                   </div>
                 </Link>
               </div>

@@ -49,12 +49,12 @@ export const HomeCarouselSection = ({ onNextClick }) => {
     <section
       id="explore-carousel"
       ref={sectionRef}
-      className="relative w-full py-8 sm:py-12 lg:py-16 flex flex-col justify-between items-center bg-[#030712] text-[#F8FAFC] border-t border-white/10 select-none overflow-hidden"
+      className="relative w-full pt-10 sm:pt-12 pb-4 sm:pb-6 flex flex-col justify-center gap-4 items-center bg-[#0b1220] text-[#F8FAFC] border-t border-white/10 select-none overflow-hidden"
     >
       {/* Ambient Background Lighting */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-1/3 left-1/4 w-[480px] h-[480px] rounded-full bg-[#08284D]/40 blur-[150px] -z-10" />
-        <div className="absolute bottom-1/4 right-1/4 w-[420px] h-[420px] rounded-full bg-[#38BDF8]/10 blur-[160px] -z-10" />
+        <div className="absolute top-1/3 left-1/4 w-[360px] h-[360px] rounded-full bg-[#08284D]/40 blur-[80px] -z-10" />
+        <div className="absolute bottom-1/4 right-1/4 w-[320px] h-[320px] rounded-full bg-[#38BDF8]/10 blur-[80px] -z-10" />
       </div>
 
       {/* ═══════════════════════════════════════════════════════════════════
