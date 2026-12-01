@@ -46,14 +46,11 @@ export const HomeBlogsHighlight = () => {
         </div>
 
         {/* 3-Column Editorial Grid - Catchy Up & Down Myntra Rhythm */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-start pb-0 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start pb-0 max-w-4xl mx-auto">
           {featuredGuides.map((guide, idx) => {
             const isDown = idx === 1; // Middle card shifted down in Myntra rhythm
             return (
-              <div
-                key={guide.id || idx}
-                className="transition-all duration-300 md:pt-0"
-              >
+              <motion.div key={guide.id || idx} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6, delay: idx * 0.15, ease: [0.16, 1, 0.3, 1] }} className="transition-all duration-300">
                 <Link
                   to="/blogs"
                   className="bg-white border border-slate-900 shadow-xs hover:shadow-xl hover:-translate-y-1 hover:border-sky-600 transition-all duration-300 flex flex-col group cursor-pointer p-0 h-full"
@@ -79,7 +76,7 @@ export const HomeBlogsHighlight = () => {
                     </h3>
                   </div>
                 </Link>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -90,3 +87,5 @@ export const HomeBlogsHighlight = () => {
 };
 
 export default HomeBlogsHighlight;
+
+
