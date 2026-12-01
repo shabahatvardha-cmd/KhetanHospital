@@ -129,8 +129,9 @@ export const HomeIntroSection = forwardRef((props, forwardedRef) => {
           ref={bridgeRef}
           className="relative -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-2 pb-8 sm:pb-12 bg-gradient-to-b from-[#082242] via-[#071A32] to-[#041021] text-white space-y-10 sm:space-y-14 rounded-3xl overflow-hidden shadow-2xl border border-sky-500/20"
         >
-          {/* Static gradient backdrop (animated optical layer removed for performance) */}
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_30%_20%,rgba(56,189,248,0.08),transparent_60%)]" />
+           {/* Static gradient backdrop (animated optical layer removed for performance) */}
+           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_30%_20%,rgba(56,189,248,0.08),transparent_60%)]" />
+           <div className="absolute inset-0 pointer-events-none opacity-[0.06]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
           {/* 1. CLINICAL EXPERTISE (Asymmetric Rich Image Grid - Center Expand) */}
           <div ref={expertiseRef} className="relative z-10 space-y-5">

@@ -115,8 +115,12 @@ export const HomeLocationsHighlight = ({ onBookClick }) => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-slate-50 border-b border-slate-200/90 pt-4 sm:pt-6 pb-10 sm:pb-14 select-none overflow-hidden"
+      className="relative w-full bg-slate-50 border-b border-slate-200/90 pt-4 sm:pt-6 pb-4 sm:pb-6 select-none overflow-hidden"
     >
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/locations-bg.webp')", filter: 'blur(8px)', transform: 'scale(1.08)', opacity: 0.25 }} />
+        <div className="absolute inset-0 bg-white/70" />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
 
         {/* Section Header: Slides from left of screen */}

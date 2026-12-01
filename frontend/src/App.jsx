@@ -87,7 +87,8 @@ function AppShell({ onBookClick, isAppointmentModalOpen, setIsAppointmentModalOp
   const isDoctorRoute = location.pathname.startsWith('/about') || location.pathname === '/memorable-moments' || location.pathname === '/published-papers' || location.pathname === '/timeline';
   const isLocationsRoute = location.pathname === '/locations';
   const isBlogsRoute = location.pathname.startsWith('/blogs');
-  const hasCustomShutterFooter = isHomePage || isServicesRoute || isDoctorRoute || isLocationsRoute || isBlogsRoute;
+  const isContactRoute = location.pathname === '/contact';
+  const hasCustomShutterFooter = isHomePage || isServicesRoute || isDoctorRoute || isLocationsRoute || isBlogsRoute || isContactRoute;
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-[#0b2847] selection:text-white">

@@ -8,7 +8,11 @@
   <meta name="description"
     content="Official portal for Khetan Multi Speciality And Medical Research Centre &amp; Dr. Vatsal Khetan (MBBS, MS Ortho, MRCS, FRCS Edinburgh, M.Ch Knee UK). Premier Sub-Millimeter Robotic Knee Replacement, Hip, Shoulder &amp; Sports Injury Hospital in Gorakhpur." />
   <link rel="icon" type="image/webp" href="/logo.webp" />
-  <meta name="theme-color" content="#08284d" />
+  <style>
+    .goog-te-banner-frame, .goog-te-balloon-frame, .goog-te-banner-frame.skiptranslate { display: none !important; visibility: hidden !important; height: 0 !important; }
+    body, html { top: 0 !important; margin-top: 0 !important; position: static !important; }
+    .skiptranslate { display: none !important; }
+  </style>
 
   <!-- Google Fonts: Plus Jakarta Sans (Polpharma Editorial Precision) & Space Mono (Clinical Data) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +25,19 @@
 <body
   class="bg-slate-50 text-slate-900 antialiased selection:bg-[#08284d] selection:text-white overflow-x-clip font-sans">
   <div id="root"></div>
+  <div id="google_translate_element" style="display:none;"></div>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,hi', autoDisplay: false }, 'google_translate_element');
+    }
+    document.getElementById('langToggle').addEventListener('click', function() {
+      var cur = (document.cookie.match(/googtrans=([^;]+)/) || [])[1] || '/en/en';
+      var next = cur.includes('/hi') ? '/en/en' : '/en/hi';
+      document.cookie = 'googtrans=' + next + '; path=/';
+      location.reload();
+    });
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

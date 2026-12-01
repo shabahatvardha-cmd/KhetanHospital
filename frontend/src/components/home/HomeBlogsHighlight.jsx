@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { BookOpen, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { allBlogs } from '../../data/clinicContent';
@@ -8,7 +9,11 @@ export const HomeBlogsHighlight = () => {
   const featuredGuides = allBlogs.slice(0, 3);
 
   return (
-    <section className="relative w-full bg-white py-4 sm:py-6 select-none">
+    <section className="relative w-full bg-white py-4 sm:py-8 select-none overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <motion.div animate={{ x: [0, 40, 0], y: [0, -30, 0] }} transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }} className="absolute top-10 left-10 w-72 h-72 rounded-full bg-sky-200/40 blur-3xl" />
+        <motion.div animate={{ x: [0, -50, 0], y: [0, 40, 0] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-emerald-200/30 blur-3xl" />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
 
         {/* Section Header */}
@@ -17,7 +22,7 @@ export const HomeBlogsHighlight = () => {
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08284d] tracking-tight">
               Patient Recovery &amp; Joint Health Guides
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-light">
               Clear, evidence-backed advice authored by Dr. Vatsal Khetan to help you understand robotic knee surgery, home recovery, and joint preservation.
             </p>
           </div>
@@ -32,7 +37,7 @@ export const HomeBlogsHighlight = () => {
         </div>
 
         {/* 3-Column Editorial Grid - Catchy Up & Down Myntra Rhythm */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start pb-0 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-start pb-0 max-w-5xl mx-auto">
           {featuredGuides.map((guide, idx) => {
             const isDown = idx === 1; // Middle card shifted down in Myntra rhythm
             return (

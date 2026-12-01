@@ -26,6 +26,7 @@ export const Navbar = ({ onBookClick }) => {
   const { activeSectionId, goToSection } = useNavigation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const [isHindi, setIsHindi] = useState(false);
   const navRef = useRef(null);
 
   // Close dropdown on click outside
@@ -83,8 +84,8 @@ export const Navbar = ({ onBookClick }) => {
             className="w-10 h-10 sm:w-11 sm:h-11 object-contain group-hover:scale-105 transition-transform shrink-0"
           />
           <div className="flex flex-col">
-            <ShiningHospitalName text="Khetan Multi Speciality" className="text-sm sm:text-base md:text-lg leading-tight" />
-            <span className="text-[9px] sm:text-[10px] font-semibold text-slate-500 tracking-wider uppercase leading-tight mt-0.5">
+            <ShiningHospitalName text="Khetan Multi Speciality" className="text-sm sm:text-base md:text-lg leading-tight notranslate" />
+            <span className="text-[9px] sm:text-[10px] font-semibold text-slate-500 tracking-wider uppercase leading-tight mt-0.5 notranslate">
               And Medical Research Centre
             </span>
           </div>
@@ -145,6 +146,26 @@ export const Navbar = ({ onBookClick }) => {
               </div>
             );
           })}
+          <button
+            onClick={() => {
+              const combo = document.querySelector('.goog-te-combo');
+              if (combo) {
+                const cur = combo.value;
+                const next = cur === 'hi' ? 'en' : 'hi';
+                combo.value = next;
+                combo.dispatchEvent(new Event('change'));
+                setIsHindi(next === 'hi');
+              }
+            }}
+            className="relative ml-2 w-20 h-8 rounded-full bg-slate-200 flex items-center px-1 cursor-pointer shrink-0"
+            aria-label="Toggle language"
+          >
+            <span className={`absolute left-1.5 text-[10px] font-bold ${isHindi ? 'text-slate-500' : 'text-white'}`}>EN</span>
+            <span className={`absolute right-1.5 text-[10px] font-bold ${isHindi ? 'text-white' : 'text-slate-500'}`}>हिं</span>
+            <span
+              className={`absolute top-1 w-7 h-6 rounded-full bg-[#08284d] transition-all duration-300 ${isHindi ? 'left-12' : 'left-1'}`}
+            />
+          </button>
         </nav>
 
         {/* Mobile Menu Hamburger */}

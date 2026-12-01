@@ -70,7 +70,7 @@ export const HomePage = ({ onBookClick }) => {
     <div className="relative w-full bg-white text-slate-900 select-none">
       {/* 1–4. PIN & REVEAL SHOWCASE SEQUENCE (each panel pins, next slides over) */}
       <PinRevealStack
-        variants={['zoom', 'slide', 'curtain', 'zoom']}
+        variants={['zoom', 'tilt', 'zoom']}
         panels={[
           <HomeDoctorHero
             key="hero"
@@ -78,13 +78,6 @@ export const HomePage = ({ onBookClick }) => {
             onWatchReelsClick={() => openVideoModal(0)}
           />,
           <HomeCarouselSection key="carousel" onNextClick={scrollToIntro} />,
-          <ScrollSplitTypography
-            key="type"
-            line1={["SUB-MILLIMETER", "ROBOTIC", "PRECISION"]}
-            line2={["UK", "ROYAL", "COLLEGE", "RIGOR"]}
-            line3={["MOBILITY", "WITHIN", "24", "HOURS"]}
-            caption="Bringing world-class sub-millimeter joint reconstruction, arthroscopy, and sports medicine directly to Gorakhpur and Eastern Uttar Pradesh."
-          />,
           <HomeDoctorsShowcase
             key="doctors"
             onBookClick={onBookClick}
@@ -92,6 +85,23 @@ export const HomePage = ({ onBookClick }) => {
           />,
         ]}
       />
+
+      {/* Scroll-split typography — normal scroll-in section */}
+      <motion.div
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="will-change-transform"
+      >
+        <ScrollSplitTypography
+          key="type"
+          line1={["SUB-MILLIMETER", "ROBOTIC", "PRECISION"]}
+          line2={["UK", "ROYAL", "COLLEGE", "RIGOR"]}
+          line3={["MOBILITY", "WITHIN", "24", "HOURS"]}
+          caption="Bringing world-class sub-millimeter joint reconstruction, arthroscopy, and sports medicine directly to Gorakhpur and Eastern Uttar Pradesh."
+        />
+      </motion.div>
 
       {/* 2. POLPHARMA-STYLE CONTINUOUS CLINICAL EXCELLENCE MARQUEE */}
       <HorizontalMarquee
@@ -116,11 +126,8 @@ export const HomePage = ({ onBookClick }) => {
         />
       </motion.div>
 
-      {/* 6. OUTREACH — pinned slide reveal */}
-      <PinRevealStack
-        variants={['slide']}
-        panels={[<HomeLocationsHighlight onBookClick={onBookClick} />]}
-      />
+      {/* 6. OUTREACH — normal scroll section */}
+      <HomeLocationsHighlight onBookClick={onBookClick} />
 
       {/* 8 & 9. PATIENT GUIDES pinned + SHUTTER FOOTER rising to cover it */}
       <div ref={shutterContainerRef} className="relative w-full" style={{ height: '175vh' }}>

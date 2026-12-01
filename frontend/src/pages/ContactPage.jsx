@@ -64,10 +64,10 @@ export const ContactPage = () => {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen select-none">
+    <div className="bg-slate-50 min-h-screen select-none flex flex-col">
 
       {/* 1. Header Banner */}
-      <section className="bg-[#edf1f5] border-b border-slate-200/80 py-10 px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#edf1f5] border-b border-slate-200/80 py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">

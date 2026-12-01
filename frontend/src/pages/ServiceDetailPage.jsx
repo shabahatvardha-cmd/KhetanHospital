@@ -476,7 +476,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
               navigate(`/services/${prevSurgery.slug}`);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="w-full py-8 sm:py-12 px-6 sm:px-10 flex items-center justify-between text-left transition-all duration-300 group cursor-pointer hover:bg-black/10"
+            className="w-full py-4 sm:py-6 px-6 sm:px-10 flex items-center justify-between text-left transition-all duration-300 group cursor-pointer hover:bg-black/10"
           >
             <div className="flex items-center gap-3 sm:gap-6 min-w-0">
               <motion.span 
@@ -510,7 +510,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
               navigate(`/services/${nextSurgery.slug}`);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="w-full py-8 sm:py-12 px-6 sm:px-10 flex items-center justify-between text-right transition-all duration-300 group cursor-pointer hover:bg-black/10"
+            className="w-full py-4 sm:py-6 px-6 sm:px-10 flex items-center justify-between text-right transition-all duration-300 group cursor-pointer hover:bg-black/10"
           >
             <div className="hidden sm:flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider group-hover:translate-x-2 transition-transform shrink-0 mr-4">
               <span>Next Procedure</span>
