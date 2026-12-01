@@ -504,7 +504,8 @@ export const BlogsPage = ({ onBookClick }) => {
       )}
 
       {/* Hospital Footer */}
-      <Footer onBookClick={onBookClick} />
+      <div className="h-[40vh] bg-slate-50" />
+      <Footer isShutter={true} onBookClick={onBookClick} />
 
     </div>
   );

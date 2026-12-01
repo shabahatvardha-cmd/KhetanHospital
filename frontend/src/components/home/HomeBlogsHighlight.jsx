@@ -6,10 +6,19 @@ import { allBlogs } from '../../data/clinicContent';
 
 export const HomeBlogsHighlight = () => {
   // Select 3 featured patient guides
-  const featuredGuides = allBlogs.slice(0, 3);
+  const featuredGuides = allBlogs
+    .filter((b) => !/lower back pain/i.test(b.title || ''))
+    .slice(0, 2);
 
   return (
     <section className="relative w-full bg-white py-4 sm:py-8 select-none overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none opacity-[0.05] flex items-center justify-center">
+        <svg width="300" height="460" viewBox="0 0 300 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M150 20 C 110 60, 100 120, 115 180 C 130 240, 120 300, 150 440" stroke="#08284d" strokeWidth="2" />
+          <path d="M150 20 C 190 60, 200 120, 185 180 C 170 240, 180 300, 150 440" stroke="#08284d" strokeWidth="2" />
+          <circle cx="150" cy="180" r="45" stroke="#08284d" strokeWidth="1.5" />
+        </svg>
+      </div>
       <div className="absolute inset-0 pointer-events-none">
         <motion.div animate={{ x: [0, 40, 0], y: [0, -30, 0] }} transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }} className="absolute top-10 left-10 w-72 h-72 rounded-full bg-sky-200/40 blur-3xl" />
         <motion.div animate={{ x: [0, -50, 0], y: [0, 40, 0] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-emerald-200/30 blur-3xl" />
