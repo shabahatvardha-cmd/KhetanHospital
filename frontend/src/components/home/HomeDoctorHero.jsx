@@ -1,4 +1,4 @@
-﻿import React, { useRef } from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ShieldCheck,
@@ -37,7 +37,7 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
   return (
     <section
       ref={heroRef}
-      className="relative w-full h-full bg-gradient-to-b from-[#0a1626] via-[#0b1220] to-[#08101c] text-[#F8FAFC] flex flex-col justify-center gap-3 pt-3 sm:pt-5 pb-2 select-none overflow-hidden font-sans       border-b border-white/10"
+      className="relative w-full h-full bg-[#020813] text-[#F8FAFC] flex flex-col justify-center gap-3 pt-3 sm:pt-5 pb-2 select-none overflow-hidden font-sans border-b border-white/10"
     >
       <RoboticSurgeryBackground className="z-0" />
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 my-auto flex-1 flex flex-col justify-center">
@@ -61,7 +61,7 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
             </p>
           </div>
 
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center lg:-translate-x-8 xl:-translate-x-10">
             <motion.div
               animate={{ y: [0, -5, 0], scale: [1, 1.015, 1] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -69,14 +69,15 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
               <img
                 src={doctorImages.hero}
                 alt="Dr. Vatsal Khetan"
-                className="w-auto h-auto max-h-[220px] sm:max-h-[260px] lg:max-h-[300px] object-contain drop-shadow-[0_20px_35px_rgba(56,189,248,0.25)] select-none pointer-events-none"
+                style={{ WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)', maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)' }}
+                className="w-auto h-auto max-h-[230px] sm:max-h-[280px] lg:max-h-[350px] xl:max-h-[370px] object-contain drop-shadow-[0_20px_35px_rgba(56,189,248,0.25)] select-none pointer-events-none"
                 loading="eager"
               />
             </motion.div>
             <button
               type="button"
               onClick={() => onBookClick && onBookClick()}
-              className="mt-3 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 text-xs sm:text-sm font-bold tracking-wide shadow-lg shadow-cyan-500/25 transition-all cursor-pointer"
+              className="mt-0 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 text-xs sm:text-sm font-bold tracking-wide shadow-lg shadow-cyan-500/25 transition-all cursor-pointer"
             >
               Book Priority Consultation
             </button>

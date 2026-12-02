@@ -138,13 +138,13 @@ export const HomePage = ({ onBookClick }) => {
           >
             <HomeBlogsHighlight />
           </motion.div>
+          <motion.div
+            style={{ y: footerY }}
+            className="absolute inset-x-0 bottom-0 z-20 w-full will-change-transform"
+          >
+            <Footer ref={footerRef} isShutter={true} onBookClick={onBookClick} />
+          </motion.div>
         </div>
-        <motion.div
-          style={{ y: footerY }}
-          className="sticky bottom-0 z-20 w-full will-change-transform"
-        >
-          <Footer ref={footerRef} isShutter={true} onBookClick={onBookClick} />
-        </motion.div>
       </div>
 
       {/* 10. FULLSCREEN HIGH-RES DOCTOR REEL MODAL */}

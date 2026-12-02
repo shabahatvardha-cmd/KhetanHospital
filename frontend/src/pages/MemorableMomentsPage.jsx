@@ -26,6 +26,7 @@ import { memorableMoments, clinicInfo } from '../data/clinicContent';
 import { doctorImages } from '../data/imageConfig';
 import { AnimatedCounter } from '../components/motion/AnimatedCounter';
 import { Footer } from '../components/layout/Footer';
+import MemorableMoments3DBackground from '../components/about/MemorableMoments3DBackground';
 
 /**
  * 🏥 MEMORABLE MOMENTS & UK TRAINING PAGE
@@ -308,17 +309,13 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
       ────────────────────────────────────────────────────────────── */}
       <section
         ref={heroSectionRef}
-        className="relative z-10 w-full pt-8 sm:pt-10 pb-6 sm:pb-7 px-4 sm:px-6 lg:px-8 bg-[#08284d] border-b border-sky-500/30 text-center overflow-hidden shadow-md"
+        className="sticky top-[58px] sm:top-[60px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-60px)] flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#08284d] text-center overflow-hidden shadow-md"
       >
+        <MemorableMoments3DBackground className="z-0" />
         {/* Subtle ambient gradient */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-500/15 via-transparent to-transparent" />
 
         <div className="relative z-10 max-w-4xl mx-auto space-y-3.5">
-
-          {/* Minimalist Provenance Tag */}
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-sky-950/80 border border-sky-400/40 text-[11px] font-mono font-bold text-sky-200 tracking-tight shadow-xs">
-            <span>🇬🇧 12 Verified Fellowships, NHS Mentorships &amp; National Athletic Care</span>
-          </div>
 
           {/* Punchy, Compact Headline */}
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
@@ -386,6 +383,9 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
 
         </div>
       </section>
+
+      {/* Rising Shutter Content Sheet (Covers Full-Screen Blue Intro on Scroll) */}
+      <div className="relative z-10 bg-[#f8fafc] rounded-t-[28px] sm:rounded-t-[40px] shadow-[0_-25px_60px_rgba(2,8,19,0.45)]">
 
       {/* ─────────────────────────────────────────────────────────────
           2. 3D FLOATING STAGE & DYNAMIC CARD SWAP
@@ -769,6 +769,7 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
         <div className="relative z-20 w-full">
           <Footer ref={footerRef} isShutter={true} onBookClick={onBookClick} />
         </div>
+      </div>
       </div>
     </div>
   );

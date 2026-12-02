@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Clock, ArrowRight, MapPin } from 'lucide-react';
 import { allLocations } from '../../data/clinicContent';
+import JointsFloatingBackground from './JointsFloatingBackground';
 
 const LOCATION_CARD_THEMES = [
   {
@@ -121,7 +122,8 @@ export const HomeLocationsHighlight = ({ onBookClick }) => {
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/locations-bg.webp')", filter: 'blur(8px)', transform: 'scale(1.08)', opacity: 0.25 }} />
         <div className="absolute inset-0 bg-white/70" />
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+      <JointsFloatingBackground targetRef={sectionRef} variant="locations" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
 
         {/* Section Header: Slides from left of screen */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -129,10 +131,10 @@ export const HomeLocationsHighlight = ({ onBookClick }) => {
             style={{ x: textX, opacity: textOpacity }}
             className="space-y-1.5 max-w-2xl will-change-transform"
           >
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08284d] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
               Hospital &amp; Regional Outreach Centres
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
+            <p className="text-xs sm:text-sm text-slate-950 leading-relaxed font-bold">
               Serving patients across Eastern Uttar Pradesh and Western Bihar with regular specialist OPDs and advanced surgical care at our main Gorakhpur hospital.
             </p>
           </motion.div>

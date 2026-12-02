@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Play, Instagram } from 'lucide-react';
+import DoctorsShowcase3DBackground from './DoctorsShowcase3DBackground';
 
 /**
  * 🩺 HomeDoctorsShowcase — compact pinned "Meet Our Doctors" stage.
@@ -8,7 +9,7 @@ import { ArrowRight, Play, Instagram } from 'lucide-react';
  * Designed to fit one screen (zoom reveal) without clipping under the navbar.
  */
 const DoctorCard = ({ name, subtitle, image, fallback, accent, onBookClick }) => (
-  <div className="group relative h-full w-full overflow-hidden bg-slate-900 shadow-xl flex flex-col">
+  <div className="group relative h-full max-h-[340px] sm:max-h-[380px] w-full max-w-[260px] sm:max-w-[280px] mx-auto rounded-2xl overflow-hidden bg-slate-900 shadow-xl flex flex-col">
     <img
       src={image}
       alt={name}
@@ -18,7 +19,7 @@ const DoctorCard = ({ name, subtitle, image, fallback, accent, onBookClick }) =>
     />
     {/* Bottom gradient so text stays readable over the bright image */}
     <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-slate-900 via-slate-900/70 to-transparent" />
-    <div className="relative z-10 mt-auto p-4 sm:p-5 space-y-2.5">
+    <div className="relative z-10 mt-auto p-4 sm:p-5 space-y-2.5 text-center">
       <div>
         <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-none drop-shadow">{name}</h3>
         <p className={`text-[11px] sm:text-xs font-bold mt-1 ${accent}`}>{subtitle}</p>
@@ -45,8 +46,9 @@ export const HomeDoctorsShowcase = ({ onBookClick, onExpandModal }) => {
   const rightX = useTransform(scrollYProgress, [0, 1], ['120%', '0%']);
   const cardsOpacity = useTransform(scrollYProgress, [0, 0.15, 1], [0, 1, 1]);
   return (
-    <section ref={sectionRef} className="relative w-full h-full bg-[#f8fafc] flex flex-col justify-center pt-4 sm:pt-6 pb-6 px-4 sm:px-6 lg:px-8 select-none overflow-hidden">
-      <div className="max-w-6xl mx-auto w-full flex flex-col h-full justify-center gap-4 sm:gap-6">
+    <section ref={sectionRef} className="relative w-full h-full bg-gradient-to-b from-sky-100 via-blue-100 to-sky-50 flex flex-col justify-center pt-4 sm:pt-6 pb-6 px-4 sm:px-6 lg:px-8 select-none overflow-hidden">
+      <DoctorsShowcase3DBackground className="z-0" />
+      <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col h-full justify-center gap-4 sm:gap-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 shrink-0">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#08284d] tracking-tight leading-tight">
@@ -71,7 +73,7 @@ export const HomeDoctorsShowcase = ({ onBookClick, onExpandModal }) => {
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 flex-1 min-h-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 max-w-3xl mx-auto w-full flex-1 min-h-0">
           <motion.div className="min-h-0" style={{ x: leftX, opacity: cardsOpacity }}>
             <DoctorCard
               name="Dr. Vatsal Khetan"

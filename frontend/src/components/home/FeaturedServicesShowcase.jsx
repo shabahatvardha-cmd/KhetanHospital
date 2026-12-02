@@ -195,12 +195,12 @@ export const FeaturedServicesShowcase = () => {
 
   return (
     <div
-      className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 select-none"
+      className="relative w-full max-w-5xl mx-auto px-4 sm:px-6 select-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Main Showcase Container */}
-      <div className="relative rounded-[28px] sm:rounded-[36px] bg-white border border-slate-200/90 shadow-lg overflow-hidden p-4 sm:p-6 lg:p-7 transition-all duration-700">
+      <div className="relative rounded-[24px] sm:rounded-[32px] bg-white border border-slate-200/90 shadow-lg overflow-hidden p-4 sm:p-5 lg:p-6 transition-all duration-700">
 
         {/* Dynamic Ambient Background Vector Glow matching active service */}
         <div
@@ -247,7 +247,7 @@ export const FeaturedServicesShowcase = () => {
         </div>
 
         {/* 2-Column Responsive Layout */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[340px]">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center min-h-[260px]">
 
           {/* Left Column: Category Badge + CTA Button + Title + Paragraph + Floating Controls */}
           <div className="lg:col-span-7 flex flex-col justify-between h-full space-y-3 sm:space-y-4">

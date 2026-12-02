@@ -1,9 +1,10 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { Footer } from '../components/layout/Footer';
 import { RevolvingHospitalLogo } from '../components/common/RevolvingHospitalLogo';
+import { Services3DBackground } from '../components/services/Services3DBackground';
 
 /**
  * ðŸ¥ Khetan Hospital - Services Page
@@ -45,7 +46,7 @@ const slide1Services = [
 
 const slide2Services = [];
 
-const servicesEditorialWords = "From sub-millimeter robotic knee replacements and keyhole joint arthroscopy to complex spine stabilization â€” every surgical procedure is governed by UK Royal College standards for rapid 24-hour walking and lifelong joint preservation.".split(' ');
+const servicesEditorialWords = "From sub-millimeter robotic knee replacements and keyhole joint arthroscopy to complex spine stabilization - every surgical procedure is governed by UK Royal College standards for rapid 24-hour walking and lifelong joint preservation.".split(' ');
 
 const heroWordsContainer = {
   hidden: {},
@@ -235,6 +236,7 @@ export const ServicesPage = ({ onBookClick }) => {
       >
         {/* Subtle ambient gradient */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-500/15 via-transparent to-transparent" />
+        <Services3DBackground />
 
         <div className="w-full" />
 
@@ -306,7 +308,24 @@ export const ServicesPage = ({ onBookClick }) => {
             </div>
 
             {/* ðŸŒŸ REVOLVING HOSPITAL LOGO (DARK OBSIDIAN THEME - ANCHORED ON RIGHT / CENTER WATERMARK ON MOBILE) */}
-            <RevolvingHospitalLogo theme="dark" position="right" />
+            {/* Floating Softly-Blended Doctor Image on Right Side */}
+            <motion.div
+              aria-hidden="true"
+              animate={{ y: [0, -14, 0], rotate: [-0.8, 0.8, -0.8] }}
+              transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute right-2 sm:right-6 lg:right-10 top-[20%] -translate-y-1/2 w-[78%] sm:w-[54%] lg:w-[42%] max-w-[520px] aspect-[16/10] rounded-3xl overflow-hidden opacity-75 sm:opacity-85 z-0 will-change-transform"
+              style={{
+                WebkitMaskImage: 'radial-gradient(ellipse at center, black 42%, transparent 88%)',
+                maskImage: 'radial-gradient(ellipse at center, black 42%, transparent 88%)',
+              }}
+            >
+              <img
+                src="/images/services-doctor-float.webp"
+                alt=""
+                className="w-full h-full object-cover object-center"
+                loading="eager"
+              />
+            </motion.div>
 
             {/* Main Stage: 4 Points Settling on LEFT Side Directly Bound to Scroll */}
             <div className="relative z-10 max-w-7xl mx-auto w-full my-auto flex items-center">
@@ -380,11 +399,12 @@ export const ServicesPage = ({ onBookClick }) => {
               </button>
             </div>
           </div>
+
+          <motion.div ref={footerRef} style={{ y: footerY }} className="absolute inset-x-0 bottom-0 z-30 w-full will-change-transform">
+            <Footer isShutter={true} onBookClick={onBookClick} />
+          </motion.div>
         </div>
       </div>
-      <motion.div ref={footerRef} style={{ y: footerY }} className="sticky bottom-0 z-30 w-full will-change-transform">
-        <Footer isShutter={true} onBookClick={onBookClick} />
-      </motion.div>
 
     </div>
   );

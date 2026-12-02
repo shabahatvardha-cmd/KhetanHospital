@@ -1,37 +1,29 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { BookOpen, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { allBlogs } from '../../data/clinicContent';
+import JointsFloatingBackground from './JointsFloatingBackground';
 
 export const HomeBlogsHighlight = () => {
+  const sectionRef = useRef(null);
   // Select 3 featured patient guides
   const featuredGuides = allBlogs
     .filter((b) => !/lower back pain/i.test(b.title || ''))
     .slice(0, 2);
 
   return (
-    <section className="relative w-full bg-white py-4 sm:py-8 select-none overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none opacity-[0.05] flex items-center justify-center">
-        <svg width="300" height="460" viewBox="0 0 300 460" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M150 20 C 110 60, 100 120, 115 180 C 130 240, 120 300, 150 440" stroke="#08284d" strokeWidth="2" />
-          <path d="M150 20 C 190 60, 200 120, 185 180 C 170 240, 180 300, 150 440" stroke="#08284d" strokeWidth="2" />
-          <circle cx="150" cy="180" r="45" stroke="#08284d" strokeWidth="1.5" />
-        </svg>
-      </div>
-      <div className="absolute inset-0 pointer-events-none">
-        <motion.div animate={{ x: [0, 40, 0], y: [0, -30, 0] }} transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }} className="absolute top-10 left-10 w-72 h-72 rounded-full bg-sky-200/40 blur-3xl" />
-        <motion.div animate={{ x: [0, -50, 0], y: [0, 40, 0] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-emerald-200/30 blur-3xl" />
-      </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+    <section ref={sectionRef} className="relative w-full bg-white py-4 sm:py-8 select-none overflow-hidden">
+      <JointsFloatingBackground targetRef={sectionRef} variant="blogs" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
 
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08284d] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
               Patient Recovery &amp; Joint Health Guides
             </h2>
-            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-light">
+            <p className="text-xs sm:text-sm text-slate-950 leading-relaxed font-bold">
               Clear, evidence-backed advice authored by Dr. Vatsal Khetan to help you understand robotic knee surgery, home recovery, and joint preservation.
             </p>
           </div>

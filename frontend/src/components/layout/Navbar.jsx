@@ -152,24 +152,52 @@ export const Navbar = ({ onBookClick }) => {
               if (combo) {
                 const cur = combo.value;
                 const next = cur === 'hi' ? 'en' : 'hi';
+                document.cookie = `googtrans=/en/${next}; path=/`;
                 combo.value = next;
                 combo.dispatchEvent(new Event('change'));
                 setIsHindi(next === 'hi');
+              } else {
+                const next = isHindi ? 'en' : 'hi';
+                document.cookie = `googtrans=/en/${next}; path=/`;
+                setIsHindi(next === 'hi');
+                window.location.reload();
               }
             }}
-            className="relative ml-2 w-20 h-8 rounded-full bg-slate-200 flex items-center px-1 cursor-pointer shrink-0"
+            className="relative ml-2 w-[76px] h-8 rounded-full bg-slate-100 border border-slate-300/80 shadow-inner grid grid-cols-2 items-center p-0.5 cursor-pointer shrink-0 hover:border-sky-400 transition-colors"
             aria-label="Toggle language"
           >
-            <span className={`absolute left-1.5 text-[10px] font-bold ${isHindi ? 'text-slate-500' : 'text-white'}`}>EN</span>
-            <span className={`absolute right-1.5 text-[10px] font-bold ${isHindi ? 'text-white' : 'text-slate-500'}`}>हिं</span>
             <span
-              className={`absolute top-1 w-7 h-6 rounded-full bg-[#08284d] transition-all duration-300 ${isHindi ? 'left-12' : 'left-1'}`}
+              className={`absolute top-0.5 bottom-0.5 w-[35px] rounded-full bg-gradient-to-r from-[#08284d] to-sky-700 shadow-sm transition-all duration-300 ${isHindi ? 'left-[38px]' : 'left-0.5'}`}
             />
+            <span className={`relative z-10 text-[10px] font-extrabold tracking-wide text-center transition-colors ${isHindi ? 'text-slate-600' : 'text-white'}`}>EN</span>
+            <span className={`relative z-10 text-[10px] font-extrabold text-center transition-colors ${isHindi ? 'text-white' : 'text-slate-600'}`}>हिं</span>
           </button>
         </nav>
 
-        {/* Mobile Menu Hamburger */}
-        <div className="flex items-center md:hidden">
+        {/* Mobile Language Toggle & Menu Hamburger */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            onClick={() => {
+              const next = isHindi ? 'en' : 'hi';
+              setIsHindi(next === 'hi');
+              document.cookie = `googtrans=/en/${next}; path=/`;
+              const combo = document.querySelector('.goog-te-combo');
+              if (combo) {
+                combo.value = next;
+                combo.dispatchEvent(new Event('change', { bubbles: true }));
+              } else {
+                window.location.reload();
+              }
+            }}
+            className="relative w-[68px] h-7 rounded-full bg-slate-100 border border-slate-300/80 shadow-inner grid grid-cols-2 items-center p-0.5 cursor-pointer shrink-0"
+            aria-label="Toggle language"
+          >
+            <span
+              className={`absolute top-0.5 bottom-0.5 w-[31px] rounded-full bg-gradient-to-r from-[#08284d] to-sky-700 shadow-sm transition-all duration-300 ${isHindi ? 'left-[34px]' : 'left-0.5'}`}
+            />
+            <span className={`relative z-10 text-[9px] font-extrabold text-center ${isHindi ? 'text-slate-600' : 'text-white'}`}>EN</span>
+            <span className={`relative z-10 text-[9px] font-extrabold text-center ${isHindi ? 'text-white' : 'text-slate-600'}`}>हिं</span>
+          </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 rounded-lg text-slate-700 hover:text-sky-600 hover:bg-slate-100 transition-colors cursor-pointer"

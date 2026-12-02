@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import {
@@ -411,6 +411,24 @@ export const PublishedPapersPage = ({ onBookClick }) => {
         id="papers-intro"
         className="sticky top-[58px] sm:top-[60px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-60px)] flex flex-col justify-between items-center py-6 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#08284d] text-center overflow-hidden shadow-md"
       >
+        {/* Blurry 3D scroll-reactive background image */}
+        <motion.div
+          style={{
+            scale: useTransform(heroWordsScrollY, [0, -120], [1.06, 1.24]),
+            y: useTransform(heroWordsScrollY, [0, -120], [0, -35]),
+            rotateX: useTransform(heroWordsScrollY, [0, -120], [0, 8]),
+            transformPerspective: 900,
+          }}
+          className="absolute inset-0 z-0 pointer-events-none overflow-hidden will-change-transform"
+          aria-hidden="true"
+        >
+          <img
+            src="/images/published-papers-intro-bg.webp"
+            alt=""
+            className="w-full h-full object-cover object-center blur-[3px] opacity-65 scale-105"
+          />
+          <div className="absolute inset-0 bg-[#08284d]/40" />
+        </motion.div>
         {/* Subtle ambient gradient */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-500/15 via-transparent to-transparent" />
 

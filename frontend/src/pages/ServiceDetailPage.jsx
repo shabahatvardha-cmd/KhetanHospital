@@ -1,7 +1,6 @@
-﻿import React, { useState, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { PinRevealStack } from '../components/motion/PinRevealStack';
 import {
   ShieldCheck,
   Award,
@@ -18,7 +17,7 @@ import { surgeryImages } from '../data/imageConfig';
 import { Footer } from '../components/layout/Footer';
 
 /**
- * ðŸ¥ SURGICAL SERVICES FLOW ORDER (For Continuous Previous/Next Navigation)
+ * 🏥 SURGICAL SERVICES FLOW ORDER (For Continuous Previous/Next Navigation)
  */
 const SURGERY_FLOW = [
   { slug: 'robotic-knee-surgery', title: 'Robotic Knee Replacement', shortName: 'Robotic Knee', script: 'Sub-Millimeter' },
@@ -31,7 +30,7 @@ const SURGERY_FLOW = [
 ];
 
 /**
- * ðŸŽ¨ Tubik-Inspired Specialty Theming & Specifications with Detailed Clinical Points
+ * 🎨 Tubik-Inspired Specialty Theming & Specifications with Detailed Clinical Points
  */
 const SERVICE_SPECS = {
   'robotic-knee-surgery': {
@@ -44,7 +43,7 @@ const SERVICE_SPECS = {
     specLongevity: '20+ YEAR HIGH-FLEX IMPLANTS',
     bannerBg: 'bg-[#f59e0b] hover:bg-[#d97706] text-slate-950',
     footerHeadline: 'EXPERIENCE ADVANCED ROBOTIC PRECISION',
-    footerTagline: 'Sub-Millimeter Optical Guidance â€¢ Rapid 24-Hour Mobility Protocol',
+    footerTagline: 'Sub-Millimeter Optical Guidance • Rapid 24-Hour Mobility Protocol',
     cards: [
       {
         script: 'Kinematic Alignment',
@@ -84,7 +83,7 @@ const SERVICE_SPECS = {
     specLongevity: '20+ YEAR PROVEN LONGEVITY',
     bannerBg: 'bg-[#f59e0b] hover:bg-[#d97706] text-slate-950',
     footerHeadline: 'RESTORE NATURAL PAIN-FREE KNEE MOBILITY',
-    footerTagline: '20+ Year Survivorship Implants â€¢ Kinematic Tissue-Sparing Realignment',
+    footerTagline: '20+ Year Survivorship Implants • Kinematic Tissue-Sparing Realignment',
     cards: [
       {
         script: 'Total Joint Restoration',
@@ -124,7 +123,7 @@ const SERVICE_SPECS = {
     specLongevity: 'LIFELONG LOW-WEAR BEARINGS',
     bannerBg: 'bg-[#10b981] hover:bg-[#059669] text-white',
     footerHeadline: 'EXPERIENCE LIFELONG CERAMIC HIP PRECISION',
-    footerTagline: 'Direct Anterior Muscle Sparing â€¢ Lifelong Low-Wear Ceramic Bearings',
+    footerTagline: 'Direct Anterior Muscle Sparing • Lifelong Low-Wear Ceramic Bearings',
     cards: [
       {
         script: 'Muscle-Sparing',
@@ -164,7 +163,7 @@ const SERVICE_SPECS = {
     specLongevity: 'FULL OVERHEAD REACH RESTORED',
     bannerBg: 'bg-[#8b5cf6] hover:bg-[#7c3aed] text-white',
     footerHeadline: 'RESTORE HIGH-PERFORMANCE SHOULDER POWER',
-    footerTagline: 'High-Definition Keyhole Optics â€¢ Advanced Deltoid Biomechanical Mastery',
+    footerTagline: 'High-Definition Keyhole Optics • Advanced Deltoid Biomechanical Mastery',
     cards: [
       {
         script: 'Keyhole Optics',
@@ -204,7 +203,7 @@ const SERVICE_SPECS = {
     specLongevity: 'PERMANENT SPORTS STABILITY',
     bannerBg: 'bg-[#ef4444] hover:bg-[#dc2626] text-white',
     footerHeadline: 'RETURN TO PEAK ATHLETIC PERFORMANCE',
-    footerTagline: 'IOC Olympic Sports Protocol â€¢ Biological Meniscus Preservation',
+    footerTagline: 'IOC Olympic Sports Protocol • Biological Meniscus Preservation',
     cards: [
       {
         script: 'Anatomical Graft',
@@ -244,7 +243,7 @@ const SERVICE_SPECS = {
     specLongevity: 'PERMANENT SCIATICA RELIEF',
     bannerBg: 'bg-[#0d9488] hover:bg-[#0f766e] text-white',
     footerHeadline: 'MINIMALLY INVASIVE MICROSCOPIC SPINE RELIEF',
-    footerTagline: 'Targeted Nerve Decompression â€¢ Same-Day & 24-Hour Walking Protocol',
+    footerTagline: 'Targeted Nerve Decompression • Same-Day & 24-Hour Walking Protocol',
     cards: [
       {
         script: 'Tissue Sparing',
@@ -284,7 +283,7 @@ const SERVICE_SPECS = {
     specLongevity: 'PERMANENT STRUCTURAL FUSION',
     bannerBg: 'bg-[#2563eb] hover:bg-[#1d4ed8] text-white',
     footerHeadline: 'ADVANCED 3D ANATOMICAL FRACTURE RESTORATION',
-    footerTagline: 'UK Fellowship Trauma Mastery â€¢ 24/7 Emergency Pelvic & Polytrauma Care',
+    footerTagline: 'UK Fellowship Trauma Mastery • 24/7 Emergency Pelvic & Polytrauma Care',
     cards: [
       {
         script: 'High-Velocity Care',
@@ -326,7 +325,7 @@ const DEFAULT_SPEC = {
   specLongevity: '20+ YEAR IMPLANT SURVIVORSHIP',
   bannerBg: 'bg-[#f59e0b] hover:bg-[#d97706] text-slate-950',
   footerHeadline: 'EXPERIENCE ADVANCED CLINICAL SURGICAL PRECISION',
-  footerTagline: 'Sub-Millimeter Joint Excellence â€¢ Rapid 24-Hour Mobility Protocol',
+  footerTagline: 'Sub-Millimeter Joint Excellence • Rapid 24-Hour Mobility Protocol',
   cards: [
     {
       script: 'Advanced Arthroplasty',
@@ -357,37 +356,13 @@ const DEFAULT_SPEC = {
   ]
 };
 
-const PinCard = ({ children }) => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  return (
-    <div ref={ref} className="relative w-full h-[200vh]">
-      <div className="sticky top-[60px] h-[calc(100vh-60px)] w-full flex items-center justify-center px-4 sm:px-6 lg:px-8">
-        <div className="w-full max-w-6xl rounded-3xl overflow-hidden border border-slate-200/90 shadow-lg grid grid-cols-1 md:grid-cols-12 bg-white max-h-[calc(100vh-90px)]">
-          {children(scrollYProgress)}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const PinPoint = ({ progress, i, n, accent, pt }) => {
-  const start = 0.05 + i * (0.6 / n);
-  const end = start + 0.1;
-  const opacity = useTransform(progress, [start, end], [0, 1]);
-  const y = useTransform(progress, [start, end], [18, 0]);
-  return (
-    <motion.div style={{ opacity, y }} className="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
-      <span className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 shadow-2xs" style={{ backgroundColor: accent }} />
-      <div>
-        <strong className="font-semibold text-slate-900 mr-1">{pt.title}:</strong>
-        <span className="font-light text-slate-600">{pt.desc}</span>
-      </div>
-    </motion.div>
-  );
-};
-
 export const ServiceDetailPage = ({ onBookClick }) => {
+  const shutterTriggerRef = useRef(null);
+  const { scrollYProgress: shutterProgress } = useScroll({
+    target: shutterTriggerRef,
+    offset: ['start end', 'end end'],
+  });
+  const footerY = useTransform(shutterProgress, [0, 1], ['100%', '0%']);
   const params = useParams();
   const navigate = useNavigate();
   const currentSlug = params.chapterId || params.slug || 'knee-replacement';
@@ -418,68 +393,238 @@ export const ServiceDetailPage = ({ onBookClick }) => {
   return (
     <div className="relative w-full bg-[#faf8f5] text-slate-900 select-none">
 
-      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      {/* ─────────────────────────────────────────────────────────────
           SECTION 1: SPLIT-SCREEN MOTION HERO (Tubik Video Screen Separation)
           - Left Panel: Distinct Tint (#eae7df), STICKY PINNED in viewport
           - Right Panel: Warm Ivory (#faf8f5), SCROLLS INDEPENDENTLY
-      â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <section className="relative w-full bg-[#faf8f5] min-h-[calc(100vh-60px)] flex items-center py-6">
-        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-5 space-y-3">
-            <span className="font-script text-3xl block select-none" style={{ color: spec.accent }}>{spec.cards[0]?.script}</span>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-slate-900 leading-tight">{spec.cards[0]?.title}</h1>
-            {spec.cards[0]?.desc && <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light">{spec.cards[0].desc}</p>}
-            <div className="relative w-full max-w-[260px] aspect-square rounded-2xl overflow-hidden bg-white border-4 border-white shadow-lg">
-              <img src={spec.cards[0]?.image} alt={spec.cards[0]?.title} className="w-full h-full object-cover" />
+      ────────────────────────────────────────────────────────────── */}
+      <section className="relative w-full border-b border-slate-300/80">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
+
+          {/* ══════════════════════════════════════════════════════════
+              LEFT PANEL (5 Cols): STICKY PINNED VIEWPORT COMPARTMENT
+              Distinct background tint matching Tubik 00:00 - 00:06
+          ══════════════════════════════════════════════════════════ */}
+          <div className="lg:col-span-5 bg-[#eae7df] lg:sticky lg:top-[60px] lg:h-[calc(100vh-60px)] flex flex-col justify-between p-6 sm:p-8 lg:p-12 border-b lg:border-b-0 lg:border-r border-slate-300/80 z-20">
+
+            {/* Top Left: Minimalist Back Link */}
+            <div className="shrink-0">
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-500 hover:text-slate-900 transition-colors group cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+                <span>All Specialties</span>
+              </Link>
             </div>
+
+            {/* Center: The Core 3D/Visual Asset with Realistic Shadow & Floating Motion */}
+            <div className="my-auto flex items-center justify-center py-6 sm:py-10">
+              <motion.div
+                animate={{
+                  y: [0, -8, 0],
+                }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="relative w-full max-w-[270px] sm:max-w-[310px] lg:max-w-[350px] aspect-square rounded-3xl overflow-hidden bg-white shadow-[0_25px_60px_rgba(0,0,0,0.14)] border-4 border-white p-2.5 group"
+              >
+                <img
+                  src={imageAsset}
+                  alt={imageAlt}
+                  className="w-full h-full object-cover rounded-2xl group-hover:scale-103 transition-transform duration-700"
+                  loading="eager"
+                />
+              </motion.div>
+            </div>
+
+            {/* Bottom Left: Hospital Seal & Geographic Marker */}
+            <div className="shrink-0 flex items-center justify-between text-[11px] font-mono font-bold text-slate-500 uppercase tracking-widest pt-2 border-t border-slate-300/60">
+              <span>KHETAN HOSPITAL</span>
+              <span>GORAKHPUR &bull; UP</span>
+            </div>
+
           </div>
-          <div className="lg:col-span-7">
-            <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-slate-900 mb-3">Clinical Highlights &amp; Recovery</h2>
-            <motion.div
-              className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2"
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ staggerChildren: 0.1 }}
-            >
-              {spec.cards.flatMap((c) => c.points || []).map((pt, i) => (
-                <motion.div
-                  key={i}
-                  variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-start gap-2 text-xs text-slate-700 leading-snug"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5" style={{ backgroundColor: spec.accent }} />
-                  <div>
-                    <strong className="font-semibold text-slate-900 mr-1">{pt.title}:</strong>
-                    <span className="font-light text-slate-600">{pt.desc}</span>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
+
+          {/* ══════════════════════════════════════════════════════════
+              RIGHT PANEL (7 Cols): SCROLLING CONTENT FLOW
+              Warm Ivory (#faf8f5) that scrolls past the pinned left panel
+          ══════════════════════════════════════════════════════════ */}
+          <div className="lg:col-span-7 bg-[#faf8f5] p-6 sm:p-10 lg:p-14 xl:p-16 space-y-6 sm:space-y-8">
+
+            {/* Signature Layered Typography: Cursive Script Accent + Bold Sans-Serif Title */}
+            <div className="relative pt-2">
+              <span
+                className="font-script text-3xl sm:text-4xl lg:text-5xl block select-none pointer-events-none -mb-2 sm:-mb-3.5 transform -rotate-2 origin-left"
+                style={{ color: spec.accent }}
+              >
+                {spec.script}
+              </span>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-slate-900 leading-[0.95]">
+                {service.title}
+              </h1>
+            </div>
+
+            {/* 2 to 3 Line Concise Narrative */}
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light max-w-xl">
+              {service.summary}
+            </p>
+
+            {/* Solid Pill Action Trigger Button */}
+            <div className="pt-1">
+              <button
+                onClick={onBookClick}
+                className="px-8 py-3.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider text-slate-950 shadow-md hover:shadow-xl hover:scale-[1.02] transition-all duration-300 cursor-pointer"
+                style={{ backgroundColor: spec.accent }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = spec.accentHover; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = spec.accent; }}
+              >
+                Book Priority Consultation
+              </button>
+            </div>
+
+            {/* Technical Clinical Specifications Table (Tubik Nutritional Format) */}
+            <div className="pt-4 space-y-3 border-t border-slate-200">
+              <h3 className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-900">
+                CLINICAL SPECIFICATIONS &amp; BENCHMARKS
+              </h3>
+
+              <div className="space-y-2 text-xs font-mono">
+                <div className="flex justify-between items-center py-2 border-b border-slate-200/80 text-slate-600">
+                  <span className="font-semibold text-slate-500 uppercase">PRECISION TOLERANCE</span>
+                  <span className="font-bold text-slate-900">— {spec.specTolerance}</span>
+                </div>
+                <div className="flex justify-between items-center py-2 border-b border-slate-200/80 text-slate-600">
+                  <span className="font-semibold text-slate-500 uppercase">SAME-DAY MOBILITY</span>
+                  <span className="font-bold text-slate-900">— {spec.specMobility}</span>
+                </div>
+                <div className="flex justify-between items-center py-2 border-b border-slate-200/80 text-slate-600">
+                  <span className="font-semibold text-slate-500 uppercase">IMPLANT LONGEVITY</span>
+                  <span className="font-bold text-slate-900">— {spec.specLongevity}</span>
+                </div>
+              </div>
+
+              {/* Minimalist Square Outline Badges (Tubik 5-Badge Row) */}
+              <div className="pt-3 flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl border border-slate-300 flex items-center justify-center text-slate-700 bg-white shadow-2xs" title="UK Royal College Fellow">
+                  <Award className="w-4 h-4" />
+                </div>
+                <div className="w-9 h-9 rounded-xl border border-slate-300 flex items-center justify-center text-slate-700 bg-white shadow-2xs" title="Sub-Millimeter Robotic Precision">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div className="w-9 h-9 rounded-xl border border-slate-300 flex items-center justify-center text-slate-700 bg-white shadow-2xs" title="24-Hour Walking Protocol">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <div className="w-9 h-9 rounded-xl border border-slate-300 flex items-center justify-center text-slate-700 bg-white shadow-2xs" title="100% Sterile Modular OT">
+                  <Activity className="w-4 h-4" />
+                </div>
+                <div className="w-9 h-9 rounded-xl border border-slate-300 flex items-center justify-center text-slate-700 bg-white shadow-2xs" title="IOC Sports Medicine">
+                  <Stethoscope className="w-4 h-4" />
+                </div>
+              </div>
+
+            </div>
+
           </div>
+
         </div>
       </section>
 
-      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      {/* ─────────────────────────────────────────────────────────────
+          SECTION 2: STACKED HALF-AND-HALF CARDS WITH 4 CLINICAL POINTS
+          Spacious horizontal banners with alternating zigzag layout (Card 1: text left, pic right | Card 2: pic left, text right)
+      ────────────────────────────────────────────────────────────── */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-12 sm:space-y-16">
+
+        {spec.cards.map((card, cIdx) => {
+          const isReversed = cIdx % 2 === 1; // Last part swaps: picture on left, text on right
+
+          return (
+            <div
+              key={cIdx}
+              className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-lg grid grid-cols-1 md:grid-cols-12 bg-white"
+            >
+              {/* Text Block: Left on Card 1 (md:order-1), Right on Card 2 (md:order-2) */}
+              <div
+                className={`md:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 bg-gradient-to-br ${card.bg} ${isReversed ? 'md:order-2' : 'md:order-1'
+                  }`}
+              >
+                <div className="space-y-1">
+                  <span
+                    className="font-script text-2xl sm:text-3xl block select-none"
+                    style={{ color: spec.accent }}
+                  >
+                    {card.script}
+                  </span>
+
+                  <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-slate-900 leading-tight">
+                    {card.title}
+                  </h3>
+                </div>
+
+                {card.desc && (
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light pb-1 border-b border-slate-200/60">
+                    {card.desc}
+                  </p>
+                )}
+
+                {/* At least 4 Clinical Bullet Points */}
+                <div className="space-y-2.5 pt-1">
+                  {card.points?.map((pt, pIdx) => (
+                    <div key={pIdx} className="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 shadow-2xs"
+                        style={{ backgroundColor: spec.accent }}
+                      />
+                      <div>
+                        <strong className="font-semibold text-slate-900 mr-1">{pt.title}:</strong>
+                        <span className="font-light text-slate-600">{pt.desc}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+              </div>
+
+              {/* Photo Block: Right on Card 1 (md:order-2), Left on Card 2 (md:order-1) */}
+              <div
+                className={`md:col-span-6 relative min-h-[280px] md:min-h-auto overflow-hidden bg-slate-100 group ${isReversed ? 'md:order-1' : 'md:order-2'
+                  }`}
+              >
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          );
+        })}
+
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
           SECTION 3: BALANCED DUAL-DIRECTION NAVIGATION BANNER
           Tubik 00:11 Style: Previous Procedure on Left, Next Procedure on Right
-      â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      ────────────────────────────────────────────────────────────── */}
       <section className="w-full border-t border-b border-black/10 overflow-hidden">
         <div className={`grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black/15 ${spec.bannerBg}`}>
-          
-          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+          {/* ══════════════════════════════════════════════════════════
               LEFT SIDE: PREVIOUS PROCEDURE (Pointing Left <<)
-          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+          ══════════════════════════════════════════════════════════ */}
           <button
             onClick={() => {
               navigate(`/services/${prevSurgery.slug}`);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="w-full py-4 sm:py-6 px-6 sm:px-10 flex items-center justify-between text-left transition-all duration-300 group cursor-pointer hover:bg-black/10"
+            className="w-full py-8 sm:py-12 px-6 sm:px-10 flex items-center justify-between text-left transition-all duration-300 group cursor-pointer hover:bg-black/10"
           >
             <div className="flex items-center gap-3 sm:gap-6 min-w-0">
-              <motion.span 
+              <motion.span
                 animate={{ x: [0, -8, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                 className="text-2xl sm:text-5xl font-black tracking-tight shrink-0 select-none"
@@ -502,15 +647,15 @@ export const ServiceDetailPage = ({ onBookClick }) => {
             </div>
           </button>
 
-          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          {/* ══════════════════════════════════════════════════════════
               RIGHT SIDE: NEXT PROCEDURE (Pointing Right >>)
-          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+          ══════════════════════════════════════════════════════════ */}
           <button
             onClick={() => {
               navigate(`/services/${nextSurgery.slug}`);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="w-full py-4 sm:py-6 px-6 sm:px-10 flex items-center justify-between text-right transition-all duration-300 group cursor-pointer hover:bg-black/10"
+            className="w-full py-8 sm:py-12 px-6 sm:px-10 flex items-center justify-between text-right transition-all duration-300 group cursor-pointer hover:bg-black/10"
           >
             <div className="hidden sm:flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider group-hover:translate-x-2 transition-transform shrink-0 mr-4">
               <span>Next Procedure</span>
@@ -526,7 +671,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
                   {nextSurgery.title}
                 </span>
               </div>
-              <motion.span 
+              <motion.span
                 animate={{ x: [0, 8, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                 className="text-2xl sm:text-5xl font-black tracking-tight shrink-0 select-none"
@@ -539,12 +684,14 @@ export const ServiceDetailPage = ({ onBookClick }) => {
         </div>
       </section>
 
-      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      {/* ─────────────────────────────────────────────────────────────
           SECTION 4: CLEAN PATIENT FAQS ACCORDION ("DIRECT SURGEON ANSWERS")
-      â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      ────────────────────────────────────────────────────────────── */}
+      <div className="relative bg-[#f8fafc]">
+        <div className="sticky top-[72px] z-10">
       {service.faqs && (
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-8">
-          
+
           <div className="text-center space-y-1">
             <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase text-slate-400 block">
               CLINICAL CLARITY
@@ -571,9 +718,8 @@ export const ServiceDetailPage = ({ onBookClick }) => {
                       <span>{faq.q}</span>
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-slate-400 transition-transform duration-300 shrink-0 ${
-                        isOpen ? 'rotate-180 text-slate-900' : ''
-                      }`}
+                      className={`w-4 h-4 text-slate-400 transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180 text-slate-900' : ''
+                        }`}
                     />
                   </button>
 
@@ -599,12 +745,19 @@ export const ServiceDetailPage = ({ onBookClick }) => {
 
         </section>
       )}
+        </div>
+        <div ref={shutterTriggerRef} className="h-[100vh] pointer-events-none" />
+      </div>
 
-      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      {/* ─────────────────────────────────────────────────────────────
           SECTION 5: COMPREHENSIVE HOSPITAL SHUTTER FOOTER
-      â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div className="h-[30vh] bg-[#f8fafc]" />
-      <Footer isShutter={true} onBookClick={onBookClick} themeSpec={spec} serviceTitle={service.title} />
+      ────────────────────────────────────────────────────────────── */}
+      <motion.div
+        style={{ y: footerY }}
+        className="fixed inset-x-0 bottom-0 z-20 h-[calc(100vh-72px)] overflow-y-auto shadow-[0_-25px_50px_rgba(0,0,0,0.45)] will-change-transform"
+      >
+        <Footer isShutter={true} onBookClick={onBookClick} themeSpec={spec} serviceTitle={service.title} />
+      </motion.div>
 
     </div>
   );

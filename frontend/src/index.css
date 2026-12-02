@@ -135,3 +135,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Hide Google Translate injected top banner, spinner buffer, and tooltip */
+.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.goog-te-spinner-pos,
+#goog-gt-tt {
+  display: none !important;
+  visibility: hidden !important;
+}
+body {
+  top: 0 !important;
+}
+
+/* Prevent horizontal overflow on mobile while preserving position: sticky */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}

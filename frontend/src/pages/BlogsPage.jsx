@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useParams, useSearchParams } from 'react-router-dom';
 import {
   Search,
@@ -13,6 +14,7 @@ import {
 import { allBlogs, clinicInfo } from '../data/clinicContent';
 import { KineticDualTitle } from '../components/motion/KineticDualTitle';
 import { Footer } from '../components/layout/Footer';
+import { BlogsIntro3DBackground } from '../components/blogs/BlogsIntro3DBackground';
 
 /**
  * 🏥 BLOGS & PATIENT EDUCATION HUB
@@ -33,6 +35,16 @@ export const BlogsPage = ({ onBookClick }) => {
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || searchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'All');
   const [copiedLink, setCopiedLink] = useState(false);
+
+  const shutterTriggerRef = useRef(null);
+  const { scrollYProgress: shutterScroll } = useScroll({
+    target: shutterTriggerRef,
+    offset: ['start end', 'end end'],
+  });
+  const blogsScale = useTransform(shutterScroll, [0, 0.85], [1, 0.94]);
+  const blogsOpacity = useTransform(shutterScroll, [0, 0.85], [1, 0.4]);
+  const blogsY = useTransform(shutterScroll, [0, 0.85], [0, -35]);
+  const footerY = useTransform(shutterScroll, [0.05, 0.95], ['100%', '0%']);
 
   // If URL has a slug parameter, open that blog automatically
   useEffect(() => {
@@ -65,7 +77,7 @@ export const BlogsPage = ({ onBookClick }) => {
 
   // Filtered blogs based on comprehensive search across EVERYTHING (title, excerpt, content, tags)
   const filteredBlogs = useMemo(() => {
-    return allBlogs.filter(b => {
+    const matches = allBlogs.filter(b => {
       // Category filter (if set from URL parameter)
       if (selectedCategory && selectedCategory !== 'All') {
         const matchesCategory =
@@ -90,6 +102,9 @@ export const BlogsPage = ({ onBookClick }) => {
 
       return queryWords.every(word => articleCorpus.includes(word));
     });
+
+    const isUnfiltered = (!searchQuery || !searchQuery.trim()) && (!selectedCategory || selectedCategory === 'All');
+    return isUnfiltered ? matches.slice(0, 60) : matches;
   }, [searchQuery, selectedCategory]);
 
   // Distribute into 5 columns for Desktop (Up / Down / Up / Down / Up)
@@ -172,230 +187,192 @@ export const BlogsPage = ({ onBookClick }) => {
   );
 
   return (
-    <div className="relative w-full bg-[#f1f5f9] text-slate-900 select-none overflow-hidden min-h-screen">
-
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 1: EDITORIAL HEADER & QUICK SEARCH
+    <div className="relative w-full bg-[#0f172a] text-slate-900 select-none overflow-x-clip min-h-screen">
+      <motion.div
+        style={{ scale: blogsScale, opacity: blogsOpacity, y: blogsY, transformOrigin: 'center center' }}
+        className="sticky bottom-0 z-10 min-h-[calc(100vh-72px)] bg-[#f1f5f9] will-change-transform relative"
+      >
+        {/* ─────────────────────────────────────────────────────────────
+          SECTION 1: FULL-SCREEN STICKY EDITORIAL HEADER & QUICK SEARCH
       ────────────────────────────────────────────────────────────── */}
-      <section className="relative w-full border-b border-slate-200/90 pt-6 sm:pt-8 pb-6 sm:pb-7 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto space-y-5">
+        <section className="sticky top-[58px] sm:top-[60px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-60px)] flex flex-col justify-center border-b border-cyan-500/20 py-8 px-4 sm:px-6 lg:px-8 bg-[#020b18] overflow-hidden">
+          <BlogsIntro3DBackground />
+          <div className="relative z-10 max-w-7xl mx-auto w-full space-y-5">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
 
-            {/* Left Column: Bold Dual-Box Lockup */}
-            <div className="lg:col-span-7 space-y-3">
-              <KineticDualTitle
-                primaryText="CLINICAL INSIGHTS"
-                secondaryText="61 MEDICAL GUIDES"
-              />
+              {/* Left Column: Bold Dual-Box Lockup */}
+              <div className="lg:col-span-7 space-y-3">
+                <KineticDualTitle
+                  primaryText="CLINICAL INSIGHTS"
+                  secondaryText="60 MEDICAL GUIDES"
+                />
 
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight pt-1">
-                Orthopedic Recovery Guides &amp; Surgical Checklists
-              </h1>
+                <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight pt-1">
+                  Orthopedic Recovery Guides &amp; Surgical Checklists
+                </h1>
 
-              <p className="text-xs sm:text-sm font-extrabold text-slate-700 leading-relaxed tracking-tight max-w-xl">
-                Written and curated directly by Dr. Vatsal Khetan (M.Ch Knee UK, FRCS Edinburgh). Clear, patient-first clinical guidance on robotic joint replacement, rapid 24-hour ambulation, keyhole sports recovery, and arthritis prevention.
-              </p>
-
-              {/* Instant Search Bar with Vertically Centered Lens & Popular Topic Tags */}
-              <div className="w-full max-w-xl space-y-2.5 pt-1">
-                <div className="relative flex items-center">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
-                  <input
-                    type="text"
-                    placeholder="Search all guides: Robotic Knee, ACL, Hip, Joint Preservation, Shoulder..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-9 py-2.5 rounded-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white text-slate-900 placeholder-slate-400 border border-slate-300 focus:outline-hidden focus:border-[#08284d] text-xs font-extrabold tracking-tight shadow-2xs transition-all"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer p-0.5"
-                      aria-label="Clear search"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-
-
-              </div>
-            </div>
-
-            {/* Right Column: Specification Standard Card (Matched to Authentic Surgical Excellence Font Style) */}
-            <div className="lg:col-span-5 space-y-3.5">
-              <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/60 border-l-4 border-l-[#f59e0b] border border-amber-200/80 shadow-xs space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-[#08284d] tracking-tight uppercase">
-                    KNOWLEDGE SPECIFICATION : 2024
-                  </span>
-                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded bg-[#f59e0b] text-[#08284d] tracking-tight">
-                    EVIDENCE BACKED
-                  </span>
-                </div>
-                <h2 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-snug">
-                  Khetan Hospital Patient Education Repository
-                </h2>
-                <p className="text-xs font-extrabold text-slate-700 leading-relaxed tracking-tight">
-                  Every guide bridges complex surgical knowledge into simple, actionable steps. No jargon, no ambiguity—empowering patients and families with transparent clinical clarity.
+                <p className="text-xs sm:text-sm font-extrabold text-sky-100 leading-relaxed tracking-tight max-w-xl">
+                  Written and curated directly by Dr. Vatsal Khetan (M.Ch Knee UK, FRCS Edinburgh). Clear, patient-first clinical guidance on robotic joint replacement, rapid 24-hour ambulation, keyhole sports recovery, and arthritis prevention.
                 </p>
+
+                {/* Instant Search Bar with Vertically Centered Lens & Popular Topic Tags */}
+                <div className="w-full max-w-xl space-y-2.5 pt-1">
+                  <div className="relative flex items-center">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
+                    <input
+                      type="text"
+                      placeholder="Search all guides: Robotic Knee, ACL, Hip, Joint Preservation, Shoulder..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full pl-10 pr-9 py-2.5 rounded-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white text-slate-900 placeholder-slate-400 border border-slate-300 focus:outline-hidden focus:border-[#08284d] text-xs font-extrabold tracking-tight shadow-2xs transition-all"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery('')}
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer p-0.5"
+                        aria-label="Clear search"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+
+                </div>
               </div>
 
-              {/* Quick Counter */}
-              <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-extrabold text-slate-700 tracking-tight">
-                <span>Showing <strong>{filteredBlogs.length}</strong> of <strong>{allBlogs.length}</strong> guides</span>
-                <span className="text-sky-800 font-extrabold">100% Free Access</span>
+              {/* Right Column: Specification Standard Card (Matched to Authentic Surgical Excellence Font Style) */}
+              <div className="lg:col-span-5 space-y-3.5">
+                <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/60 border-l-4 border-l-[#f59e0b] border border-amber-200/80 shadow-xs space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold text-[#08284d] tracking-tight uppercase">
+                      KNOWLEDGE SPECIFICATION : 2024
+                    </span>
+                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded bg-[#f59e0b] text-[#08284d] tracking-tight">
+                      EVIDENCE BACKED
+                    </span>
+                  </div>
+                  <h2 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-snug">
+                    Khetan Hospital Patient Education Repository
+                  </h2>
+                  <p className="text-xs font-extrabold text-slate-700 leading-relaxed tracking-tight">
+                    Every guide bridges complex surgical knowledge into simple, actionable steps. No jargon, no ambiguity—empowering patients and families with transparent clinical clarity.
+                  </p>
+                </div>
+
+                {/* Quick Counter */}
+                <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-extrabold text-slate-700 tracking-tight">
+                  <span>Showing <strong>{filteredBlogs.length}</strong> of <strong>{allBlogs.length}</strong> guides</span>
+                  <span className="text-sky-800 font-extrabold">100% Free Access</span>
+                </div>
               </div>
+
             </div>
 
           </div>
+        </section>
 
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 2: TRUE MYNTRA 5-COLUMN STAGGERED MASONRY
-          - Shifted directly up (removed category buttons & huge dead gap)
-          - 5 columns on desktop, 3 on tablet, 2 on mobile
+        {/* ─────────────────────────────────────────────────────────────
+          SECTION 2: RISING SHUTTER MASONRY GRID (Covers Header on Scroll)
       ────────────────────────────────────────────────────────────── */}
-      <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-20">
+        <div className="relative z-10 bg-[#f1f5f9]/65 backdrop-blur-[2px] rounded-t-[28px] sm:rounded-t-[40px] shadow-[0_-20px_50px_rgba(15,23,42,0.22)]">
+          <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-20">
 
-        {/* Clean, tight feed header */}
-        <div className="flex items-baseline justify-between pb-3 sm:pb-4">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            {searchQuery ? `Guides Matching "${searchQuery}"` : 'All Clinical Patient Guides'}
-          </h2>
-          <span className="text-xs font-extrabold text-slate-500 tracking-tight">
-            {filteredBlogs.length} Guides Available
-          </span>
-        </div>
-
-        {/* ── Myntra Up-and-Down Alternating Staggered Feed ── */}
-        {filteredBlogs.length > 0 ? (
-          <>
-            {/* Desktop: 5-Column Alternating Up / Down (lg & up) */}
-            <div className="hidden lg:grid grid-cols-5 gap-5 items-start">
-              {/* Column 0: UP */}
-              <div className="flex flex-col gap-5 pt-0">
-                {cols5[0].map((blog, idx) => renderCard(blog, `col0-${blog.id || idx}`))}
-              </div>
-
-              {/* Column 1: DOWN (Shifted down by 64px) */}
-              <div className="flex flex-col gap-5 pt-16">
-                {cols5[1].map((blog, idx) => renderCard(blog, `col1-${blog.id || idx}`))}
-              </div>
-
-              {/* Column 2: UP */}
-              <div className="flex flex-col gap-5 pt-0">
-                {cols5[2].map((blog, idx) => renderCard(blog, `col2-${blog.id || idx}`))}
-              </div>
-
-              {/* Column 3: DOWN (Shifted down by 64px) */}
-              <div className="flex flex-col gap-5 pt-16">
-                {cols5[3].map((blog, idx) => renderCard(blog, `col3-${blog.id || idx}`))}
-              </div>
-
-              {/* Column 4: UP */}
-              <div className="flex flex-col gap-5 pt-0">
-                {cols5[4].map((blog, idx) => renderCard(blog, `col4-${blog.id || idx}`))}
-              </div>
-            </div>
-
-            {/* Tablet: 3-Column Alternating Up / Down (md to lg) */}
-            <div className="hidden md:grid lg:hidden grid-cols-3 gap-4 items-start">
-              {/* Column 0: UP */}
-              <div className="flex flex-col gap-4 pt-0">
-                {cols3[0].map((blog, idx) => renderCard(blog, `tab0-${blog.id || idx}`))}
-              </div>
-
-              {/* Column 1: DOWN (Shifted down by 48px) */}
-              <div className="flex flex-col gap-4 pt-12">
-                {cols3[1].map((blog, idx) => renderCard(blog, `tab1-${blog.id || idx}`))}
-              </div>
-
-              {/* Column 2: UP */}
-              <div className="flex flex-col gap-4 pt-0">
-                {cols3[2].map((blog, idx) => renderCard(blog, `tab2-${blog.id || idx}`))}
-              </div>
-            </div>
-
-            {/* Mobile: 2-Column Alternating Up / Down (sm & below) */}
-            <div className="grid md:hidden grid-cols-2 gap-3.5 items-start">
-              {/* Column 0: UP */}
-              <div className="flex flex-col gap-3.5 pt-0">
-                {cols2[0].map((blog, idx) => renderCard(blog, `mob0-${blog.id || idx}`))}
-              </div>
-
-              {/* Column 1: DOWN (Shifted down by 40px) */}
-              <div className="flex flex-col gap-3.5 pt-10">
-                {cols2[1].map((blog, idx) => renderCard(blog, `mob1-${blog.id || idx}`))}
-              </div>
-            </div>
-          </>
-        ) : (
-          <div className="bg-white rounded-2xl p-12 text-center border-2 border-slate-900 shadow-xs max-w-lg mx-auto">
-            <BookOpen className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-            <h3 className="text-base font-extrabold text-slate-900 tracking-tight">No articles found matching "{searchQuery}"</h3>
-            <p className="text-xs font-extrabold text-slate-500 tracking-tight mt-1.5">Try another surgical keyword or tap any of the popular topics above.</p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedCategory('All');
-              }}
-              className="mt-5 px-6 py-2.5 rounded-full text-xs font-extrabold tracking-tight bg-[#08284d] text-white hover:bg-sky-700 transition-colors cursor-pointer shadow-xs"
-            >
-              Clear Search &amp; Show All
-            </button>
-          </div>
-        )}
-
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 4: MONOLITHIC SATURATED COBALT CLOSING BANNER
-      ────────────────────────────────────────────────────────────── */}
-      <section className="w-full bg-[#08284d] text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-black/20">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-
-          {/* Left: Circular Hospital Seal & Headline */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-            <div className="w-16 h-16 rounded-full border-2 border-white/30 flex items-center justify-center shrink-0 shadow-inner bg-white/5">
-              <div className="w-11 h-11 rounded-full border border-white/60 flex items-center justify-center text-white font-black text-xs">
-                KH
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight">
-                ORTHOPAEDIC PATIENT EDUCATION ONLY
+            {/* Clean, tight feed header */}
+            <div className="flex items-baseline justify-between pb-3 sm:pb-4">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                {searchQuery ? `Guides Matching "${searchQuery}"` : 'All Clinical Patient Guides'}
               </h2>
-              <p className="text-xs text-slate-300 font-light max-w-lg">
-                Evidence-based surgical knowledge empowering patients with clarity, safety, and rapid recovery across Purvanchal.
-              </p>
+              <span className="text-xs font-extrabold text-slate-500 tracking-tight">
+                {filteredBlogs.length} Guides Available
+              </span>
             </div>
-          </div>
 
-          {/* Right: Golden Pill Call to Action Button */}
-          <div className="shrink-0">
-            <button
-              onClick={onBookClick}
-              className="px-8 py-3.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider bg-[#f59e0b] hover:bg-[#d97706] text-[#08284d] shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer"
-            >
-              Book Priority Consultation &rarr;
-            </button>
-          </div>
+            {/* ── Myntra Up-and-Down Alternating Staggered Feed ── */}
+            {filteredBlogs.length > 0 ? (
+              <>
+                {/* Desktop: 5-Column Alternating Up / Down (lg & up) */}
+                <div className="hidden lg:grid grid-cols-5 gap-5 items-start">
+                  {/* Column 0: UP */}
+                  <div className="flex flex-col gap-5 pt-0">
+                    {cols5[0].map((blog, idx) => renderCard(blog, `col0-${blog.id || idx}`))}
+                  </div>
 
+                  {/* Column 1: DOWN (Shifted down by 64px) */}
+                  <div className="flex flex-col gap-5 pt-16">
+                    {cols5[1].map((blog, idx) => renderCard(blog, `col1-${blog.id || idx}`))}
+                  </div>
+
+                  {/* Column 2: UP */}
+                  <div className="flex flex-col gap-5 pt-0">
+                    {cols5[2].map((blog, idx) => renderCard(blog, `col2-${blog.id || idx}`))}
+                  </div>
+
+                  {/* Column 3: DOWN (Shifted down by 64px) */}
+                  <div className="flex flex-col gap-5 pt-16">
+                    {cols5[3].map((blog, idx) => renderCard(blog, `col3-${blog.id || idx}`))}
+                  </div>
+
+                  {/* Column 4: UP */}
+                  <div className="flex flex-col gap-5 pt-0">
+                    {cols5[4].map((blog, idx) => renderCard(blog, `col4-${blog.id || idx}`))}
+                  </div>
+                </div>
+
+                {/* Tablet: 3-Column Alternating Up / Down (md to lg) */}
+                <div className="hidden md:grid lg:hidden grid-cols-3 gap-4 items-start">
+                  {/* Column 0: UP */}
+                  <div className="flex flex-col gap-4 pt-0">
+                    {cols3[0].map((blog, idx) => renderCard(blog, `tab0-${blog.id || idx}`))}
+                  </div>
+
+                  {/* Column 1: DOWN (Shifted down by 48px) */}
+                  <div className="flex flex-col gap-4 pt-12">
+                    {cols3[1].map((blog, idx) => renderCard(blog, `tab1-${blog.id || idx}`))}
+                  </div>
+
+                  {/* Column 2: UP */}
+                  <div className="flex flex-col gap-4 pt-0">
+                    {cols3[2].map((blog, idx) => renderCard(blog, `tab2-${blog.id || idx}`))}
+                  </div>
+                </div>
+
+                {/* Mobile: 2-Column Alternating Up / Down (sm & below) */}
+                <div className="grid md:hidden grid-cols-2 gap-3.5 items-start">
+                  {/* Column 0: UP */}
+                  <div className="flex flex-col gap-3.5 pt-0">
+                    {cols2[0].map((blog, idx) => renderCard(blog, `mob0-${blog.id || idx}`))}
+                  </div>
+
+                  {/* Column 1: DOWN (Shifted down by 40px) */}
+                  <div className="flex flex-col gap-3.5 pt-10">
+                    {cols2[1].map((blog, idx) => renderCard(blog, `mob1-${blog.id || idx}`))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="bg-white rounded-2xl p-12 text-center border-2 border-slate-900 shadow-xs max-w-lg mx-auto">
+                <BookOpen className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+                <h3 className="text-base font-extrabold text-slate-900 tracking-tight">No articles found matching "{searchQuery}"</h3>
+                <p className="text-xs font-extrabold text-slate-500 tracking-tight mt-1.5">Try another surgical keyword or tap any of the popular topics above.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedCategory('All');
+                  }}
+                  className="mt-5 px-6 py-2.5 rounded-full text-xs font-extrabold tracking-tight bg-[#08284d] text-white hover:bg-sky-700 transition-colors cursor-pointer shadow-xs"
+                >
+                  Clear Search &amp; Show All
+                </button>
+              </div>
+            )}
+
+          </section>
         </div>
-
-        {/* Minimal White Bottom Divider Line */}
-        <div className="max-w-5xl mx-auto mt-10 pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-slate-400 gap-2">
-          <span>Khetan Hospital &bull; Vikas Nagar, Bargadawa, Gorakhpur</span>
-          <span>Centralized Helpline: +91 96623 65917</span>
-        </div>
-      </section>
+      </motion.div>
 
       {/* ─────────────────────────────────────────────────────────────
           SECTION 5: IN-DEPTH ARTICLE READER MODAL (On Card Click)
@@ -503,9 +480,18 @@ export const BlogsPage = ({ onBookClick }) => {
         </div>
       )}
 
-      {/* Hospital Footer */}
-      <div className="h-[40vh] bg-slate-50" />
-      <Footer isShutter={true} onBookClick={onBookClick} />
+      {/* Scroll runway driving the Home-style shutter reveal */}
+      <div ref={shutterTriggerRef} className="relative w-full pointer-events-none" style={{ height: '90vh' }} />
+
+      {/* Hospital Shutter Footer (Glides up over receding blogs content, stopping below Navbar) */}
+      <div className="fixed inset-x-0 bottom-0 z-20 h-[calc(100vh-72px)] w-full overflow-hidden pointer-events-none">
+        <motion.div
+          style={{ y: footerY }}
+          className="w-full h-full pointer-events-auto will-change-transform"
+        >
+          <Footer isShutter={true} onBookClick={onBookClick} />
+        </motion.div>
+      </div>
 
     </div>
   );
