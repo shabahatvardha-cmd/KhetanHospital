@@ -218,19 +218,16 @@ export const AboutPage = ({ onBookClick }) => {
   const [isPosterModalOpen, setIsPosterModalOpen] = useState(false);
   const [expandedStage, setExpandedStage] = useState(null);
 
-  // Section 2: Dynamic Smooth Card Swap (Continuous swap whether cursor is hovered or not)
+  // Section 2: One-time Smooth Card Swap (swaps once when in view and stays in place)
   const [isStageSwapped, setIsStageSwapped] = useState(false);
-  const isStageInView = useInView(floatingStageRef, { amount: 0.25 });
+  const isStageInView = useInView(floatingStageRef, { once: true, amount: 0.25 });
 
   useEffect(() => {
-    if (!isStageInView) return;
-
-    // Smooth continuous swap every 2.5s, whether hovered or not
-    const delay = isStageSwapped ? 7500 : 7500;
+    if (!isStageInView || isStageSwapped) return;
 
     const timer = setTimeout(() => {
-      setIsStageSwapped(prev => !prev);
-    }, delay);
+      setIsStageSwapped(true);
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, [isStageInView, isStageSwapped]);
@@ -553,19 +550,13 @@ export const AboutPage = ({ onBookClick }) => {
                 className={`relative flex items-center justify-center w-full cursor-pointer select-none ${isStageSwapped ? 'lg:col-span-7 lg:order-2 order-2' : 'lg:col-span-7 lg:order-1 order-1'
                   }`}
               >
-                <motion.div
-                  style={prefersReducedMotion ? {} : {
-                    y: posterSlowY,
-                    opacity: posterSlowOpacity,
-                    scale: posterSlowScale,
-                    rotateX: posterSlowRotateX,
-                  }}
-                  className="relative w-full max-w-lg aspect-[16/10] rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-slate-950 cursor-pointer group will-change-transform"
+                <div
+                  className="relative w-full max-w-lg aspect-[16/10] rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-slate-950 cursor-pointer group"
                 >
                   <img
                     src="/images/surgeries/robotic-knee.webp"
                     alt="Sub-millimeter robotic CT knee navigation at Khetan Hospital"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover"
                   />
 
                   {/* Laser Scanning Line */}
@@ -583,7 +574,7 @@ export const AboutPage = ({ onBookClick }) => {
                     </div>
                     <span className="text-[10px] font-mono text-emerald-400 font-bold shrink-0">24H WALKING</span>
                   </div>
-                </motion.div>
+                </div>
               </motion.div>
 
               {/* Executive Profile Card: Dr. Vatsal Khetan (Smooth 1.1s glide) */}
@@ -592,7 +583,6 @@ export const AboutPage = ({ onBookClick }) => {
                 transition={{
                   layout: { duration: 1.6, ease: [0.25, 1, 0.5, 1] }
                 }}
-                style={prefersReducedMotion ? {} : { y: cardParallaxY }}
                 onClick={() => setIsStageSwapped(prev => !prev)}
                 className={`w-full bg-white/95 border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 text-slate-900 backdrop-blur-md cursor-pointer select-none ${isStageSwapped ? 'lg:col-span-5 lg:order-1 order-1' : 'lg:col-span-5 lg:order-2 order-2'
                   }`}

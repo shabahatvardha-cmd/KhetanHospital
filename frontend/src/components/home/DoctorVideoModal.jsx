@@ -40,101 +40,63 @@ export const DoctorVideoModal = ({ isOpen, onClose, initialIndex = 0 }) => {
           className="fixed inset-0 bg-slate-950/80 backdrop-blur-md transition-opacity"
         />
 
-        {/* Modal Window */}
+        {/* Minimal Modal Window: Video + 2 Video Switcher + Profile Link + Close */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-md max-h-[92vh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-200 z-10 my-auto flex flex-col"
+          className="relative w-full max-w-[360px] z-10 my-auto flex flex-col items-center gap-2.5"
         >
-          {/* Header Bar with Instagram Gradient Accent */}
-          <div className="relative p-3 sm:p-4 bg-gradient-to-r from-slate-900 via-[#08284d] to-slate-900 text-white flex items-center justify-between border-b border-white/10 shrink-0">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 p-0.5 flex items-center justify-center shadow-md shrink-0">
-                <div className="w-full h-full bg-slate-900 rounded-[9px] flex items-center justify-center">
-                  <Instagram className="w-4 h-4 text-rose-400" />
-                </div>
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <h3 className="text-xs sm:text-sm font-extrabold text-white tracking-tight truncate">
-                    Dr. Vatsal Khetan
-                  </h3>
-                  <span className="px-1 py-0.2 rounded text-[8.5px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30 shrink-0">
-                    FRCS (Edin)
-                  </span>
-                </div>
-                <p className="text-[10px] text-slate-300 font-mono truncate">
-                  {INSTAGRAM_PROFILE.handle}
-                </p>
-              </div>
+          {/* Top Controls: 2 Video Links + Profile Link + Close */}
+          <div className="w-full flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 flex-1 min-w-0">
+              {DOCTOR_REELS.map((reel, idx) => (
+                <button
+                  key={reel.id}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`flex-1 py-1.5 px-2.5 rounded-full text-[11px] font-bold transition-all text-center truncate cursor-pointer ${
+                    activeIndex === idx
+                      ? 'bg-amber-400 text-slate-950 shadow-md'
+                      : 'bg-white/15 text-white hover:bg-white/25 backdrop-blur-md'
+                  }`}
+                >
+                  {idx === 0 ? '1. Why Knee Surgeon' : '2. DAA Technique'}
+                </button>
+              ))}
             </div>
+
+            <a
+              href={INSTAGRAM_PROFILE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={INSTAGRAM_PROFILE.handle}
+              className="p-2 rounded-full bg-white/15 hover:bg-rose-500 text-white backdrop-blur-md transition-colors shrink-0"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
 
             <button
               onClick={onClose}
               aria-label="Close video player"
-              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
+              className="p-2 rounded-full bg-white/15 hover:bg-rose-600 text-white backdrop-blur-md transition-colors cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Reel Switcher Tabs */}
-          <div className="p-1.5 sm:p-2 bg-slate-100 border-b border-slate-200 flex items-center gap-1.5 shrink-0">
-            {DOCTOR_REELS.map((reel, idx) => (
-              <button
-                key={reel.id}
-                onClick={() => setActiveIndex(idx)}
-                className={`flex-1 py-1.5 px-2 rounded-lg text-[10px] sm:text-[11px] font-bold transition-all text-center truncate cursor-pointer ${
-                  activeIndex === idx
-                    ? 'bg-[#08284d] text-white shadow-xs'
-                    : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200/60'
-                }`}
-              >
-                <span className="block truncate">
-                  {idx === 0 ? '🎬 1. Why Knee Surgeon' : '🔬 2. DAA Technique'}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* Video Player Frame with Mobile-Safe Flexible Height */}
-          <div className="p-2 sm:p-3 bg-slate-50 flex flex-col items-center overflow-y-auto flex-1">
-            <div className="relative w-full max-w-[340px] h-[360px] xs:h-[400px] sm:h-[460px] max-h-[58vh] rounded-2xl overflow-hidden bg-black shadow-lg border border-slate-300/80 shrink-0">
-              <iframe
-                key={currentReel.id}
-                src={currentReel.embedUrl}
-                className="w-full h-full border-0 select-none"
-                frameBorder="0"
-                scrolling="no"
-                allowTransparency="true"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                title={currentReel.title}
-              />
-            </div>
-
-            {/* Video Context & Direct Instagram Trigger */}
-            <div className="w-full max-w-[340px] mt-2 space-y-1.5 text-center">
-              <p className="text-[11px] text-slate-600 font-medium leading-snug">
-                {currentReel.description}
-              </p>
-
-              <div className="pt-0.5 flex items-center justify-between gap-2">
-                <span className="text-[9.5px] font-mono text-slate-400 uppercase tracking-wider">
-                  Instagram Verified Reel
-                </span>
-                <a
-                  href={currentReel.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 hover:text-rose-700 transition-colors"
-                >
-                  <span>Open in Instagram</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-            </div>
+          {/* Clean Video Player Frame */}
+          <div className="relative w-full h-[420px] sm:h-[480px] max-h-[75vh] rounded-2xl overflow-hidden bg-black shadow-2xl">
+            <iframe
+              key={currentReel.id}
+              src={currentReel.embedUrl}
+              className="w-full h-full border-0 select-none"
+              frameBorder="0"
+              scrolling="no"
+              allowTransparency="true"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              title={currentReel.title}
+            />
           </div>
         </motion.div>
       </div>

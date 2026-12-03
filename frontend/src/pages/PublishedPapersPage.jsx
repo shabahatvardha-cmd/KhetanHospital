@@ -669,8 +669,7 @@ export const PublishedPapersPage = ({ onBookClick }) => {
           â€¢ Top pull handle & 24/7 Clinical Excellence Banner
           â€¢ Fully reversible when scrolling back up
           â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div className="h-[50vh] pointer-events-none" />
-      <div ref={shutterTriggerRef} className="h-[110vh] pointer-events-none" />
+      <div ref={shutterTriggerRef} className="h-[45vh] pointer-events-none" />
       <motion.div
         ref={footerRef}
         style={{ y: footerY }}

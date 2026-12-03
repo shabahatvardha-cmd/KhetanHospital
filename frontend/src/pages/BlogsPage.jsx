@@ -278,7 +278,7 @@ export const BlogsPage = ({ onBookClick }) => {
           SECTION 2: RISING SHUTTER MASONRY GRID (Covers Header on Scroll)
       ────────────────────────────────────────────────────────────── */}
         <div className="relative z-10 bg-[#f1f5f9]/65 backdrop-blur-[2px] rounded-t-[28px] sm:rounded-t-[40px] shadow-[0_-20px_50px_rgba(15,23,42,0.22)]">
-          <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-20">
+          <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-10">
 
             {/* Clean, tight feed header */}
             <div className="flex items-baseline justify-between pb-3 sm:pb-4">

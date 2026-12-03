@@ -536,7 +536,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
           SECTION 2: STACKED HALF-AND-HALF CARDS WITH 4 CLINICAL POINTS
           Spacious horizontal banners with alternating zigzag layout (Card 1: text left, pic right | Card 2: pic left, text right)
       ────────────────────────────────────────────────────────────── */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-12 sm:space-y-16">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12 sm:space-y-16">
 
         {spec.cards.map((card, cIdx) => {
           const isReversed = cIdx % 2 === 1; // Last part swaps: picture on left, text on right
@@ -690,7 +690,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
       <div className="relative bg-[#f8fafc]">
         <div className="sticky top-[72px] z-10">
       {service.faqs && (
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-8">
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
 
           <div className="text-center space-y-1">
             <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase text-slate-400 block">
@@ -746,7 +746,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
         </section>
       )}
         </div>
-        <div ref={shutterTriggerRef} className="h-[100vh] pointer-events-none" />
+        <div ref={shutterTriggerRef} className="h-[45vh] pointer-events-none" />
       </div>
 
       {/* ─────────────────────────────────────────────────────────────

@@ -116,17 +116,14 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
   const [expandedMoment, setExpandedMoment] = useState(null);
   const [isStageSwapped, setIsStageSwapped] = useState(false);
 
-  const isStageInView = useInView(floatingStageRef, { amount: 0.25 });
+  const isStageInView = useInView(floatingStageRef, { once: true, amount: 0.25 });
 
   useEffect(() => {
-    if (!isStageInView) return;
-
-    // Smooth continuous swap every 2.5s, whether hovered or not
-    const delay = isStageSwapped ? 2800 : 2500;
+    if (!isStageInView || isStageSwapped) return;
 
     const timer = setTimeout(() => {
-      setIsStageSwapped(prev => !prev);
-    }, delay);
+      setIsStageSwapped(true);
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, [isStageInView, isStageSwapped]);
@@ -385,7 +382,7 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
       </section>
 
       {/* Rising Shutter Content Sheet (Covers Full-Screen Blue Intro on Scroll) */}
-      <div className="relative z-10 bg-[#f8fafc] rounded-t-[28px] sm:rounded-t-[40px] shadow-[0_-25px_60px_rgba(2,8,19,0.45)]">
+      <div className="relative z-10 bg-transparent rounded-t-[28px] sm:rounded-t-[40px]">
 
       {/* ─────────────────────────────────────────────────────────────
           2. 3D FLOATING STAGE & DYNAMIC CARD SWAP
@@ -399,7 +396,7 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7"
       >
         <div
-          className="relative rounded-3xl bg-gradient-to-b from-[#F8F9F7] via-white to-[#EEF3F7] border border-slate-200/90 p-5 sm:p-7 lg:p-8 overflow-hidden shadow-xl"
+          className="relative rounded-3xl bg-white/12 backdrop-blur-md border border-white/25 p-5 sm:p-7 lg:p-8 overflow-hidden shadow-xl"
         >
           {/* Subtle Ambient Illumination */}
           <div className="absolute w-72 h-72 rounded-full bg-sky-200/35 blur-3xl -top-10 -left-10 pointer-events-none" />
@@ -417,19 +414,13 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
               className={`relative flex items-center justify-center w-full cursor-pointer select-none ${isStageSwapped ? 'lg:col-span-7 lg:order-2 order-2' : 'lg:col-span-7 lg:order-1 order-1'
                 }`}
             >
-              <motion.div
-                style={prefersReducedMotion ? {} : {
-                  y: posterSlowY,
-                  opacity: posterSlowOpacity,
-                  scale: posterSlowScale,
-                  rotateX: posterSlowRotateX,
-                }}
-                className="relative w-full max-w-lg aspect-[16/10] rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-slate-950 cursor-pointer group will-change-transform"
+              <div
+                className="relative w-full max-w-lg aspect-[16/10] rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-slate-950 cursor-pointer group"
               >
                 <img
                   src={doctorImages.fellowship}
                   alt="Dr. Vatsal Khetan UK Robotics & NHS Fellowship"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-top"
                 />
 
                 {/* Laser Scanning Line */}
@@ -447,7 +438,7 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
                   </div>
                   <span className="text-[10px] font-mono text-amber-400 font-bold shrink-0">12 MILESTONES</span>
                 </div>
-              </motion.div>
+              </div>
             </motion.div>
 
             {/* Executive Profile Card: Dr. Vatsal Khetan (Smooth 1.1s glide) */}
@@ -456,7 +447,6 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
               transition={{
                 layout: { duration: 1.1, ease: [0.25, 1, 0.5, 1] }
               }}
-              style={prefersReducedMotion ? {} : { y: cardParallaxY }}
               onClick={() => setIsStageSwapped(prev => !prev)}
               className={`w-full bg-white/95 border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 text-slate-900 backdrop-blur-md cursor-pointer select-none ${isStageSwapped ? 'lg:col-span-5 lg:order-1 order-1' : 'lg:col-span-5 lg:order-2 order-2'
                 }`}

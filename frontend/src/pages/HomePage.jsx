@@ -130,7 +130,7 @@ export const HomePage = ({ onBookClick }) => {
       <HomeLocationsHighlight onBookClick={onBookClick} />
 
       {/* 8 & 9. PATIENT GUIDES pinned + SHUTTER FOOTER rising to cover it */}
-      <div ref={shutterContainerRef} className="relative w-full" style={{ height: '175vh' }}>
+      <div ref={shutterContainerRef} className="relative w-full" style={{ height: '130vh' }}>
         <div className="sticky top-[72px] z-10 h-[calc(100vh-72px)] w-full overflow-hidden bg-white">
           <motion.div
             style={{ scale: blogsScale, opacity: blogsOpacity, y: blogsY, transformOrigin: 'center center' }}
