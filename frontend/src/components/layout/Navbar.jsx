@@ -26,7 +26,31 @@ export const Navbar = ({ onBookClick }) => {
   const { activeSectionId, goToSection } = useNavigation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
-  const [isHindi, setIsHindi] = useState(false);
+  const [isHindi, setIsHindi] = useState(() =>
+    typeof document !== 'undefined' && document.cookie.includes('googtrans=/en/hi')
+  );
+
+  const selectLanguage = (targetLang) => {
+    setIsHindi(targetLang === 'hi');
+    document.cookie = `googtrans=/en/${targetLang}; path=/`;
+
+    const applyLang = (attempts = 0) => {
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = targetLang;
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+        if (attempts === 0) {
+          setTimeout(() => {
+            combo.value = targetLang;
+            combo.dispatchEvent(new Event('change', { bubbles: true }));
+          }, 120);
+        }
+      } else if (attempts < 15) {
+        setTimeout(() => applyLang(attempts + 1), 150);
+      }
+    };
+    applyLang();
+  };
   const navRef = useRef(null);
 
   // Close dropdown on click outside
@@ -146,58 +170,32 @@ export const Navbar = ({ onBookClick }) => {
               </div>
             );
           })}
-          <button
-            onClick={() => {
-              const combo = document.querySelector('.goog-te-combo');
-              if (combo) {
-                const cur = combo.value;
-                const next = cur === 'hi' ? 'en' : 'hi';
-                document.cookie = `googtrans=/en/${next}; path=/`;
-                combo.value = next;
-                combo.dispatchEvent(new Event('change'));
-                setIsHindi(next === 'hi');
-              } else {
-                const next = isHindi ? 'en' : 'hi';
-                document.cookie = `googtrans=/en/${next}; path=/`;
-                setIsHindi(next === 'hi');
-                window.location.reload();
-              }
-            }}
-            className="relative ml-2 w-[76px] h-8 rounded-full bg-slate-100 border border-slate-300/80 shadow-inner grid grid-cols-2 items-center p-0.5 cursor-pointer shrink-0 hover:border-sky-400 transition-colors"
-            aria-label="Toggle language"
+          <div
+            className="notranslate relative ml-2 w-[76px] h-8 rounded-full bg-slate-100 border border-slate-300/80 shadow-inner grid grid-cols-2 items-center p-0.5 shrink-0 hover:border-sky-400 transition-colors"
+            role="group"
+            aria-label="Language selector"
           >
             <span
-              className={`absolute top-0.5 bottom-0.5 w-[35px] rounded-full bg-gradient-to-r from-[#08284d] to-sky-700 shadow-sm transition-all duration-300 ${isHindi ? 'left-[38px]' : 'left-0.5'}`}
+              className={`pointer-events-none absolute top-0.5 bottom-0.5 w-[35px] rounded-full bg-gradient-to-r from-[#08284d] to-sky-700 shadow-sm transition-all duration-300 ${isHindi ? 'left-[38px]' : 'left-0.5'}`}
             />
-            <span className={`relative z-10 text-[10px] font-extrabold tracking-wide text-center transition-colors ${isHindi ? 'text-slate-600' : 'text-white'}`}>EN</span>
-            <span className={`relative z-10 text-[10px] font-extrabold text-center transition-colors ${isHindi ? 'text-white' : 'text-slate-600'}`}>हिं</span>
-          </button>
+            <button type="button" onClick={() => selectLanguage('en')} className={`relative z-10 h-full text-[10px] font-extrabold tracking-wide text-center cursor-pointer transition-colors ${isHindi ? 'text-slate-600' : 'text-white'}`}>EN</button>
+            <button type="button" onClick={() => selectLanguage('hi')} className={`relative z-10 h-full text-[10px] font-extrabold text-center cursor-pointer transition-colors ${isHindi ? 'text-white' : 'text-slate-600'}`}>हिं</button>
+          </div>
         </nav>
 
         {/* Mobile Language Toggle & Menu Hamburger */}
         <div className="flex items-center gap-2 md:hidden">
-          <button
-            onClick={() => {
-              const next = isHindi ? 'en' : 'hi';
-              setIsHindi(next === 'hi');
-              document.cookie = `googtrans=/en/${next}; path=/`;
-              const combo = document.querySelector('.goog-te-combo');
-              if (combo) {
-                combo.value = next;
-                combo.dispatchEvent(new Event('change', { bubbles: true }));
-              } else {
-                window.location.reload();
-              }
-            }}
-            className="relative w-[68px] h-7 rounded-full bg-slate-100 border border-slate-300/80 shadow-inner grid grid-cols-2 items-center p-0.5 cursor-pointer shrink-0"
-            aria-label="Toggle language"
+          <div
+            className="notranslate relative w-[68px] h-7 rounded-full bg-slate-100 border border-slate-300/80 shadow-inner grid grid-cols-2 items-center p-0.5 shrink-0"
+            role="group"
+            aria-label="Language selector"
           >
             <span
-              className={`absolute top-0.5 bottom-0.5 w-[31px] rounded-full bg-gradient-to-r from-[#08284d] to-sky-700 shadow-sm transition-all duration-300 ${isHindi ? 'left-[34px]' : 'left-0.5'}`}
+              className={`pointer-events-none absolute top-0.5 bottom-0.5 w-[31px] rounded-full bg-gradient-to-r from-[#08284d] to-sky-700 shadow-sm transition-all duration-300 ${isHindi ? 'left-[34px]' : 'left-0.5'}`}
             />
-            <span className={`relative z-10 text-[9px] font-extrabold text-center ${isHindi ? 'text-slate-600' : 'text-white'}`}>EN</span>
-            <span className={`relative z-10 text-[9px] font-extrabold text-center ${isHindi ? 'text-white' : 'text-slate-600'}`}>हिं</span>
-          </button>
+            <button type="button" onClick={() => selectLanguage('en')} className={`relative z-10 h-full text-[9px] font-extrabold text-center cursor-pointer ${isHindi ? 'text-slate-600' : 'text-white'}`}>EN</button>
+            <button type="button" onClick={() => selectLanguage('hi')} className={`relative z-10 h-full text-[9px] font-extrabold text-center cursor-pointer ${isHindi ? 'text-white' : 'text-slate-600'}`}>हिं</button>
+          </div>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 rounded-lg text-slate-700 hover:text-sky-600 hover:bg-slate-100 transition-colors cursor-pointer"

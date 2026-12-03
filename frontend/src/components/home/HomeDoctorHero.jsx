@@ -83,16 +83,19 @@ export const HomeDoctorHero = ({ onBookClick, onWatchReelsClick }) => {
             </button>
           </div>
 
-          <div className="space-y-3 lg:text-right">
-            <p className="text-base sm:text-lg font-bold text-slate-200">
-              UK Royal College surgical governance, sub-millimeter robotic precision, and arthroscopic joint restoration in Gorakhpur.
-            </p>
-            <p className="text-sm sm:text-base font-bold text-slate-300">
-              IOC Dip Sports Med (Switzerland)
-            </p>
-            <p className="text-sm sm:text-base font-semibold text-cyan-300">
-              Precision Knee Surgery & Robotic Joint Excellence
-            </p>
+          <div className="relative space-y-3 lg:text-right">
+            <div className="pointer-events-none absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(2,8,19,0.68)_0%,transparent_75%)]" />
+            <div className="relative space-y-3 [text-shadow:0_2px_12px_rgba(2,8,19,1),0_0_24px_rgba(2,8,19,0.95)]">
+              <p className="text-base sm:text-lg font-bold text-white">
+                UK Royal College surgical governance, sub-millimeter robotic precision, and arthroscopic joint restoration in Gorakhpur.
+              </p>
+              <p className="text-sm sm:text-base font-bold text-cyan-100">
+                IOC Dip Sports Med (Switzerland)
+              </p>
+              <p className="text-sm sm:text-base font-semibold text-cyan-200">
+                Precision Knee Surgery & Robotic Joint Excellence
+              </p>
+            </div>
           </div>
         </div>
       </div>

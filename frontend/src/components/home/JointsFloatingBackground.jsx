@@ -66,6 +66,7 @@ export default function JointsFloatingBackground({ targetRef, variant = 'locatio
       {items.map((item, idx) => (
         <FloatingJointDisc key={`${variant}-${item.joint}-${idx}`} item={item} scrollYProgress={scrollYProgress} />
       ))}
+      <div className="absolute inset-0 bg-[#08284d]/35 backdrop-blur-[3px]" />
     </div>
   );
 }

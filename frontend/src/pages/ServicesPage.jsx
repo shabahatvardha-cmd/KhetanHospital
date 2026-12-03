@@ -78,6 +78,7 @@ export const ServicesPage = ({ onBookClick }) => {
   const slide1Ref = useRef(null);
   const slide2Ref = useRef(null);
   const footerRef = useRef(null);
+  const shutterTriggerRef = useRef(null);
 
   // Dynamic responsive ingress distance (starts just offscreen on mobile vs expansive on desktop)
   const [slideDistance, setSlideDistance] = useState(850);
@@ -174,7 +175,11 @@ export const ServicesPage = ({ onBookClick }) => {
   const p8bOpacity = useTransform(slide2Progress, [0.46, 0.50, 0.56], [0, 0.8, 1]);
 
   // Points 05-08 transforms array
-  const footerY = useTransform(slide1Progress, [0.82, 1], ['100%', '0%']);
+  const { scrollYProgress: shutterProgress } = useScroll({
+    target: shutterTriggerRef,
+    offset: ['start end', 'end end'],
+  });
+  const footerY = useTransform(shutterProgress, [0, 1], ['100%', '0%']);
 
   const slide2PointTransforms = [
     { x: p5X, opacity: p5Opacity },
@@ -296,7 +301,7 @@ export const ServicesPage = ({ onBookClick }) => {
       <div
         id="slide-1"
         ref={slide1Ref}
-        className="relative z-10 w-full h-[170vh]"
+        className="relative z-10 w-full h-[1100vh]"
       >
         {/* Sticky Slide 1 Shutter Viewport: Rises from bottom and covers Stage 0 */}
         <div className="sticky top-[58px] sm:top-[60px] z-10 w-full h-[calc(100dvh-58px)] sm:h-[calc(100vh-60px)] rounded-t-[32px] sm:rounded-t-[48px] border-t-2 border-cyan-500/40 shadow-[0_-35px_80px_rgba(0,0,0,0.9)] bg-[#030712] overflow-hidden flex flex-col justify-between py-1 sm:py-3 px-3.5 sm:px-8 lg:px-14">
@@ -400,12 +405,15 @@ export const ServicesPage = ({ onBookClick }) => {
             </div>
           </div>
 
-          <motion.div ref={footerRef} style={{ y: footerY }} className="absolute inset-x-0 bottom-0 z-30 w-full will-change-transform">
-            <Footer isShutter={true} onBookClick={onBookClick} />
-          </motion.div>
         </div>
       </div>
 
+
+      <div className='h-[60vh] pointer-events-none' />
+      <div ref={shutterTriggerRef} className='h-[110vh] pointer-events-none' />
+      <motion.div ref={footerRef} style={{ y: footerY }} className='fixed inset-x-0 bottom-0 z-20 h-[calc(100vh-72px)] overflow-y-auto shadow-[0_-25px_50px_rgba(0,0,0,0.45)] will-change-transform'>
+        <Footer isShutter={true} onBookClick={onBookClick} />
+      </motion.div>
     </div>
   );
 };

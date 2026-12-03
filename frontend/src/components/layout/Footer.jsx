@@ -20,7 +20,7 @@ export const Footer = forwardRef(({ onBookClick, isShutter = false, shutterDirec
       className={`w-full bg-slate-900 text-slate-300 text-xs select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${isShutter
         ? isHorizontal
           ? 'h-full min-h-full flex flex-col justify-between shadow-[-35px_0_80px_rgba(0,0,0,0.9)] rounded-l-[36px] sm:rounded-l-[48px] border-l-2 border-sky-500/40 py-6 sm:py-8 z-20'
-          : 'min-h-[calc(100vh-72px)] max-h-[calc(100vh-72px)] overflow-y-auto flex flex-col justify-between shadow-[0_-35px_80px_rgba(0,0,0,0.9)] rounded-t-[36px] sm:rounded-t-[48px] border-t-2 border-sky-500/40 pt-5 pb-6 sm:pb-8 z-20'
+          : 'h-[calc(100vh-72px)] overflow-hidden flex flex-col justify-between shadow-[0_-35px_80px_rgba(0,0,0,0.9)] rounded-t-[36px] sm:rounded-t-[48px] border-t-2 border-sky-500/40 pt-5 pb-6 sm:pb-8 z-20'
         : 'border-t border-slate-800 py-10 sm:py-12'
         }`}
     >

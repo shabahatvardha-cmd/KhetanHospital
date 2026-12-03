@@ -31,6 +31,7 @@ import { PosterLightboxModal } from '../components/home/PosterLightboxModal';
 import { TiltSpotlightCard } from '../components/motion/TiltSpotlightCard';
 import { AnimatedCounter } from '../components/motion/AnimatedCounter';
 import { Footer } from '../components/layout/Footer';
+import { Doctors3DBackground } from '../components/about/Doctors3DBackground';
 
 /**
  * 🏥 DR. VATSAL KHETAN & DR. HELI KHETAN — DOCTOR & CLINICAL TEAM
@@ -225,7 +226,7 @@ export const AboutPage = ({ onBookClick }) => {
     if (!isStageInView) return;
 
     // Smooth continuous swap every 2.5s, whether hovered or not
-    const delay = isStageSwapped ? 2800 : 2500;
+    const delay = isStageSwapped ? 7500 : 7500;
 
     const timer = setTimeout(() => {
       setIsStageSwapped(prev => !prev);
@@ -426,30 +427,26 @@ export const AboutPage = ({ onBookClick }) => {
         className="sticky top-[58px] sm:top-[60px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-60px)] flex flex-col justify-between items-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#08284d] text-center overflow-hidden shadow-md"
       >
 
+        <Doctors3DBackground className="z-0" />
         <div className="absolute inset-0 z-0 w-full h-full grid grid-cols-3 grid-rows-1 pointer-events-none overflow-hidden">
           <motion.img
-            src="/images/doc-intro-left.webp"
+            src="/images/doc-intro-center.webp"
             alt=""
             initial={{ x: '-100%', opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.9, ease: 'easeOut' }}
-            className="w-full h-full object-cover object-top"
+            style={{ WebkitMaskImage: 'linear-gradient(to right, black 55%, transparent 100%)', maskImage: 'linear-gradient(to right, black 55%, transparent 100%)' }}
+            className="w-full h-full object-cover object-[50%_22%] -translate-y-16"
           />
-          <motion.img
-            src="/images/doc-intro-center.webp"
-            alt=""
-            initial={{ scale: 0.1, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.95, ease: 'easeOut', delay: 0.1 }}
-            className="w-full h-full object-cover object-top"
-          />
+          <div />
           <motion.img
             src="/images/doc-intro-right.webp"
             alt=""
             initial={{ x: '100%', opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.9, ease: 'easeOut' }}
-            className="w-full h-full object-cover object-top"
+            style={{ WebkitMaskImage: 'linear-gradient(to left, black 55%, transparent 100%)', maskImage: 'linear-gradient(to left, black 55%, transparent 100%)' }}
+            className="w-full h-full object-cover object-[50%_22%] -translate-y-16"
           />
           <div className="absolute inset-0 bg-[#08284d]/65" />
         </div>
@@ -524,7 +521,7 @@ export const AboutPage = ({ onBookClick }) => {
       </section>
 
       {/* Rising Shutter Content Sheet (Covers Full-Screen Doctors Intro on Scroll) */}
-      <div className="relative z-10 bg-[#f8fafc] rounded-t-[28px] sm:rounded-t-[40px] shadow-[0_-25px_60px_rgba(2,8,19,0.45)]">
+      <div className="relative z-10 bg-transparent rounded-t-[28px] sm:rounded-t-[40px]">
 
         {/* ─────────────────────────────────────────────────────────────
           2. 3D FLOATING STAGE & DYNAMIC CARD SWAP
@@ -538,7 +535,7 @@ export const AboutPage = ({ onBookClick }) => {
           className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7"
         >
           <div
-            className="relative rounded-3xl bg-gradient-to-b from-[#F8F9F7] via-white to-[#EEF3F7] border border-slate-200/90 p-5 sm:p-7 lg:p-8 overflow-hidden shadow-xl"
+            className="relative rounded-3xl bg-white/12 backdrop-blur-md border border-white/25 shadow-2xl p-5 sm:p-7 lg:p-8 overflow-hidden"
           >
             {/* Subtle Ambient Illumination */}
             <div className="absolute w-72 h-72 rounded-full bg-sky-200/35 blur-3xl -top-10 -left-10 pointer-events-none" />
@@ -550,7 +547,7 @@ export const AboutPage = ({ onBookClick }) => {
               <motion.div
                 layout
                 transition={{
-                  layout: { duration: 1.1, ease: [0.25, 1, 0.5, 1] }
+                  layout: { duration: 1.6, ease: [0.25, 1, 0.5, 1] }
                 }}
                 onClick={() => setIsStageSwapped(prev => !prev)}
                 className={`relative flex items-center justify-center w-full cursor-pointer select-none ${isStageSwapped ? 'lg:col-span-7 lg:order-2 order-2' : 'lg:col-span-7 lg:order-1 order-1'
@@ -593,7 +590,7 @@ export const AboutPage = ({ onBookClick }) => {
               <motion.div
                 layout
                 transition={{
-                  layout: { duration: 1.1, ease: [0.25, 1, 0.5, 1] }
+                  layout: { duration: 1.6, ease: [0.25, 1, 0.5, 1] }
                 }}
                 style={prefersReducedMotion ? {} : { y: cardParallaxY }}
                 onClick={() => setIsStageSwapped(prev => !prev)}
@@ -1075,7 +1072,7 @@ export const AboutPage = ({ onBookClick }) => {
                     <img
                       src="/images/dr-heli-khetan.webp"
                       alt="Dr. Heli Khetan — Arthritis & Pain Specialist"
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-[50%_22%] -translate-y-16"
                     />
                     <div className="absolute bottom-2 left-2 right-2 bg-emerald-950/90 text-emerald-200 text-[9px] font-mono font-normal px-2 py-0.5 rounded text-center tracking-wide">
                       RHEUMATOLOGY &bull; JOINT PRESERVATION

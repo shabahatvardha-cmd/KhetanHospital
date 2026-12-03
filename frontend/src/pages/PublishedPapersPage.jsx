@@ -245,6 +245,12 @@ export const PublishedPapersPage = ({ onBookClick }) => {
   const slide1Ref = useRef(null);
   const slide2Ref = useRef(null);
   const footerRef = useRef(null);
+  const shutterTriggerRef = useRef(null);
+  const { scrollYProgress: shutterProgress } = useScroll({
+    target: shutterTriggerRef,
+    offset: ['start end', 'end end'],
+  });
+  const footerY = useTransform(shutterProgress, [0, 1], ['100%', '0%']);
 
   // Active reading modal state
   const [selectedPaper, setSelectedPaper] = useState(null);
@@ -663,9 +669,15 @@ export const PublishedPapersPage = ({ onBookClick }) => {
           â€¢ Top pull handle & 24/7 Clinical Excellence Banner
           â€¢ Fully reversible when scrolling back up
           â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div ref={footerRef} className="relative z-30 w-full">
+      <div className="h-[50vh] pointer-events-none" />
+      <div ref={shutterTriggerRef} className="h-[110vh] pointer-events-none" />
+      <motion.div
+        ref={footerRef}
+        style={{ y: footerY }}
+        className="fixed inset-x-0 bottom-0 z-20 h-[calc(100vh-72px)] overflow-y-auto shadow-[0_-25px_50px_rgba(0,0,0,0.45)] will-change-transform"
+      >
         <Footer isShutter={true} onBookClick={onBookClick} />
-      </div>
+      </motion.div>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           INTERACTIVE CLINICAL ABSTRACT MODAL (MOBILE RESPONSIVE DIALOG)
