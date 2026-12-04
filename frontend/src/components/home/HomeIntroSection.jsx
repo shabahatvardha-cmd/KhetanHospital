@@ -116,7 +116,7 @@ export const HomeIntroSection = forwardRef((props, forwardedRef) => {
     <section
       id="hospital-intro"
       ref={sectionRef}
-      className="relative w-full bg-[#f8fafc] border-t border-slate-200/90 select-none pt-8 sm:pt-12 pb-3 sm:pb-4 scroll-mt-20 overflow-hidden"
+      className="relative w-full bg-[#f8fafc] border-t border-slate-200/90 select-none pt-0 pb-0 scroll-mt-20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-10 sm:space-y-14">
 

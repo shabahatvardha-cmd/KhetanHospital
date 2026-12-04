@@ -4,6 +4,8 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import {
   ExternalLink,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ArrowUpRight,
   FlaskConical,
   CheckCircle2,
@@ -367,16 +369,43 @@ export const PublishedPapersPage = ({ onBookClick }) => {
     { x: p10X, opacity: p10Opacity }
   ];
 
-  const scrollToSlide1 = () => {
-    if (slide1Ref.current) {
-      const navOffset = 58;
-      const elementPosition = slide1Ref.current.getBoundingClientRect().top + window.scrollY;
+  const showcaseRef = useRef(null);
+  const [activeIndex1, setActiveIndex1] = useState(0);
+  const [activeIndex2, setActiveIndex2] = useState(0);
+
+  const paperShutters = [
+    {
+      id: 'papers-showcase-1',
+      ref: showcaseRef,
+      zClass: 'z-10',
+      heading: 'Peer-Reviewed Publications',
+      papers: slide1Papers,
+      activeIdx: activeIndex1,
+      setActiveIdx: setActiveIndex1,
+    },
+    {
+      id: 'papers-showcase-2',
+      ref: null,
+      zClass: 'z-20',
+      heading: 'Clinical Studies & Outcomes',
+      papers: slide2Papers,
+      activeIdx: activeIndex2,
+      setActiveIdx: setActiveIndex2,
+    },
+  ];
+
+  const scrollToShowcase = () => {
+    if (showcaseRef.current) {
+      const navOffset = 60;
+      const elementPosition = showcaseRef.current.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({
         top: elementPosition - navOffset,
         behavior: 'smooth'
       });
     }
   };
+
+  const scrollToSlide1 = scrollToShowcase;
 
   const scrollToSlide2 = () => {
     if (slide2Ref.current) {
@@ -516,167 +545,140 @@ export const PublishedPapersPage = ({ onBookClick }) => {
         </div>
       </section>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          STAGE 1: SLIDE 1 (DARK SHUTTER CURTAIN RISING OVER INTRO)
-          â€¢ Container height: 380vh.
-          â€¢ Sticky Viewport at top: 58px (z-10).
-          â€¢ ON SCROLL: Points 01-05 slide in from RIGHT and ALL SET on LEFT side.
-          â€¢ Dwell window (0.40 -> 0.60): All 5 points stay resting on screen.
-          â€¢ ONLY AFTER all 5 points are set and dwelled does Slide 2 rise from below!
-          â€¢ REVOLVING HOSPITAL LOGO in the background (theme="dark", position="right")
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div
-        id="slide-1-papers"
-        ref={slide1Ref}
-        className="relative z-10 w-full h-[220vh]"
-      >
-        {/* Sticky Slide 1 Shutter Viewport: Rises from bottom and covers Stage 0 */}
-        <div className="sticky top-[58px] sm:top-[60px] z-10 w-full h-[calc(100dvh-58px)] sm:h-[calc(100vh-60px)] rounded-t-[32px] sm:rounded-t-[48px] border-t-2 border-cyan-500/40 shadow-[0_-35px_80px_rgba(0,0,0,0.9)] bg-[#030712] overflow-hidden flex flex-col justify-between py-2 sm:py-5 px-3.5 sm:px-8 lg:px-14">
+      {/* STAGE 1 & 2: TWO TRANSLUCENT SHUTTER SHOWCASES (5 Papers Each) */}
+      {paperShutters.map((shutter) => {
+        const currentPaper = shutter.papers[shutter.activeIdx] || shutter.papers[0];
+        const onPrev = () =>
+          shutter.setActiveIdx((prev) => (prev === 0 ? shutter.papers.length - 1 : prev - 1));
+        const onNext = () =>
+          shutter.setActiveIdx((prev) => (prev === shutter.papers.length - 1 ? 0 : prev + 1));
 
-          <div className="w-full h-full flex flex-col justify-between relative">
-            {/* Shutter Pull Handle */}
-            <div className="w-full pt-1 pb-1 flex justify-center shrink-0 select-none z-10">
+        return (
+          <section
+            key={shutter.id}
+            id={shutter.id}
+            ref={shutter.ref}
+            className={`sticky top-[58px] sm:top-[60px] ${shutter.zClass} w-full h-[calc(100dvh-58px)] sm:h-[calc(100vh-60px)] flex flex-col justify-between py-4 sm:py-6 px-5 sm:px-10 lg:px-16 pb-8 sm:pb-12 rounded-t-[32px] sm:rounded-t-[48px] border-t-2 border-cyan-500/40 shadow-[0_-30px_70px_rgba(0,0,0,0.85)] bg-[#040c1a]/55 backdrop-blur-md overflow-y-auto lg:overflow-hidden`}
+          >
+            <div className="relative z-10 w-full pb-2 flex justify-center select-none">
               <div className="w-14 sm:w-16 h-1 rounded-full bg-slate-700/80 shadow-inner" />
             </div>
 
-            {/* ðŸŒŸ REVOLVING HOSPITAL LOGO (DARK OBSIDIAN THEME - ANCHORED ON RIGHT / CENTER WATERMARK ON MOBILE) */}
-            <RevolvingHospitalLogo theme="dark" position="right" />
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+              <div className="absolute -top-20 left-1/4 w-[480px] h-[480px] rounded-full bg-cyan-400/20 blur-[120px]" />
+              <div className="absolute bottom-0 right-1/5 w-[440px] h-[440px] rounded-full bg-emerald-400/15 blur-[130px]" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-sky-500/10 blur-[150px]" />
+              <div
+                className="absolute inset-0 opacity-[0.12]"
+                style={{
+                  backgroundImage: 'linear-gradient(to right, rgba(56, 189, 248, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.35) 1px, transparent 1px)',
+                  backgroundSize: '48px 48px',
+                }}
+              />
+            </div>
 
-            {/* Main Stage: 5 Points Settling on LEFT Side Directly Bound to Scroll */}
-            <div className="relative z-10 max-w-7xl mx-auto w-full my-auto flex items-center">
-              <div className="w-full lg:w-[64%] xl:w-[58%] mr-auto">
-                <h2 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-white mb-2">Published Research Papers</h2>
-                <div className="flex flex-col gap-3 sm:gap-5">
-                {slide1Papers.map((paper, idx) => {
-                  const { x, opacity } = slide1PaperTransforms[idx];
-                  return (
-                    <motion.div
-                      key={paper.id}
-                      style={{ x, opacity }}
-                      className="w-full will-change-transform"
-                    >
-                      <div
-                        onClick={() => setSelectedPaper(paper)}
-                        role="button"
-                        tabIndex={0}
-                        className="group relative bg-gradient-to-r from-[#0b2847] to-[#0a1f38] rounded-xl p-3 sm:p-4 hover:border-cyan-400 shadow-md hover:shadow-cyan-500/20 transition-all duration-300 flex items-center justify-between gap-2.5 sm:gap-4 overflow-hidden cursor-pointer"
+            <div className="relative z-10 max-w-7xl mx-auto">
+              <div className="mb-2.5 sm:mb-3">
+                <h2 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight">
+                  {shutter.heading}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+                {/* Left Column: 5 Clean Single Points */}
+                <div className="lg:col-span-6 flex flex-col justify-start pt-1 gap-1.5">
+                  {shutter.papers.map((paper, idx) => {
+                    const isActive = idx === shutter.activeIdx;
+                    return (
+                      <button
+                        key={paper.id}
+                        type="button"
+                        onClick={() => shutter.setActiveIdx(idx)}
+                        className={`w-full text-left py-2 px-2 transition-all duration-200 flex items-center gap-3 cursor-pointer ${
+                          isActive ? 'text-cyan-300' : 'text-slate-300 hover:text-white'
+                        }`}
                       >
-                        {/* Interactive subtle light sheen on hover */}
-                        <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-1000 bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent transition-transform pointer-events-none" />
+                        <span
+                          className={`w-2 h-2 rounded-full shrink-0 transition-all duration-200 ${
+                            isActive
+                              ? 'bg-cyan-400 scale-125 shadow-[0_0_10px_rgba(34,211,238,0.8)]'
+                              : 'bg-slate-600'
+                          }`}
+                        />
+                        <span className={`text-sm sm:text-base font-semibold tracking-tight line-clamp-2 ${isActive ? 'text-white' : 'text-slate-300'}`}>
+                          {paper.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-                        <div className="flex items-center gap-2.5 w-full">
-                          <span className="font-mono text-sm font-extrabold text-cyan-400 shrink-0">{paper.index}</span>
-                          <h3 className="text-sm font-bold text-white truncate leading-tight">{paper.title}</h3>
+                {/* Right Column: Compact Featured Preview Card */}
+                <div className="lg:col-span-6">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentPaper.id}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{ duration: 0.25, ease: 'easeOut' }}
+                      className="rounded-2xl bg-slate-900/85 border border-slate-800 overflow-hidden flex flex-col justify-between shadow-2xl"
+                    >
+                      <div className="relative w-full aspect-[16/9] max-h-[120px] sm:max-h-[140px] lg:max-h-[150px] overflow-hidden bg-slate-950">
+                        <img
+                          src={currentPaper.image}
+                          alt={currentPaper.title}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
+                      </div>
+
+                      <div className="p-3 sm:p-4 flex flex-col gap-2">
+                        <div>
+                          <p className="text-xs font-mono text-cyan-400 mb-1">
+                            {currentPaper.journal} • {currentPaper.year}
+                          </p>
+                          <h3 className="text-base sm:text-lg lg:text-xl font-extrabold text-white tracking-tight line-clamp-2">
+                            {currentPaper.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed line-clamp-2">
+                            {currentPaper.detail}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedPaper(currentPaper)}
+                            className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
+                          >
+                            Read Abstract
+                            <ArrowUpRight className="w-4 h-4" />
+                          </button>
+                          <a
+                            href={currentPaper.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-colors"
+                          >
+                            Google Scholar
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
                         </div>
                       </div>
                     </motion.div>
-                  );
-                })}
+                  </AnimatePresence>
+                </div>
               </div>
             </div>
-            </div>
+          </section>
+        );
+      })}
 
-            {/* Pure Symbol at Bottom of Screen to scroll to Slide 2 */}
-            <div className="relative z-10 w-full flex justify-center pt-2 pb-1">
-              <button
-                onClick={scrollToSlide2}
-                aria-label="Scroll to Next Slide"
-                className="p-1.5 sm:p-2 text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer group"
-              >
-                <ChevronDown className="w-5 h-5 sm:w-6 sm:h-6 animate-bounce text-slate-400 group-hover:text-cyan-400" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          STAGE 2: SLIDE 2 (CRISP WHITE SHUTTER CURTAIN RISING OVER SLIDE 1)
-          â€¢ Container height: 380vh. Positioned with -mt-[100vh] to rise over Slide 1.
-          â€¢ Sticky Viewport at top: 58px (z-20).
-          â€¢ ON SCROLL: Points 06-10 slide in from LEFT and ALL SET on RIGHT side.
-          â€¢ Dwell window (0.40 -> 0.60): All 5 points stay resting on screen.
-          â€¢ ONLY AFTER all 5 points are set and dwelled does the Footer rise from below!
-          â€¢ REVOLVING HOSPITAL LOGO in the background (theme="light", position="left")
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div
-        id="slide-2-papers"
-        ref={slide2Ref}
-        className="relative z-20 w-full h-[220vh]"
-      >
-        {/* Sticky Slide 2 Shutter Viewport: Rises from bottom and covers Slide 1 */}
-        <div className="sticky top-[58px] sm:top-[60px] z-20 w-full h-[calc(100dvh-58px)] sm:h-[calc(100vh-60px)] rounded-t-[32px] sm:rounded-t-[48px] border-t-2 border-slate-300 shadow-[0_-35px_80px_rgba(0,0,0,0.25)] bg-white overflow-hidden flex flex-col justify-between py-2 sm:py-5 px-3.5 sm:px-8 lg:px-14">
-
-          <div className="w-full h-full flex flex-col justify-between relative">
-            {/* Shutter Pull Handle */}
-            <div className="w-full pt-1 pb-1 flex justify-center shrink-0 select-none z-10">
-              <div className="w-14 sm:w-16 h-1 rounded-full bg-slate-300 shadow-inner" />
-            </div>
-
-            {/* ðŸŒŸ REVOLVING HOSPITAL LOGO (CRISP WHITE THEME - ANCHORED ON LEFT / CENTER WATERMARK ON MOBILE) */}
-            <RevolvingHospitalLogo theme="light" position="left" />
-
-            {/* Main Stage: 5 Points Settling on RIGHT Side Directly Bound to Scroll */}
-            <div className="relative z-10 max-w-7xl mx-auto w-full my-auto flex items-center justify-end">
-              <div className="w-full lg:w-[64%] xl:w-[58%] ml-auto flex flex-col gap-3 sm:gap-5">
-                {slide2Papers.map((paper, idx) => {
-                  const { x, opacity } = slide2PaperTransforms[idx];
-                  return (
-                    <motion.div
-                      key={paper.id}
-                      style={{ x, opacity }}
-                      className="w-full will-change-transform"
-                    >
-                      <div
-                        onClick={() => setSelectedPaper(paper)}
-                        role="button"
-                        tabIndex={0}
-                        className="group relative bg-white rounded-xl p-3 sm:p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex items-center overflow-hidden cursor-pointer"
-                      >
-                        {/* Interactive subtle light sheen on hover */}
-                        <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-1000 bg-gradient-to-r from-transparent via-sky-500/10 to-transparent transition-transform pointer-events-none" />
-
-                        <div className="flex items-center gap-2.5 w-full">
-                          <span className="font-mono text-sm font-extrabold text-sky-600 shrink-0">{paper.index}</span>
-                          <h3 className="text-sm font-bold text-slate-900 truncate leading-tight">{paper.title}</h3>
-                        </div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Pure Symbol at Bottom of Screen to scroll to Footer */}
-            <div className="relative z-10 w-full flex justify-center pt-2 pb-1">
-              <button
-                onClick={scrollToFooter}
-                aria-label="Scroll to Hospital Footer"
-                className="p-1.5 sm:p-2 text-slate-400 hover:text-sky-600 transition-colors cursor-pointer group"
-              >
-                <ChevronDown className="w-5 h-5 sm:w-6 sm:h-6 animate-bounce text-slate-400 group-hover:text-sky-600" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-          STAGE 3: THE FOOTER (MASTER SHUTTER CURTAIN RISING OVER SLIDE 2)
-          â€¢ Positioned with -mt-[100vh] to rise over Slide 2.
-          â€¢ Shutter Motion: Rises from bottom like a physical curtain and COVERS Slide 2 completely
-          â€¢ Curve is on top edge (rounded-t-[32px] sm:rounded-t-[48px])
-          â€¢ Top pull handle & 24/7 Clinical Excellence Banner
-          â€¢ Fully reversible when scrolling back up
-          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div ref={shutterTriggerRef} className="h-[45vh] pointer-events-none" />
-      <motion.div
-        ref={footerRef}
-        style={{ y: footerY }}
-        className="fixed inset-x-0 bottom-0 z-20 h-[calc(100vh-72px)] overflow-y-auto shadow-[0_-25px_50px_rgba(0,0,0,0.45)] will-change-transform"
-      >
+      {/* STAGE 3: FOOTER SHUTTER (Rises over Shutter 2) */}
+      <div className="relative z-30 rounded-t-[32px] sm:rounded-t-[48px] overflow-hidden shadow-[0_-25px_50px_rgba(0,0,0,0.45)]">
         <Footer isShutter={true} onBookClick={onBookClick} />
-      </motion.div>
+      </div>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           INTERACTIVE CLINICAL ABSTRACT MODAL (MOBILE RESPONSIVE DIALOG)
@@ -703,56 +705,39 @@ export const PublishedPapersPage = ({ onBookClick }) => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-2xl max-h-[80dvh] overflow-y-auto bg-[#f8fafc] border border-slate-300 rounded-none shadow-[0_25px_80px_rgba(2,132,199,0.25)] p-5 sm:p-8 text-slate-900 z-10 [&_p]:!text-slate-700 [&_h2]:!text-slate-900 [&_h3]:!text-slate-900 [&_span]:!text-slate-600 [&_a]:!text-slate-900 [&_button]:!text-slate-900"
+              className="relative w-full max-w-2xl max-h-[82dvh] overflow-y-auto bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 sm:p-8 text-slate-900 z-10"
             >
-              {/* Subtle Ambient Glow */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-
               {/* Close Button */}
               <button
                 type="button"
                 onClick={() => setSelectedPaper(null)}
                 aria-label="Close Abstract"
-                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-1.5 sm:p-2 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors cursor-pointer z-20"
+                className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer z-20"
               >
-                <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                <X className="w-5 h-5" />
               </button>
 
-              <div className="space-y-3.5 sm:space-y-4">
-                {/* Header: Spec Code, Tag & Citations */}
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 border-b border-white/10 pb-2.5 sm:pb-3 pr-10">
-                  <span className="px-2 py-0.5 rounded text-[10px] sm:text-xs font-mono font-bold bg-cyan-950/80 text-cyan-300 border border-cyan-700/50">
-                    {selectedPaper.code}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full border border-sky-400/30 text-[10px] sm:text-xs font-mono font-bold bg-sky-500/20 text-sky-200">
-                    {selectedPaper.tag}
-                  </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] sm:text-xs font-mono font-bold bg-amber-400/15 text-amber-300 border border-amber-300/30">
-                    {selectedPaper.citations}
-                  </span>
-                </div>
-
+              <div className="space-y-5">
                 {/* Paper Title */}
-                <div>
-                  <h3 className="text-base sm:text-xl font-bold text-white tracking-tight leading-snug">
+                <div className="pr-10">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-sky-700 mb-1.5">
+                    {selectedPaper.journal} ({selectedPaper.year}){selectedPaper.volume ? ` • ${selectedPaper.volume}` : ''}
+                  </p>
+                  <h3 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
                     {selectedPaper.title}
                   </h3>
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-sky-200/90 font-medium mt-1">
-                    <span><strong>Journal:</strong> {selectedPaper.journal} ({selectedPaper.year})</span>
-                    {selectedPaper.volume && <span>&bull; {selectedPaper.volume}</span>}
-                  </div>
-                  <div className="text-[11px] sm:text-xs text-slate-400 font-mono mt-1">
-                    <strong>Authors:</strong> {selectedPaper.authors}
-                  </div>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-1.5 font-medium">
+                    {selectedPaper.authors}
+                  </p>
                 </div>
 
                 {/* Study Significance & Methodology */}
-                <div className="space-y-1 sm:space-y-1.5 pt-1 sm:pt-2">
-                  <div className="text-[11px] sm:text-xs font-mono font-bold uppercase text-sky-300 flex items-center gap-1.5">
-                    <FlaskConical className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-400" />
-                    <span>Study Significance &amp; Methodology:</span>
+                <div className="space-y-1.5">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                    <FlaskConical className="w-4 h-4 text-sky-600" />
+                    <span>Study Significance &amp; Methodology</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-200 font-normal leading-relaxed bg-white/[0.05] p-2.5 sm:p-3 rounded-xl border border-white/10">
+                  <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
                     {selectedPaper.detail}
                   </p>
                 </div>

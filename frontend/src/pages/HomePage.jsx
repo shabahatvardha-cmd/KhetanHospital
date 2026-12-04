@@ -86,14 +86,8 @@ export const HomePage = ({ onBookClick }) => {
         ]}
       />
 
-      {/* Scroll-split typography — normal scroll-in section */}
-      <motion.div
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="will-change-transform"
-      >
+      {/* Scroll-split typography — always visible, no blank gap */}
+      <div className="w-full">
         <ScrollSplitTypography
           key="type"
           line1={["SUB-MILLIMETER", "ROBOTIC", "PRECISION"]}
@@ -101,7 +95,7 @@ export const HomePage = ({ onBookClick }) => {
           line3={["MOBILITY", "WITHIN", "24", "HOURS"]}
           caption="Bringing world-class sub-millimeter joint reconstruction, arthroscopy, and sports medicine directly to Gorakhpur and Eastern Uttar Pradesh."
         />
-      </motion.div>
+      </div>
 
       {/* 2. POLPHARMA-STYLE CONTINUOUS CLINICAL EXCELLENCE MARQUEE */}
       <HorizontalMarquee
@@ -119,12 +113,12 @@ export const HomePage = ({ onBookClick }) => {
       />
 
       {/* 5. CLINICAL OVERVIEW, EXPERTISE, FREE KNEE CAMP & CASHLESS TRUST */}
-      <motion.div ref={introRef} style={{ y: introY, opacity: introOpacity }} className="will-change-transform">
+      <div ref={introRef}>
         <HomeIntroSection
           onNextClick={scrollToFooter}
           onExpandModal={(idx) => openVideoModal(idx)}
         />
-      </motion.div>
+      </div>
 
       {/* 6. OUTREACH — normal scroll section */}
       <HomeLocationsHighlight onBookClick={onBookClick} />

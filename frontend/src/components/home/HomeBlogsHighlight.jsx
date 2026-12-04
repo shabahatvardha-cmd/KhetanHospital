@@ -13,7 +13,7 @@ export const HomeBlogsHighlight = () => {
     .slice(0, 2);
 
   return (
-    <section ref={sectionRef} className="relative w-full bg-white py-4 sm:py-8 select-none overflow-hidden">
+    <section ref={sectionRef} className="relative w-full h-full flex flex-col justify-center bg-white py-6 sm:py-10 select-none overflow-hidden">
       <JointsFloatingBackground targetRef={sectionRef} variant="blogs" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
 

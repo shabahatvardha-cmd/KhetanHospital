@@ -116,7 +116,7 @@ export const HomeLocationsHighlight = ({ onBookClick }) => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-slate-50 border-b border-slate-200/90 pt-4 sm:pt-6 pb-4 sm:pb-6 select-none overflow-hidden"
+      className="relative w-full bg-slate-50 border-b border-slate-200/90 pt-2 sm:pt-3 pb-4 sm:pb-6 select-none overflow-hidden"
     >
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/locations-bg.webp')", filter: 'blur(8px)', transform: 'scale(1.08)', opacity: 0.25 }} />
