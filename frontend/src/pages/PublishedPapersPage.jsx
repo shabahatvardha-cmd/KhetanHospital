@@ -624,18 +624,16 @@ export const PublishedPapersPage = ({ onBookClick }) => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -12 }}
                       transition={{ duration: 0.25, ease: 'easeOut' }}
-                      className="rounded-2xl bg-slate-900/85 border border-slate-800 overflow-hidden flex flex-col justify-between shadow-2xl"
+                      className="relative rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden min-h-[280px] sm:min-h-[320px] lg:min-h-[340px] flex flex-col justify-end shadow-2xl"
                     >
-                      <div className="relative w-full aspect-[16/9] max-h-[120px] sm:max-h-[140px] lg:max-h-[150px] overflow-hidden bg-slate-950">
-                        <img
-                          src={currentPaper.image}
-                          alt={currentPaper.title}
-                          className="w-full h-full object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
-                      </div>
+                      <img
+                        src={currentPaper.image}
+                        alt={currentPaper.title}
+                        className="absolute inset-0 w-full h-full object-cover brightness-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent" />
 
-                      <div className="p-3 sm:p-4 flex flex-col gap-2">
+                      <div className="relative z-10 p-4 sm:p-5 flex flex-col gap-2.5">
                         <div>
                           <p className="text-xs font-mono text-cyan-400 mb-1">
                             {currentPaper.journal} • {currentPaper.year}
@@ -643,7 +641,7 @@ export const PublishedPapersPage = ({ onBookClick }) => {
                           <h3 className="text-base sm:text-lg lg:text-xl font-extrabold text-white tracking-tight line-clamp-2">
                             {currentPaper.title}
                           </h3>
-                          <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed line-clamp-2">
+                          <p className="text-[11px] sm:text-xs text-slate-200/90 mt-1 leading-snug line-clamp-2">
                             {currentPaper.detail}
                           </p>
                         </div>

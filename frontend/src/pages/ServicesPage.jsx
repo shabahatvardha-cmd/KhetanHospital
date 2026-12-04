@@ -213,23 +213,21 @@ export const ServicesPage = ({ onBookClick }) => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.25, ease: 'easeOut' }}
-                  className="rounded-2xl bg-slate-900/85 border border-slate-800 overflow-hidden flex flex-col justify-between shadow-2xl"
+                  className="relative rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden min-h-[280px] sm:min-h-[320px] lg:min-h-[340px] flex flex-col justify-end shadow-2xl"
                 >
-                  <div className="relative w-full aspect-[16/9] max-h-[140px] sm:max-h-[165px] lg:max-h-[180px] overflow-hidden bg-slate-950">
-                    <img
-                      src={activeService.image}
-                      alt={activeService.name}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
-                  </div>
+                  <img
+                    src={activeService.image}
+                    alt={activeService.name}
+                    className="absolute inset-0 w-full h-full object-cover brightness-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent" />
 
-                  <div className="p-3 sm:p-4 flex flex-col gap-2">
+                  <div className="relative z-10 p-4 sm:p-5 flex flex-col gap-2.5">
                     <div>
                       <h3 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight">
                         {activeService.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                      <p className="text-[11px] sm:text-xs text-slate-200/90 mt-1 leading-snug line-clamp-2">
                         {activeService.detail}
                       </p>
                     </div>
