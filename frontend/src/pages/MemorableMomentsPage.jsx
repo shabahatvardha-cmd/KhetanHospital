@@ -433,14 +433,6 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
                   transition={{ duration: 3.5, repeat: Infinity, ease: 'linear' }}
                 />
 
-                {/* Bottom Telemetry Footer Pill */}
-                <div className="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-white backdrop-blur-md flex items-center justify-between text-xs font-mono z-20">
-                  <div className="flex items-center gap-2">
-                    <Award className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                    <span className="text-[11px] font-bold text-slate-200">Royal College of Surgeons (Edin)</span>
-                  </div>
-                  <span className="text-[10px] font-mono text-amber-400 font-bold shrink-0">12 MILESTONES</span>
-                </div>
               </div>
             </motion.div>
 
@@ -541,10 +533,6 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
           {/* Compact Split Header */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline border-b border-white/10 pb-5">
             <div className="lg:col-span-6 space-y-1">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[10px] font-mono font-normal text-emerald-300 uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>ARCHIVAL DOSSIER &bull; 12 VERIFIED MILESTONES</span>
-              </div>
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-normal text-white tracking-tight leading-tight">
                 Every milestone translates into a patient outcome.
               </h2>
@@ -563,7 +551,7 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.1 }}
-            className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-start mt-6 sm:mt-8"
+            className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch mt-6 sm:mt-8"
           >
             {memorableMoments.map((item, idx) => {
               const meta = milestoneMetadata[idx] || {
@@ -580,17 +568,14 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
                 <motion.article
                   key={idx}
                   variants={milestoneCardVariants}
-                  className={`rounded-2xl transition-all duration-300 p-4 sm:p-5 flex flex-col justify-between group ${isExpanded
+                  className={`h-full rounded-2xl transition-all duration-300 p-4 sm:p-5 flex flex-col justify-between group ${isExpanded
                     ? 'bg-white/[0.12] ring-1 ring-sky-400/40 shadow-xl'
                     : 'bg-white/[0.06] backdrop-blur-md hover:bg-white/[0.10]'
                     }`}
                 >
                   <div className="space-y-3">
-                    {/* Top Row: Spec Code & Category Pill */}
-                    <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-normal bg-white/10 text-white">
-                        {meta.code}
-                      </span>
+                    {/* Top Row: Category Pill */}
+                    <div className="flex items-center justify-start border-b border-white/10 pb-2">
                       <span className={`px-2 py-0.5 rounded-full border text-[10px] font-mono font-normal ${meta.tagColor}`}>
                         {meta.tag}
                       </span>
@@ -601,9 +586,6 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
                       <div className="flex items-center gap-2">
                         <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-300/30 tracking-tight">
                           {item.year}
-                        </span>
-                        <span className="text-[10px] font-mono text-sky-200/60">
-                          #{String(idx + 1).padStart(2, '0')}
                         </span>
                       </div>
 
