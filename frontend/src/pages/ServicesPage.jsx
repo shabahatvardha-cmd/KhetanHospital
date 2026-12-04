@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { ChevronDown, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { Footer } from '../components/layout/Footer';
 import { Services3DBackground } from '../components/services/Services3DBackground';
+import { useLanguage } from '../context/LanguageContext';
 
 const servicesList = [
   { index: '01', id: 'knee-replacement', name: 'Knee Replacement', detail: 'Expert knee replacement care for pain-free mobility.', image: '/images/surgeries/knee-replacement.webp', route: '/services/knee-replacement' },
@@ -42,6 +43,7 @@ const heroWordItem = {
 };
 
 export const ServicesPage = ({ onBookClick }) => {
+  const { t } = useLanguage();
   const introSectionRef = useRef(null);
   const showcaseRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -103,7 +105,7 @@ export const ServicesPage = ({ onBookClick }) => {
 
         <div className="relative z-10 max-w-4xl mx-auto space-y-3 sm:space-y-4 my-auto px-2">
           <h1 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Precision surgical care for lifelong joint mobility.
+            {t('Precision surgical care for lifelong joint mobility.', 'जीवनभर की जोड़ों की गतिशीलता के लिए सटीक सर्जिकल देखभाल।')}
           </h1>
 
           <motion.div
@@ -169,7 +171,7 @@ export const ServicesPage = ({ onBookClick }) => {
         <div className="relative z-10 max-w-7xl mx-auto w-full my-auto">
           <div className="mb-3 sm:mb-4">
             <h2 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight">
-              Specialized Orthopedic Procedures
+              {t('Specialized Orthopedic Procedures', 'विशेषज्ञ ऑर्थोपेडिक प्रक्रियाएं')}
             </h2>
           </div>
 
@@ -237,7 +239,7 @@ export const ServicesPage = ({ onBookClick }) => {
                         to={activeService.route}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors"
                       >
-                        Explore Procedure
+                        {t('Explore Procedure', 'प्रक्रिया देखें')}
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                       {onBookClick && (
@@ -246,7 +248,7 @@ export const ServicesPage = ({ onBookClick }) => {
                           onClick={onBookClick}
                           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-colors cursor-pointer"
                         >
-                          Book Consultation
+                          {t('Book Consultation', 'परामर्श बुक करें')}
                         </button>
                       )}
                     </div>

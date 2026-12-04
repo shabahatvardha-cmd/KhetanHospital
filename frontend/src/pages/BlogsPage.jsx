@@ -1,5 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import {
   Search,
@@ -27,7 +26,10 @@ import { BlogsIntro3DBackground } from '../components/blogs/BlogsIntro3DBackgrou
  * - In-depth article reader modal on card click
  * - Clean closing banner with zero duplicate footers
  */
+import { useLanguage } from '../context/LanguageContext';
+
 export const BlogsPage = ({ onBookClick }) => {
+  const { t } = useLanguage();
   const { slug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -35,16 +37,6 @@ export const BlogsPage = ({ onBookClick }) => {
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || searchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'All');
   const [copiedLink, setCopiedLink] = useState(false);
-
-  const shutterTriggerRef = useRef(null);
-  const { scrollYProgress: shutterScroll } = useScroll({
-    target: shutterTriggerRef,
-    offset: ['start end', 'end end'],
-  });
-  const blogsScale = useTransform(shutterScroll, [0, 0.85], [1, 0.94]);
-  const blogsOpacity = useTransform(shutterScroll, [0, 0.85], [1, 0.4]);
-  const blogsY = useTransform(shutterScroll, [0, 0.85], [0, -35]);
-  const footerY = useTransform(shutterScroll, [0.05, 0.95], ['100%', '0%']);
 
   // If URL has a slug parameter, open that blog automatically
   useEffect(() => {
@@ -188,9 +180,8 @@ export const BlogsPage = ({ onBookClick }) => {
 
   return (
     <div className="relative w-full bg-[#0f172a] text-slate-900 select-none overflow-x-clip min-h-screen">
-      <motion.div
-        style={{ scale: blogsScale, opacity: blogsOpacity, y: blogsY, transformOrigin: 'center center' }}
-        className="sticky bottom-0 z-10 min-h-[calc(100vh-72px)] bg-[#f1f5f9] will-change-transform relative"
+      <div
+        className="sticky bottom-0 z-10 min-h-[calc(100vh-72px)] bg-[#f1f5f9]"
       >
         {/* ─────────────────────────────────────────────────────────────
           SECTION 1: FULL-SCREEN STICKY EDITORIAL HEADER & QUICK SEARCH
@@ -209,11 +200,14 @@ export const BlogsPage = ({ onBookClick }) => {
                 />
 
                 <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight pt-1">
-                  Orthopedic Recovery Guides &amp; Surgical Checklists
+                  {t('Orthopedic Recovery Guides & Surgical Checklists', 'ऑर्थोपेडिक रिकवरी गाइड और सर्जिकल चेकलिस्ट')}
                 </h1>
 
                 <p className="text-xs sm:text-sm font-extrabold text-sky-100 leading-relaxed tracking-tight max-w-xl">
-                  Written and curated directly by Dr. Vatsal Khetan (M.Ch Knee UK, FRCS Edinburgh). Clear, patient-first clinical guidance on robotic joint replacement, rapid 24-hour ambulation, keyhole sports recovery, and arthritis prevention.
+                  {t(
+                    'Written and curated directly by Dr. Vatsal Khetan (M.Ch Knee UK, FRCS Edinburgh). Clear, patient-first clinical guidance on robotic joint replacement, rapid 24-hour ambulation, keyhole sports recovery, and arthritis prevention.',
+                    'डॉ. वत्सल खेतान (M.Ch नी UK, FRCS एडिनबर्ग) द्वारा लिखित। रोबोटिक जॉइंट रिप्लेसमेंट, 24 घंटे में चलने की प्रक्रिया और स्पोर्ट्स रिकवरी पर स्पष्ट रोगी-केंद्रित मार्गदर्शन।'
+                  )}
                 </p>
 
                 {/* Instant Search Bar with Vertically Centered Lens & Popular Topic Tags */}
@@ -372,7 +366,7 @@ export const BlogsPage = ({ onBookClick }) => {
 
           </section>
         </div>
-      </motion.div>
+      </div>
 
       {/* ─────────────────────────────────────────────────────────────
           SECTION 5: IN-DEPTH ARTICLE READER MODAL (On Card Click)
@@ -480,19 +474,9 @@ export const BlogsPage = ({ onBookClick }) => {
         </div>
       )}
 
-      {/* Scroll runway driving the Home-style shutter reveal */}
-      <div ref={shutterTriggerRef} className="relative w-full pointer-events-none" style={{ height: '90vh' }} />
-
-      {/* Hospital Shutter Footer (Glides up over receding blogs content, stopping below Navbar) */}
-      <div className="fixed inset-x-0 bottom-0 z-20 h-[calc(100vh-72px)] w-full overflow-hidden pointer-events-none">
-        <motion.div
-          style={{ y: footerY }}
-          className="w-full h-full pointer-events-auto will-change-transform"
-        >
-          <Footer isShutter={true} onBookClick={onBookClick} />
-        </motion.div>
+      <div className="relative z-20">
+        <Footer isShutter={false} onBookClick={onBookClick} />
       </div>
-
     </div>
   );
 };

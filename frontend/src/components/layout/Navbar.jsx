@@ -8,6 +8,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { mainNavigation } from '../../data/navigationData';
 import { ShiningHospitalName } from './ShiningHospitalName';
 
@@ -24,32 +25,39 @@ import { ShiningHospitalName } from './ShiningHospitalName';
  */
 export const Navbar = ({ onBookClick }) => {
   const { activeSectionId, goToSection } = useNavigation();
+  const { isHindi, setLang, t } = useLanguage();
+  const navHindiLabels = {
+    home: 'होम',
+    services: 'सेवाएं',
+    doctors: 'डॉक्टर्स',
+    blogs: 'ब्लॉग्स',
+    locations: 'स्थान',
+    contact: 'संपर्क',
+  };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
-  const [isHindi, setIsHindi] = useState(() =>
-    typeof document !== 'undefined' && document.cookie.includes('googtrans=/en/hi')
-  );
 
   const selectLanguage = (targetLang) => {
-    setIsHindi(targetLang === 'hi');
-    document.cookie = `googtrans=/en/${targetLang}; path=/`;
-
-    const applyLang = (attempts = 0) => {
-      const combo = document.querySelector('.goog-te-combo');
-      if (combo) {
-        combo.value = targetLang;
-        combo.dispatchEvent(new Event('change', { bubbles: true }));
-        if (attempts === 0) {
-          setTimeout(() => {
-            combo.value = targetLang;
-            combo.dispatchEvent(new Event('change', { bubbles: true }));
-          }, 120);
+    setLang(targetLang);
+    if (typeof document !== 'undefined') {
+      document.cookie = `googtrans=/en/${targetLang}; path=/`;
+      const applyLang = (attempts = 0) => {
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+          combo.value = targetLang;
+          combo.dispatchEvent(new Event('change', { bubbles: true }));
+          if (attempts === 0) {
+            setTimeout(() => {
+              combo.value = targetLang;
+              combo.dispatchEvent(new Event('change', { bubbles: true }));
+            }, 120);
+          }
+        } else if (attempts < 15) {
+          setTimeout(() => applyLang(attempts + 1), 150);
         }
-      } else if (attempts < 15) {
-        setTimeout(() => applyLang(attempts + 1), 150);
-      }
-    };
-    applyLang();
+      };
+      applyLang();
+    }
   };
   const navRef = useRef(null);
 
@@ -136,7 +144,7 @@ export const Navbar = ({ onBookClick }) => {
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-semibold'
                     }`}
                 >
-                  <span>{item.label}</span>
+                  <span className={isHindi ? 'notranslate' : undefined}>{isHindi ? (navHindiLabels[item.id] || item.label) : item.label}</span>
                   {hasDropdown && (
                     <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform ${isHovered ? 'rotate-180 text-sky-600' : ''}`} />
                   )}
@@ -222,7 +230,7 @@ export const Navbar = ({ onBookClick }) => {
                     : 'text-slate-700 hover:bg-slate-50'
                     }`}
                 >
-                  <span>{item.label}</span>
+                  <span className={isHindi ? 'notranslate' : undefined}>{isHindi ? (navHindiLabels[item.id] || item.label) : item.label}</span>
                   {isActive && <span className="text-[10px] text-sky-600 font-normal">Active</span>}
                 </button>
                 {hasDropdown && (
@@ -258,7 +266,7 @@ export const Navbar = ({ onBookClick }) => {
               }}
               className="w-full py-2.5 rounded-full text-xs font-bold uppercase bg-[#00bcd4] text-white shadow-xs text-center cursor-pointer"
             >
-              Book Appointment
+              {t('Book Appointment', 'अपॉइंटमेंट बुक करें')}
             </button>
           </div>
         </div>

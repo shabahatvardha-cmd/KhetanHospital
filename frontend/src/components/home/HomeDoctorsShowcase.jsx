@@ -2,13 +2,14 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Play, Instagram } from 'lucide-react';
 import DoctorsShowcase3DBackground from './DoctorsShowcase3DBackground';
+import { useLanguage } from '../../context/LanguageContext';
 
 /**
  * 🩺 HomeDoctorsShowcase — compact pinned "Meet Our Doctors" stage.
  * Each card = full image on top, then only the doctor's name + Book button.
  * Designed to fit one screen (zoom reveal) without clipping under the navbar.
  */
-const DoctorCard = ({ name, subtitle, image, fallback, accent, onBookClick }) => (
+const DoctorCard = ({ name, subtitle, image, fallback, accent, onBookClick, bookLabel }) => (
   <div className="group relative h-full max-h-[340px] sm:max-h-[380px] w-full max-w-[260px] sm:max-w-[280px] mx-auto rounded-2xl overflow-hidden bg-slate-900 shadow-xl flex flex-col">
     <img
       src={image}
@@ -29,7 +30,7 @@ const DoctorCard = ({ name, subtitle, image, fallback, accent, onBookClick }) =>
         onClick={() => onBookClick && onBookClick()}
         className="w-full px-5 py-2.5 rounded-full bg-[#08284d] hover:bg-sky-600 text-white text-xs font-bold transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer"
       >
-        <span>Book Consultation</span>
+        <span>{bookLabel}</span>
         <ArrowRight className="w-3.5 h-3.5" />
       </button>
     </div>
@@ -37,6 +38,8 @@ const DoctorCard = ({ name, subtitle, image, fallback, accent, onBookClick }) =>
 );
 
 export const HomeDoctorsShowcase = ({ onBookClick, onExpandModal }) => {
+  const { t } = useLanguage();
+  const bookLabel = t('Book Consultation', 'परामर्श बुक करें');
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -52,10 +55,13 @@ export const HomeDoctorsShowcase = ({ onBookClick, onExpandModal }) => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 shrink-0">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#08284d] tracking-tight leading-tight">
-              Meet Our Hospital Doctors &amp; Specialist Team
+              {t('Meet Our Hospital Doctors & Specialist Team', 'हमारे अस्पताल के डॉक्टर्स और विशेषज्ञ टीम से मिलें')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-light max-w-2xl">
-              Led by <strong className="text-slate-900 font-semibold">Dr. Vatsal Khetan</strong> and <strong className="text-slate-900 font-semibold">Dr. Heli Khetan</strong>.
+              {t('Led by', 'नेतृत्वकर्ता:')}{' '}
+              <strong className="text-slate-900 font-semibold">{t('Dr. Vatsal Khetan', 'डॉ. वत्सल खेतान')}</strong>{' '}
+              {t('and', 'और')}{' '}
+              <strong className="text-slate-900 font-semibold">{t('Dr. Heli Khetan', 'डॉ. हेली खेतान')}</strong>.
             </p>
           </div>
           {onExpandModal && (
@@ -82,6 +88,7 @@ export const HomeDoctorsShowcase = ({ onBookClick, onExpandModal }) => {
               fallback="/images/dr-vatsal-hero.webp"
               accent="text-sky-300"
               onBookClick={onBookClick}
+              bookLabel={bookLabel}
             />
           </motion.div>
           <motion.div className="min-h-0" style={{ x: rightX, opacity: cardsOpacity }}>
@@ -92,6 +99,7 @@ export const HomeDoctorsShowcase = ({ onBookClick, onExpandModal }) => {
               fallback="/images/dr-heli-khetan.webp"
               accent="text-emerald-300"
               onBookClick={onBookClick}
+              bookLabel={bookLabel}
             />
           </motion.div>
         </div>

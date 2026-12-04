@@ -113,7 +113,10 @@ const regionalFaqs = [
   }
 ];
 
+import { useLanguage } from '../context/LanguageContext';
+
 export const LocationsPage = ({ onBookClick }) => {
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const prefersReducedMotion = useReducedMotion();
 
@@ -324,11 +327,14 @@ export const LocationsPage = ({ onBookClick }) => {
               />
 
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight pt-0.5">
-                Consultation Centres &amp; Regional Outreach
+                {t('Consultation Centres & Regional Outreach', 'परामर्श केंद्र और क्षेत्रीय आउटरीच')}
               </h1>
 
               <p className="text-xs sm:text-sm font-extrabold text-sky-100 leading-relaxed tracking-tight max-w-xl">
-                Direct sub-millimeter robotic joint care, early arthritis diagnosis, and sports injury recovery across Gorakhpur, Deoria, Basti, Kushinagar, Maharajganj, and Western Bihar.
+                {t(
+                  'Direct sub-millimeter robotic joint care, early arthritis diagnosis, and sports injury recovery across Gorakhpur, Deoria, Basti, Kushinagar, Maharajganj, and Western Bihar.',
+                  'गोरखपुर, देवरिया, बस्ती, कुशीनगर, महाराजगंज और पश्चिमी बिहार में रोबोटिक जॉइंट केयर, गठिया जांच और स्पोर्ट्स इंजरी रिकवरी सेवाएं।'
+                )}
               </p>
 
               {/* Instant Search Bar with Vertically Centered Lens & Popular Topic Tags */}

@@ -1,6 +1,30 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
+function createSymbolTexture(label, { fontSize = 64, color = '#38bdf8', isWord = false } = {}) {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = isWord ? 512 : 192;
+  canvas.height = isWord ? 128 : 192;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = color;
+  ctx.font = isWord
+    ? `700 ${fontSize}px "Inter", "Noto Sans Devanagari", system-ui, sans-serif`
+    : `800 ${fontSize}px "Inter", "Noto Sans Devanagari", system-ui, sans-serif`;
+
+  ctx.fillText(label, canvas.width / 2, canvas.height / 2);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 export const BlogsIntro3DBackground = () => {
   const containerRef = useRef(null);
 
@@ -23,169 +47,137 @@ export const BlogsIntro3DBackground = () => {
     const height = container.clientHeight || window.innerHeight;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
-    renderer.setClearColor(0x031926, 1);
+    renderer.setClearColor(0x072a4f, 1);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.set(0, 0, 5.2);
+    scene.fog = new THREE.FogExp2(0x072a4f, 0.06);
 
-    const loader = new THREE.TextureLoader();
-    const texture = loader.load('/images/blogs-ortho-bg.webp');
-    texture.colorSpace = THREE.SRGBColorSpace;
+    const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 100);
+    camera.position.set(0, 0, 6);
 
-    const planeGeo = new THREE.PlaneGeometry(1, 1, 16, 16);
-    const planeMat = new THREE.MeshBasicMaterial({
-      map: texture,
-      transparent: true,
-      opacity: 0.72,
-    });
-    const bgPlane = new THREE.Mesh(planeGeo, planeMat);
-    scene.add(bgPlane);
+    const items = [
+      { label: '℞', isWord: false, fontSize: 96, color: '#38bdf8', scale: 1.25 },
+      { label: '+', isWord: false, fontSize: 112, color: '#0ea5e9', scale: 1.15 },
+      { label: '🩺', isWord: false, fontSize: 84, color: '#7dd3fc', scale: 1.2 },
+      { label: '⚕', isWord: false, fontSize: 96, color: '#38bdf8', scale: 1.25 },
+      { label: 'चिकित्सा', isWord: true, fontSize: 54, color: '#7dd3fc', scale: 2.95 },
+      { label: 'स्वास्थ्य', isWord: true, fontSize: 54, color: '#38bdf8', scale: 2.85 },
+      { label: 'सेवा', isWord: true, fontSize: 58, color: '#0ea5e9', scale: 2.45 },
+      { label: 'ORTHOPAEDICS', isWord: true, fontSize: 40, color: '#38bdf8', scale: 3.2 },
+      { label: 'JOINT CARE', isWord: true, fontSize: 44, color: '#7dd3fc', scale: 2.85 },
+      { label: 'CLINICAL RESEARCH', isWord: true, fontSize: 38, color: '#0ea5e9', scale: 3.35 },
+      { label: 'CARE', isWord: true, fontSize: 52, color: '#38bdf8', scale: 2.35 },
+    ];
 
-    // Subtle floating cyan depth particles in front of the 3D image plane
-    const pCount = 55;
-    const pPos = new Float32Array(pCount * 3);
-    for (let i = 0; i < pCount; i += 1) {
-      pPos[i * 3] = (Math.random() - 0.5) * 10;
-      pPos[i * 3 + 1] = (Math.random() - 0.5) * 6;
-      pPos[i * 3 + 2] = 0.4 + Math.random() * 1.4;
+    const textures = items.map((item) => createSymbolTexture(item.label, item));
+    const nodes = [];
+
+    for (let i = 0; i < 24; i += 1) {
+      const idx = i % items.length;
+      const item = items[idx];
+      const mat = new THREE.SpriteMaterial({
+        map: textures[idx],
+        transparent: true,
+        opacity: 0.18 + (i % 4) * 0.06,
+        depthWrite: false,
+      });
+
+      const sprite = new THREE.Sprite(mat);
+      const baseX = ((i * 1.73) % 10) - 5;
+      const baseY = ((i * 1.37) % 6.4) - 3.2;
+      const baseZ = -3.8 + (i % 5) * 1.05;
+
+      sprite.position.set(baseX, baseY, baseZ);
+      const aspect = item.isWord ? 4 : 1;
+      sprite.scale.set(item.scale * (item.isWord ? 1 : 0.85), (item.scale / aspect) * (item.isWord ? 1 : 0.85), 1);
+
+      scene.add(sprite);
+      nodes.push({
+        sprite,
+        material: mat,
+        baseX,
+        baseY,
+        baseZ,
+        phase: i * 0.65,
+        speed: 0.35 + (i % 5) * 0.08,
+        parallax: 0.0025 + (i % 5) * 0.0012,
+      });
     }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const pMat = new THREE.PointsMaterial({
-      color: 0x38bdf8,
-      size: 0.045,
-      transparent: true,
-      opacity: 0.5,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const particles = new THREE.Points(pGeo, pMat);
-    scene.add(particles);
 
-    const fitPlaneToViewport = (w, h) => {
-      const aspect = w / Math.max(h, 1);
-      const visibleH = 2 * Math.tan((45 * Math.PI) / 360) * 5.2;
-      const visibleW = visibleH * aspect;
-      const size = Math.max(visibleW, visibleH) * 1.22;
-      bgPlane.scale.set(size, size, 1);
-    };
-    fitPlaneToViewport(width, height);
+    let scrollY = window.scrollY || 0;
+    let mouseX = 0;
+    let mouseY = 0;
 
-    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
-    const onPointerMove = (e) => {
-      pointer.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-      pointer.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+    const onScroll = () => {
+      scrollY = window.scrollY || 0;
     };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    const onMouseMove = (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.35;
+    };
 
     const onResize = () => {
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
-      if (!w || !h) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      fitPlaneToViewport(w, h);
     };
-    const resizeObserver = new ResizeObserver(onResize);
-    resizeObserver.observe(container);
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('resize', onResize);
 
-    let scrollProgress = 0;
     let rafId = 0;
-    let isPaused = document.hidden;
     const clock = new THREE.Clock();
 
     const animate = () => {
-      if (isPaused) return;
-      const elapsed = clock.getElapsedTime();
+      rafId = requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
 
-      if (!prefersReducedMotion) {
-        pointer.x += (pointer.targetX - pointer.x) * 0.05;
-        pointer.y += (pointer.targetY - pointer.y) * 0.05;
+      camera.position.x += (mouseX - camera.position.x) * 0.04;
+      camera.position.y += (-mouseY - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, 0);
 
-        const targetScroll = Math.min(
-          1,
-          Math.max(0, window.scrollY / Math.max(window.innerHeight, 500))
-        );
-        scrollProgress += (targetScroll - scrollProgress) * 0.08;
-
-        // 3D perspective tilt, depth zoom & pan on scroll
-        bgPlane.rotation.y = pointer.x * 0.1 + Math.sin(elapsed * 0.35) * 0.04 + scrollProgress * 0.14;
-        bgPlane.rotation.x = -pointer.y * 0.08 + Math.cos(elapsed * 0.3) * 0.03 - scrollProgress * 0.12;
-        bgPlane.position.z = scrollProgress * 0.85;
-        bgPlane.position.y = -scrollProgress * 0.35;
-
-        particles.rotation.y = elapsed * 0.03 + pointer.x * 0.08;
-        particles.position.z = scrollProgress * 1.1;
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
+        n.sprite.position.x = n.baseX + Math.sin(t * n.speed + n.phase) * 0.22;
+        n.sprite.position.y = n.baseY + Math.cos(t * n.speed + n.phase) * 0.16 + scrollY * n.parallax;
+        n.sprite.position.z = n.baseZ + Math.sin(t * 0.4 + n.phase) * 0.15;
       }
 
       renderer.render(scene, camera);
-      if (!prefersReducedMotion) {
-        rafId = window.requestAnimationFrame(animate);
-      }
     };
-
-    const onVisibilityChange = () => {
-      isPaused = document.hidden;
-      if (!isPaused && !prefersReducedMotion) {
-        clock.getDelta();
-        rafId = window.requestAnimationFrame(animate);
-      }
-    };
-    document.addEventListener('visibilitychange', onVisibilityChange);
 
     animate();
 
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-      resizeObserver.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('resize', onResize);
 
-      texture.dispose();
-      scene.traverse((obj) => {
-        if (obj.geometry) obj.geometry.dispose();
-        if (obj.material) {
-          if (Array.isArray(obj.material)) {
-            obj.material.forEach((m) => m.dispose());
-          } else {
-            obj.material.dispose();
-          }
-        }
-      });
-
+      nodes.forEach((n) => n.material.dispose());
+      textures.forEach((tex) => tex.dispose());
       renderer.dispose();
-      if (renderer.domElement && renderer.domElement.parentNode === container) {
+
+      if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none bg-[#031926]" aria-hidden="true">
-      <div ref={containerRef} className="absolute inset-0" />
-      {/* Soft readability scrim */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, rgba(3, 25, 38, 0.35) 0%, rgba(3, 25, 38, 0.72) 100%)',
-        }}
-      />
-    </div>
+    <div
+      ref={containerRef}
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#072a4f]"
+      aria-hidden="true"
+    />
   );
 };
-
-export default BlogsIntro3DBackground;
-

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Footer } from '../components/layout/Footer';
 import { RevolvingHospitalLogo } from '../components/common/RevolvingHospitalLogo';
+import { useLanguage } from '../context/LanguageContext';
 
 /**
  * ðŸ¥ PUBLISHED RESEARCH PAPERS PAGE
@@ -369,6 +370,7 @@ export const PublishedPapersPage = ({ onBookClick }) => {
     { x: p10X, opacity: p10Opacity }
   ];
 
+  const { t } = useLanguage();
   const showcaseRef = useRef(null);
   const [activeIndex1, setActiveIndex1] = useState(0);
   const [activeIndex2, setActiveIndex2] = useState(0);
@@ -378,7 +380,7 @@ export const PublishedPapersPage = ({ onBookClick }) => {
       id: 'papers-showcase-1',
       ref: showcaseRef,
       zClass: 'z-10',
-      heading: 'Peer-Reviewed Publications',
+      heading: t('Peer-Reviewed Publications', 'पीयर-रिव्यूड शोध प्रकाशन'),
       papers: slide1Papers,
       activeIdx: activeIndex1,
       setActiveIdx: setActiveIndex1,
@@ -387,7 +389,7 @@ export const PublishedPapersPage = ({ onBookClick }) => {
       id: 'papers-showcase-2',
       ref: null,
       zClass: 'z-20',
-      heading: 'Clinical Studies & Outcomes',
+      heading: t('Clinical Studies & Outcomes', 'नैदानिक अध्ययन एवं परिणाम'),
       papers: slide2Papers,
       activeIdx: activeIndex2,
       setActiveIdx: setActiveIndex2,
@@ -472,7 +474,7 @@ export const PublishedPapersPage = ({ onBookClick }) => {
         <div className="relative z-10 max-w-4xl mx-auto space-y-3 sm:space-y-4 my-auto px-2">
           {/* Punchy, Compact Headline */}
           <h1 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Evidence-Based Orthopaedics. Scientifically Proven.
+            {t('Evidence-Based Orthopaedics. Scientifically Proven.', 'साक्ष्य-आधारित ऑर्थोपेडिक्स। वैज्ञानिक रूप से प्रमाणित।')}
           </h1>
 
           {/* Words appear one by one, on hover words enlarge slightly without box or color change */}
@@ -652,7 +654,7 @@ export const PublishedPapersPage = ({ onBookClick }) => {
                             onClick={() => setSelectedPaper(currentPaper)}
                             className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
                           >
-                            Read Abstract
+                            {t('Read Abstract', 'सारांश पढ़ें')}
                             <ArrowUpRight className="w-4 h-4" />
                           </button>
                           <a
@@ -661,7 +663,7 @@ export const PublishedPapersPage = ({ onBookClick }) => {
                             rel="noreferrer"
                             className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-colors"
                           >
-                            Google Scholar
+                            {t('Google Scholar', 'गूगल स्कॉलर')}
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         </div>

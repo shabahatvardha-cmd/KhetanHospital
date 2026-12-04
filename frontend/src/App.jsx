@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { NavigationProvider } from './context/NavigationContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { AppointmentModal } from './components/common/AppointmentModal';
@@ -146,6 +147,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
+      <LanguageProvider>
         <NavigationProvider>
           <ScrollToTop />
           <AppShell
@@ -155,6 +157,7 @@ export default function App() {
             prefilledPhone={prefilledPhone}
           />
         </NavigationProvider>
+      </LanguageProvider>
       </BrowserRouter>
     </ErrorBoundary>
   );

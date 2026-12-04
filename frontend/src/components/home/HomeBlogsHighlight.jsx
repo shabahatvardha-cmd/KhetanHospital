@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { allBlogs } from '../../data/clinicContent';
 import JointsFloatingBackground from './JointsFloatingBackground';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const HomeBlogsHighlight = () => {
+  const { t, isHindi } = useLanguage();
   const sectionRef = useRef(null);
   // Select 3 featured patient guides
   const featuredGuides = allBlogs
@@ -21,10 +23,13 @@ export const HomeBlogsHighlight = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
-              Patient Recovery &amp; Joint Health Guides
+              {t('Patient Recovery & Joint Health Guides', 'रोगी रिकवरी और जॉइंट हेल्थ गाइड')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-950 leading-relaxed font-bold">
-              Clear, evidence-backed advice authored by Dr. Vatsal Khetan to help you understand robotic knee surgery, home recovery, and joint preservation.
+              {t(
+                'Clear, evidence-backed advice authored by Dr. Vatsal Khetan to help you understand robotic knee surgery, home recovery, and joint preservation.',
+                'रोबोटिक घुटना सर्जरी, घर पर रिकवरी और जोड़ों की सुरक्षा को समझने के लिए डॉ. वत्सल खेतान द्वारा लिखित स्पष्ट, प्रमाणित सलाह।'
+              )}
             </p>
           </div>
 
@@ -32,7 +37,7 @@ export const HomeBlogsHighlight = () => {
             to="/blogs"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-[#08284d] hover:text-white hover:border-[#08284d] transition-all duration-300 shadow-2xs group self-start sm:self-auto cursor-pointer"
           >
-            <span>Explore All Patient Guides</span>
+            <span>{t('Explore All Patient Guides', 'सभी रोगी गाइड देखें')}</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
@@ -64,7 +69,9 @@ export const HomeBlogsHighlight = () => {
                   {/* Single-line heading only */}
                   <div className="p-2.5">
                     <h3 className="text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors leading-snug line-clamp-1">
-                      {guide.title}
+                      {isHindi
+                        ? (guide.titleHi || (idx === 0 ? 'रोबोटिक घुटना प्रत्यारोपण: संपूर्ण रोगी गाइड' : '24 घंटों के भीतर गतिशीलता: त्वरित रिकवरी प्रोटोकॉल'))
+                        : guide.title}
                     </h3>
                   </div>
                 </Link>

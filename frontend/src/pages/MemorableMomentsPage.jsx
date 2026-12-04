@@ -103,7 +103,10 @@ const milestoneCardVariants = {
   },
 };
 
+import { useLanguage } from '../context/LanguageContext';
+
 export const MemorableMomentsPage = ({ onBookClick }) => {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const pageContainerRef = useRef(null);
   const heroSectionRef = useRef(null);
@@ -316,7 +319,7 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
 
           {/* Punchy, Compact Headline */}
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            World-Class British Surgical Training, In Gorakhpur.
+            {t('World-Class British Surgical Training, In Gorakhpur.', 'गोरखपुर में विश्व-स्तरीय ब्रिटिश सर्जिकल प्रशिक्षण।')}
           </h1>
 
           {/* Words appear one by one, on hover words enlarge slightly without box or color change, and reverses on scroll */}

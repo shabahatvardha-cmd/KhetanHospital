@@ -12,9 +12,11 @@ import {
 import { clinicInfo, treatmentsData } from '../data/navigationData';
 import Contact3DBackground from '../components/contact/Contact3DBackground';
 import { Footer } from '../components/layout/Footer';
+import { useLanguage } from '../context/LanguageContext';
 
 
 export const ContactPage = () => {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -75,10 +77,13 @@ export const ContactPage = () => {
 
         <div className="relative z-10 max-w-3xl mx-auto space-y-4 px-6 py-8 sm:px-10 sm:py-10 rounded-3xl bg-white/65 backdrop-blur-md border border-white/80 shadow-xl">
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight drop-shadow-sm">
-            Contact Khetan Hospital
+            {t('Contact Khetan Hospital', 'खेतान हॉस्पिटल से संपर्क करें')}
           </h1>
           <p className="text-xs sm:text-sm lg:text-base text-slate-950 font-bold leading-relaxed max-w-2xl mx-auto">
-            Priority hospital desk &bull; Vikas Nagar, Bargadawa, Gorakhpur. Reach our surgical &amp; orthopaedic team directly.
+            {t(
+              'Priority hospital desk • Vikas Nagar, Bargadawa, Gorakhpur. Reach our surgical & orthopaedic team directly.',
+              'प्राथमिकता अस्पताल डेस्क • विकास नगर, बरगदवा, गोरखपुर। हमारी सर्जिकल और ऑर्थोपेडिक टीम से सीधे संपर्क करें।'
+            )}
           </p>
         </div>
       </section>

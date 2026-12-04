@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, ShieldCheck, ChevronUp } from 'lucide-react';
 import { clinicInfo } from '../../data/navigationData';
+import { useLanguage } from '../../context/LanguageContext';
 
 /**
  * 🏥 KHETAN HOSPITAL FOOTER
@@ -12,6 +13,7 @@ import { clinicInfo } from '../../data/navigationData';
  */
 export const Footer = forwardRef(({ onBookClick, isShutter = false, shutterDirection = 'vertical', ...props }, ref) => {
   const isHorizontal = shutterDirection === 'horizontal';
+  const { t } = useLanguage();
 
   return (
     <footer
@@ -80,22 +82,25 @@ export const Footer = forwardRef(({ onBookClick, isShutter = false, shutterDirec
             </Link>
 
             <p className="text-slate-400 text-xs leading-relaxed max-w-sm font-light">
-              Advanced orthopedic, sub-millimeter robotic joint replacement, and sports medicine hospital directed by Dr. Vatsal Khetan (FRCS Edinburgh, M.Ch Knee UK).
+              {t(
+                'Advanced orthopedic, sub-millimeter robotic joint replacement, and sports medicine hospital directed by Dr. Vatsal Khetan (FRCS Edinburgh, M.Ch Knee UK).',
+                'डॉ. वत्सल खेतान (FRCS एडिनबर्ग, M.Ch नी UK) द्वारा निर्देशित उन्नत ऑर्थोपेडिक, सब-मिलीमीटर रोबोटिक जॉइंट रिप्लेसमेंट और स्पोर्ट्स मेडिसिन अस्पताल।'
+              )}
             </p>
           </div>
 
           {/* Column 2: Quick Links (3 Cols) */}
           <div className="md:col-span-3 space-y-2.5">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
-              Quick Links
+              {t('Quick Links', 'त्वरित लिंक')}
             </h4>
             <ul className="space-y-1.5 text-slate-400 font-medium">
-              <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
-              <li><Link to="/services" className="hover:text-white transition-colors">Surgical Services</Link></li>
-              <li><Link to="/about" className="hover:text-white transition-colors">Dr. Vatsal Khetan</Link></li>
-              <li><Link to="/locations" className="hover:text-white transition-colors">Locations &amp; Outreach</Link></li>
-              <li><Link to="/blogs" className="hover:text-white transition-colors">Patient Guides</Link></li>
-              <li><Link to="/contact" className="hover:text-white transition-colors">Contact &amp; Visits</Link></li>
+              <li><Link to="/" className="hover:text-white transition-colors">{t('Home', 'होम')}</Link></li>
+              <li><Link to="/services" className="hover:text-white transition-colors">{t('Surgical Services', 'सर्जिकल सेवाएं')}</Link></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">{t('Dr. Vatsal Khetan', 'डॉ. वत्सल खेतान')}</Link></li>
+              <li><Link to="/locations" className="hover:text-white transition-colors">{t('Locations & Outreach', 'स्थान और आउटरीच')}</Link></li>
+              <li><Link to="/blogs" className="hover:text-white transition-colors">{t('Patient Guides', 'रोगी गाइड')}</Link></li>
+              <li><Link to="/contact" className="hover:text-white transition-colors">{t('Contact & Visits', 'संपर्क और विजिट')}</Link></li>
             </ul>
           </div>
 

@@ -23,9 +23,11 @@ import { AnimatedWordReveal } from '../motion/AnimatedWordReveal';
 import { PosterLightboxModal } from './PosterLightboxModal';
 import { AnimatedPushpin } from './AnimatedPushpin';
 import { ContinuousOpticalBackground } from './ContinuousOpticalBackground';
+import { useLanguage } from '../../context/LanguageContext';
 import { HomeCashlessTrustStrip } from './HomeCashlessTrustStrip';
 
 export const HomeIntroSection = forwardRef((props, forwardedRef) => {
+  const { t } = useLanguage();
   const localRef = useRef(null);
   const sectionRef = forwardedRef || localRef;
   const [isPosterModalOpen, setIsPosterModalOpen] = useState(false);
@@ -140,20 +142,23 @@ export const HomeIntroSection = forwardRef((props, forwardedRef) => {
               className="space-y-1.5 max-w-2xl will-change-transform"
             >
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Evidence-Based Surgical &amp; Joint Reconstruction
+                {t('Evidence-Based Surgical & Joint Reconstruction', 'साक्ष्य-आधारित सर्जिकल और जॉइंट रिकंस्ट्रक्शन')}
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 font-light">
-                Each procedure is backed by British Royal College governance, computer-assisted navigation, and proven rapid recovery protocols.
+                {t(
+                  'Each procedure is backed by British Royal College governance, computer-assisted navigation, and proven rapid recovery protocols.',
+                  'प्रत्येक प्रक्रिया ब्रिटिश रॉयल कॉलेज मानकों, कंप्यूटर-असिस्टेड नेविगेशन और त्वरित रिकवरी प्रोटोकॉल पर आधारित है।'
+                )}
               </p>
             </motion.div>
 
             {/* Asymmetric 4-Card Composition (Center Expand / Magnetic Clasp) */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
               {[
-                { img: "/images/surgeries/robotic-knee.webp", name: "Robotic Knee Replacement", style: { scale: card1Scale, opacity: card1Opacity } },
-                { img: "/images/surgeries/knee-replacement.webp", name: "Total & Partial Replacement", style: { x: card2X, opacity: card2Opacity } },
-                { img: "/images/surgeries/acl-surgery.webp", name: "Sports Medicine & Arthroscopy", style: { y: card3Y, opacity: card3Opacity } },
-                { img: "/images/surgeries/happy-knee-walk.webp", name: "Rapid Recovery & Discharge", style: { x: card4X, opacity: card4Opacity } },
+                { img: "/images/surgeries/robotic-knee.webp", name: t("Robotic Knee Replacement", "रोबोटिक घुटना प्रत्यारोपण"), style: { scale: card1Scale, opacity: card1Opacity } },
+                { img: "/images/surgeries/knee-replacement.webp", name: t("Total & Partial Replacement", "संपूर्ण एवं आंशिक प्रत्यारोपण"), style: { x: card2X, opacity: card2Opacity } },
+                { img: "/images/surgeries/acl-surgery.webp", name: t("Sports Medicine & Arthroscopy", "स्पोर्ट्स मेडिसिन एवं आर्थ्रोस्कोपी"), style: { y: card3Y, opacity: card3Opacity } },
+                { img: "/images/surgeries/happy-knee-walk.webp", name: t("Rapid Recovery & Discharge", "त्वरित रिकवरी एवं डिस्चार्ज"), style: { x: card4X, opacity: card4Opacity } },
               ].map((c) => (
                 <motion.div
                   key={c.name}
@@ -213,7 +218,7 @@ export const HomeIntroSection = forwardRef((props, forwardedRef) => {
                   onClick={() => setIsPosterModalOpen(true)}
                   className="mt-2 text-[11px] font-medium text-amber-300 hover:text-amber-200 underline underline-offset-2 transition-colors cursor-pointer"
                 >
-                  Click poster to view full size
+                  {t('Click poster to view full size', 'पूरा आकार देखने के लिए पोस्टर पर क्लिक करें')}
                 </button>
                 <div className="w-full max-w-[220px] mt-2.5 p-3 rounded-xl bg-[#091f3a] border border-amber-400/40 flex items-center justify-between text-xs font-mono font-bold text-slate-200">
                   <span className="inline-flex items-center gap-1.5 text-amber-300">
