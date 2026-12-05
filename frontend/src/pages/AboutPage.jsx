@@ -26,6 +26,8 @@ import {
   Check
 } from 'lucide-react';
 import { clinicInfo } from '../data/clinicContent';
+import { useLanguage } from '../context/LanguageContext';
+import { OrthoBoneBackground } from '../components/home/OrthoBoneBackground';
 import { doctorImages } from '../data/imageConfig';
 import { PosterLightboxModal } from '../components/home/PosterLightboxModal';
 import { TiltSpotlightCard } from '../components/motion/TiltSpotlightCard';
@@ -201,6 +203,7 @@ const examItemRightVariants = {
 };
 
 export const AboutPage = ({ onBookClick }) => {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const pageContainerRef = useRef(null);
   const heroSectionRef = useRef(null);
@@ -217,20 +220,31 @@ export const AboutPage = ({ onBookClick }) => {
   const [openFaq, setOpenFaq] = useState(0);
   const [isPosterModalOpen, setIsPosterModalOpen] = useState(false);
   const [expandedStage, setExpandedStage] = useState(null);
+  const [activeSurgicalView, setActiveSurgicalView] = useState(0);
 
-  // Section 2: One-time Smooth Card Swap (swaps once when in view and stays in place)
-  const [isStageSwapped, setIsStageSwapped] = useState(false);
-  const isStageInView = useInView(floatingStageRef, { once: true, amount: 0.25 });
-
-  useEffect(() => {
-    if (!isStageInView || isStageSwapped) return;
-
-    const timer = setTimeout(() => {
-      setIsStageSwapped(true);
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, [isStageInView, isStageSwapped]);
+  const surgicalViews = [
+    {
+      label: 'Robotic OT',
+      image: '/images/surgeries/robotic-knee.webp',
+      alt: 'Sub-millimeter robotic CT knee navigation at Khetan Hospital',
+      protocol: 'Wrightington Sterile Protocol',
+      badge: '24H WALKING',
+    },
+    {
+      label: '0.5mm Precision',
+      image: '/images/surgeries/knee-replacement.webp',
+      alt: 'Precision knee joint alignment and preservation',
+      protocol: 'Sub-0.5mm Boundary Envelope',
+      badge: 'LIGAMENT SPARING',
+    },
+    {
+      label: 'Rapid Rehab',
+      image: '/images/dr-vatsal-rehab.webp',
+      alt: 'Post-operative guided walking and recovery with Dr. Vatsal Khetan',
+      protocol: 'Guided Mobilization Protocol',
+      badge: '92% DAY-1 WALK',
+    },
+  ];
 
   const prefersReducedMotion = useReducedMotion();
 
@@ -419,33 +433,50 @@ export const AboutPage = ({ onBookClick }) => {
           • On hover, word enlarges slightly (scale: 1.18) without color change or box
           • Reverses smoothly on scroll in both directions
       ────────────────────────────────────────────────────────────── */}
+      <div aria-hidden="true" className="h-px snap-start pointer-events-none" />
       <section
         ref={heroSectionRef}
-        className="sticky top-[58px] sm:top-[60px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-60px)] flex flex-col justify-between items-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#08284d] text-center overflow-hidden shadow-md"
+        className="sticky top-[58px] sm:top-[72px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-72px)] flex flex-col justify-between items-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#08284d] text-center overflow-hidden shadow-md"
       >
 
         <Doctors3DBackground className="z-0" />
-        <div className="absolute inset-0 z-0 w-full h-full grid grid-cols-3 grid-rows-1 pointer-events-none overflow-hidden">
-          <motion.img
-            src="/images/doc-intro-center.webp"
-            alt=""
-            initial={{ x: '-100%', opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
+        {/* Unified Feathered Dual-Portrait Vignette Backdrop (Left & Right on both Mobile & Desktop, no center seam) */}
+        <div className="flex absolute inset-0 z-0 items-start sm:items-end justify-between px-0 sm:px-4 lg:px-10 pointer-events-none overflow-hidden">
+          <motion.div
+            initial={{ x: -30, opacity: 0 }}
+            animate={{ x: 0, opacity: 0.52 }}
             transition={{ duration: 0.9, ease: 'easeOut' }}
-            style={{ WebkitMaskImage: 'linear-gradient(to right, black 55%, transparent 100%)', maskImage: 'linear-gradient(to right, black 55%, transparent 100%)' }}
-            className="w-full h-full object-cover object-[50%_22%] -translate-y-16"
-          />
-          <div />
-          <motion.img
-            src="/images/doc-intro-right.webp"
-            alt=""
-            initial={{ x: '100%', opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
+            className="relative w-[52%] sm:w-[36%] max-w-[460px] h-[68%] sm:h-[92%]"
+            style={{
+              WebkitMaskImage: 'radial-gradient(ellipse 80% 85% at 42% 42%, black 38%, transparent 96%)',
+              maskImage: 'radial-gradient(ellipse 80% 85% at 42% 42%, black 38%, transparent 96%)',
+            }}
+          >
+            <img
+              src="/images/doc-intro-center.webp"
+              alt=""
+              className="w-full h-full object-cover object-top"
+            />
+          </motion.div>
+
+          <motion.div
+            initial={{ x: 30, opacity: 0 }}
+            animate={{ x: 0, opacity: 0.52 }}
             transition={{ duration: 0.9, ease: 'easeOut' }}
-            style={{ WebkitMaskImage: 'linear-gradient(to left, black 55%, transparent 100%)', maskImage: 'linear-gradient(to left, black 55%, transparent 100%)' }}
-            className="w-full h-full object-cover object-[50%_22%] -translate-y-16"
-          />
-          <div className="absolute inset-0 bg-[#08284d]/65" />
+            className="relative w-[52%] sm:w-[36%] max-w-[460px] h-[68%] sm:h-[92%]"
+            style={{
+              WebkitMaskImage: 'radial-gradient(ellipse 80% 85% at 58% 42%, black 38%, transparent 96%)',
+              maskImage: 'radial-gradient(ellipse 80% 85% at 58% 42%, black 38%, transparent 96%)',
+            }}
+          >
+            <img
+              src="/images/doc-intro-right.webp"
+              alt=""
+              className="w-full h-full object-cover object-top"
+            />
+          </motion.div>
+
+          <div className="absolute inset-0 bg-gradient-to-b from-[#08284d]/20 via-[#08284d]/55 to-[#08284d]/95 sm:bg-gradient-to-r sm:from-[#08284d]/25 sm:via-[#08284d]/75 sm:to-[#08284d]/25" />
         </div>
 
         <div className="w-full" />
@@ -532,60 +563,22 @@ export const AboutPage = ({ onBookClick }) => {
           className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7"
         >
           <div
-            className="relative rounded-3xl bg-white/12 backdrop-blur-md border border-white/25 shadow-2xl p-5 sm:p-7 lg:p-8 overflow-hidden"
+            className="relative rounded-3xl bg-[#08284d]/80 backdrop-blur-md border border-white/25 shadow-2xl p-5 sm:p-7 lg:p-8 overflow-hidden"
           >
+            <OrthoBoneBackground variant="about" theme="dark" />
             {/* Subtle Ambient Illumination */}
             <div className="absolute w-72 h-72 rounded-full bg-sky-200/35 blur-3xl -top-10 -left-10 pointer-events-none" />
             <div className="absolute w-80 h-80 rounded-full bg-amber-100/40 blur-3xl -bottom-10 -right-10 pointer-events-none" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
 
-              {/* Showcase Poster: Robotic Surgical Navigation (Slides from down to up, and moves down on scroll) */}
+              {/* Executive Profile Card: Dr. Vatsal Khetan (Fixed Left Position) */}
               <motion.div
-                layout
-                transition={{
-                  layout: { duration: 1.6, ease: [0.25, 1, 0.5, 1] }
-                }}
-                onClick={() => setIsStageSwapped(prev => !prev)}
-                className={`relative flex items-center justify-center w-full cursor-pointer select-none ${isStageSwapped ? 'lg:col-span-7 lg:order-2 order-2' : 'lg:col-span-7 lg:order-1 order-1'
-                  }`}
-              >
-                <div
-                  className="relative w-full max-w-lg aspect-[16/10] rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-slate-950 cursor-pointer group"
-                >
-                  <img
-                    src="/images/surgeries/robotic-knee.webp"
-                    alt="Sub-millimeter robotic CT knee navigation at Khetan Hospital"
-                    className="w-full h-full object-cover"
-                  />
-
-                  {/* Laser Scanning Line */}
-                  <motion.div
-                    className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_8px_#38bdf8] pointer-events-none z-20"
-                    animate={{ top: ['2%', '96%', '2%'] }}
-                    transition={{ duration: 3.5, repeat: Infinity, ease: 'linear' }}
-                  />
-
-                  {/* Bottom Telemetry Footer Pill */}
-                  <div className="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-white backdrop-blur-md flex items-center justify-between text-xs font-mono z-20">
-                    <div className="flex items-center gap-2">
-                      <Activity className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                      <span className="text-[11px] font-bold text-slate-200">Wrightington Sterile Protocol</span>
-                    </div>
-                    <span className="text-[10px] font-mono text-emerald-400 font-bold shrink-0">24H WALKING</span>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Executive Profile Card: Dr. Vatsal Khetan (Smooth 1.1s glide) */}
-              <motion.div
-                layout
-                transition={{
-                  layout: { duration: 1.6, ease: [0.25, 1, 0.5, 1] }
-                }}
-                onClick={() => setIsStageSwapped(prev => !prev)}
-                className={`w-full bg-white/95 border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 text-slate-900 backdrop-blur-md cursor-pointer select-none ${isStageSwapped ? 'lg:col-span-5 lg:order-1 order-1' : 'lg:col-span-5 lg:order-2 order-2'
-                  }`}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full lg:col-span-5 bg-white/95 border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 text-slate-900 backdrop-blur-md select-none"
               >
                 <div className="flex items-center gap-3.5">
                   <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl border border-slate-200 overflow-hidden bg-slate-100 shrink-0 shadow-md">
@@ -637,10 +630,7 @@ export const AboutPage = ({ onBookClick }) => {
                 <div className="pt-1 flex items-center justify-between gap-3">
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onBookClick();
-                    }}
+                    onClick={onBookClick}
                     className="px-5 py-2 rounded-full bg-[#f59e0b] hover:bg-amber-400 text-[#071A32] text-xs font-extrabold uppercase tracking-wider transition-all shadow-sm cursor-pointer flex items-center gap-1.5"
                   >
                     <span>Consult Dr. Vatsal</span>
@@ -650,6 +640,71 @@ export const AboutPage = ({ onBookClick }) => {
                   <span className="text-[10px] font-mono font-bold text-slate-500">
                     Wrightington Trained
                   </span>
+                </div>
+              </motion.div>
+
+              {/* Right: Interactive 3-View Surgical Showcase (Fixed Right Position) */}
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="relative flex flex-col items-center justify-center w-full lg:col-span-7 gap-3 select-none"
+              >
+                {/* Interactive View Switcher Pills */}
+                <div className="w-full max-w-lg flex items-center justify-between gap-2 bg-slate-950/60 backdrop-blur-md p-1.5 rounded-full border border-white/15">
+                  {surgicalViews.map((view, idx) => {
+                    const isActive = idx === activeSurgicalView;
+                    return (
+                      <button
+                        key={view.label}
+                        type="button"
+                        onClick={() => setActiveSurgicalView(idx)}
+                        className={`flex-1 py-1.5 px-3 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-sky-400 text-slate-950 shadow-sm'
+                            : 'text-slate-200 hover:text-white'
+                        }`}
+                      >
+                        {view.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="relative w-full max-w-lg aspect-[16/10] rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-slate-950">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={surgicalViews[activeSurgicalView].image}
+                      src={surgicalViews[activeSurgicalView].image}
+                      alt={surgicalViews[activeSurgicalView].alt}
+                      initial={{ opacity: 0, scale: 1.03 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.3, ease: 'easeOut' }}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </AnimatePresence>
+
+                  {/* Laser Scanning Line */}
+                  <motion.div
+                    className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_8px_#38bdf8] pointer-events-none z-20"
+                    animate={{ top: ['2%', '96%', '2%'] }}
+                    transition={{ duration: 3.5, repeat: Infinity, ease: 'linear' }}
+                  />
+
+                  {/* Bottom Telemetry Footer Pill */}
+                  <div className="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-white backdrop-blur-md flex items-center justify-between text-xs font-mono z-20">
+                    <div className="flex items-center gap-2">
+                      <Activity className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                      <span className="text-[11px] font-bold text-slate-200">
+                        {surgicalViews[activeSurgicalView].protocol}
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono text-emerald-400 font-bold shrink-0">
+                      {surgicalViews[activeSurgicalView].badge}
+                    </span>
+                  </div>
                 </div>
               </motion.div>
 
@@ -667,7 +722,8 @@ export const AboutPage = ({ onBookClick }) => {
           • Slow smooth staggered reveal (Card 1 -> 2 -> 3)
           • Smooth reversal when scrolling up out of view (staggerDirection: -1)
       ────────────────────────────────────────────────────────────── */}
-        <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 bg-[#08284d] rounded-3xl my-6 border border-sky-500/30 overflow-hidden shadow-2xl font-sans text-white">
+        <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 bg-[#08284d] rounded-3xl my-6 border border-sky-500/30 overflow-hidden shadow-2xl font-sans text-white snap-start">
+          <OrthoBoneBackground variant="blogs" theme="dark" />
           {/* Subtle ambient lighting */}
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-500/15 via-transparent to-transparent" />
 
@@ -957,13 +1013,10 @@ export const AboutPage = ({ onBookClick }) => {
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div className="space-y-0.5 min-w-0">
                       <div className="text-xs font-normal text-white tracking-tight leading-tight">
-                        Targeted Joint Injections &amp; PRP
-                      </div>
-                      <div className="text-[10px] font-normal text-emerald-200/90 tracking-tight">
-                        घुटने का इंजेक्शन एवं सटीक दवा से दर्द निवारण
+                        {t('Targeted Joint Injections & PRP', 'घुटने का इंजेक्शन एवं सटीक दवा से दर्द निवारण')}
                       </div>
                       <div className="text-[10px] font-normal text-sky-200/70 pt-0.5">
-                        Viscosupplementation &amp; cartilage preservation
+                        {t('Viscosupplementation & cartilage preservation', 'विस्कोसप्लीमेंटेशन और कार्टिलेज सुरक्षा')}
                       </div>
                     </div>
                   </div>
@@ -972,13 +1025,10 @@ export const AboutPage = ({ onBookClick }) => {
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div className="space-y-0.5 min-w-0">
                       <div className="text-xs font-normal text-white tracking-tight leading-tight">
-                        Cartilage &amp; Bone Density Scans
-                      </div>
-                      <div className="text-[10px] font-normal text-emerald-200/90 tracking-tight">
-                        नस एवं हड्डी की जांच और संपूर्ण सुरक्षा
+                        {t('Cartilage & Bone Density Scans', 'नस एवं हड्डी की जांच और संपूर्ण सुरक्षा')}
                       </div>
                       <div className="text-[10px] font-normal text-sky-200/70 pt-0.5">
-                        High-resolution 3D CT cartilage depth analysis
+                        {t('High-resolution 3D CT cartilage depth analysis', 'हाई-रेजोल्यूशन 3D CT कार्टिलेज जांच')}
                       </div>
                     </div>
                   </div>
@@ -987,13 +1037,10 @@ export const AboutPage = ({ onBookClick }) => {
                     <ShieldCheck className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
                     <div className="space-y-0.5 min-w-0">
                       <div className="text-xs font-normal text-white tracking-tight leading-tight">
-                        Medical Rheumatology &amp; Gout
-                      </div>
-                      <div className="text-[10px] font-normal text-emerald-200/90 tracking-tight">
-                        गठिया, यूरिक एसिड एवं सूजन नियंत्रण
+                        {t('Medical Rheumatology & Gout', 'गठिया, यूरिक एसिड एवं सूजन नियंत्रण')}
                       </div>
                       <div className="text-[10px] font-normal text-sky-200/70 pt-0.5">
-                        Long-term inflammation &amp; metabolic care
+                        {t('Long-term inflammation & metabolic care', 'सूजन और मेटाबॉलिक दर्द का दीर्घकालिक इलाज')}
                       </div>
                     </div>
                   </div>
@@ -1002,13 +1049,10 @@ export const AboutPage = ({ onBookClick }) => {
                     <HeartHandshake className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
                     <div className="space-y-0.5 min-w-0">
                       <div className="text-xs font-normal text-white tracking-tight leading-tight">
-                        Non-Surgical Joint Rehabilitation
-                      </div>
-                      <div className="text-[10px] font-normal text-emerald-200/90 tracking-tight">
-                        मांसपेशी मजबूती एवं व्यायाम परामर्श
+                        {t('Non-Surgical Joint Rehabilitation', 'मांसपेशी मजबूती एवं व्यायाम परामर्श')}
                       </div>
                       <div className="text-[10px] font-normal text-sky-200/70 pt-0.5">
-                        Conservative physical therapy guidance
+                        {t('Conservative physical therapy guidance', 'बिना सर्जरी फिजियोथेरेपी और रिहैब मार्गदर्शन')}
                       </div>
                     </div>
                   </div>
@@ -1161,10 +1205,13 @@ export const AboutPage = ({ onBookClick }) => {
 
               <div className="space-y-1">
                 <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-none uppercase">
-                  FREE MONTHLY KNEE CHECK-UP
+                  {t('FREE MONTHLY KNEE CHECK-UP', 'नि:शुल्क घुटना शिविर')}
                 </h2>
-                <p className="text-base sm:text-lg lg:text-xl font-bold text-sky-300 tracking-tight">
-                  नि:शुल्क घुटना शिविर &bull; नि:शुल्क हड्डी और नस की जांच!
+                <p className="text-sm sm:text-base lg:text-lg font-bold text-sky-300 tracking-tight">
+                  {t(
+                    'Complimentary Bone, Nerve & Joint Health Screening Camp',
+                    'नि:शुल्क घुटना शिविर • नि:शुल्क हड्डी और नस की जांच!'
+                  )}
                 </p>
               </div>
 
@@ -1257,10 +1304,7 @@ export const AboutPage = ({ onBookClick }) => {
                       <Stethoscope className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-slate-900 leading-tight">
-                          Consultation
-                        </div>
-                        <div className="text-[11px] font-medium text-slate-600">
-                          नि:शुल्क परामर्श
+                          {t('Consultation', 'नि:शुल्क परामर्श')}
                         </div>
                       </div>
                     </motion.div>
@@ -1270,10 +1314,7 @@ export const AboutPage = ({ onBookClick }) => {
                       <Activity className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-slate-900 leading-tight">
-                          Bone Health / Density
-                        </div>
-                        <div className="text-[11px] font-medium text-slate-600">
-                          हड्डी की जांच (BMD)
+                          {t('Bone Health / Density', 'हड्डी की जांच (BMD)')}
                         </div>
                       </div>
                     </motion.div>
@@ -1283,10 +1324,7 @@ export const AboutPage = ({ onBookClick }) => {
                       <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-slate-900 leading-tight">
-                          Nerve Check
-                        </div>
-                        <div className="text-[11px] font-medium text-slate-600">
-                          नस की जांच
+                          {t('Nerve Check', 'नस की जांच')}
                         </div>
                       </div>
                     </motion.div>
@@ -1296,10 +1334,7 @@ export const AboutPage = ({ onBookClick }) => {
                       <HeartHandshake className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-slate-900 leading-tight">
-                          Blood Sugar Check
-                        </div>
-                        <div className="text-[11px] font-medium text-slate-600">
-                          शुगर जांच
+                          {t('Blood Sugar Check', 'शुगर जांच')}
                         </div>
                       </div>
                     </motion.div>
@@ -1309,10 +1344,7 @@ export const AboutPage = ({ onBookClick }) => {
                       <ShieldCheck className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-slate-900 leading-tight">
-                          Blood Pressure Check
-                        </div>
-                        <div className="text-[11px] font-medium text-slate-600">
-                          बी.पी. जांच
+                          {t('Blood Pressure Check', 'बी.पी. जांच')}
                         </div>
                       </div>
                     </motion.div>
@@ -1322,10 +1354,7 @@ export const AboutPage = ({ onBookClick }) => {
                       <Check className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-slate-900 leading-tight">
-                          Uric Acid Evaluation
-                        </div>
-                        <div className="text-[11px] font-medium text-slate-600">
-                          यूरिक एसिड मूल्यांकन
+                          {t('Uric Acid Evaluation', 'यूरिक एसिड मूल्यांकन')}
                         </div>
                       </div>
                     </motion.div>
@@ -1461,7 +1490,7 @@ export const AboutPage = ({ onBookClick }) => {
           </div>
 
           {/* Shutter Footer: Heavy physical curtain rising from bottom and covering everything */}
-          <div className="relative z-20 w-full">
+          <div className="relative z-20 w-full snap-end">
             <Footer ref={footerRef} isShutter={true} onBookClick={onBookClick} />
           </div>
         </div>

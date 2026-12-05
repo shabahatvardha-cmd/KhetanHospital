@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion, useInView } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import {
   Award,
   ShieldCheck,
@@ -27,6 +27,8 @@ import { doctorImages } from '../data/imageConfig';
 import { AnimatedCounter } from '../components/motion/AnimatedCounter';
 import { Footer } from '../components/layout/Footer';
 import MemorableMoments3DBackground from '../components/about/MemorableMoments3DBackground';
+import { OrthoBoneBackground } from '../components/home/OrthoBoneBackground';
+import { useLanguage } from '../context/LanguageContext';
 
 /**
  * 🏥 MEMORABLE MOMENTS & UK TRAINING PAGE
@@ -103,8 +105,6 @@ const milestoneCardVariants = {
   },
 };
 
-import { useLanguage } from '../context/LanguageContext';
-
 export const MemorableMomentsPage = ({ onBookClick }) => {
   const { t } = useLanguage();
   const navigate = useNavigate();
@@ -117,21 +117,6 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
   // States
   const [openFaq, setOpenFaq] = useState(0);
   const [expandedMoment, setExpandedMoment] = useState(null);
-  const [isStageSwapped, setIsStageSwapped] = useState(false);
-
-  const isStageInView = useInView(floatingStageRef, { once: true, amount: 0.25 });
-
-  useEffect(() => {
-    if (!isStageInView || isStageSwapped) return;
-
-    const timer = setTimeout(() => {
-      setIsStageSwapped(true);
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, [isStageInView, isStageSwapped]);
-
-  const prefersReducedMotion = useReducedMotion();
 
   // Scroll tracking for Hero Section (Smooth bidirectional reversal on scroll)
   const { scrollYProgress: heroScroll } = useScroll({
@@ -141,39 +126,6 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
 
   const heroWordsScrollOpacity = useTransform(heroScroll, [0, 0.65], [1, 0]);
   const heroWordsScrollY = useTransform(heroScroll, [0, 0.65], [0, -25]);
-
-  // Track scroll for Section 2 Surgical Poster slide:
-  // 1. As user scrolls down from Hero (0 to 300px): Poster SLIDES FROM DOWN TO UP (260px -> 0px)
-  // 2. From scrollY 300px to 650px: Poster stays locked in place (0px)
-  // 3. From scrollY 650px to 1100px: Poster SLIDES DOWN AGAIN (0px -> 240px) in slow motion
-  // 4. Reversible when scrolling back up
-  const { scrollY } = useScroll();
-  const { scrollYProgress: stageScroll } = useScroll({
-    target: floatingStageRef,
-    offset: ['start end', 'end start']
-  });
-
-  const springConfig = { stiffness: 90, damping: 20, mass: 0.4 };
-  const slowMotionSpring = { stiffness: 45, damping: 22, mass: 1 };
-
-  const posterSlowY = useSpring(
-    useTransform(scrollY, [0, 300, 650, 1100], [260, 0, 0, 240]),
-    slowMotionSpring
-  );
-  const posterSlowOpacity = useSpring(
-    useTransform(scrollY, [0, 220, 700, 1100], [0.1, 1, 1, 0.2]),
-    slowMotionSpring
-  );
-  const posterSlowScale = useSpring(
-    useTransform(scrollY, [0, 300, 650, 1100], [0.90, 1, 1, 0.94]),
-    slowMotionSpring
-  );
-  const posterSlowRotateX = useSpring(
-    useTransform(scrollY, [0, 300, 650, 1100], [8, 0, 0, 6]),
-    slowMotionSpring
-  );
-
-  const cardParallaxY = useSpring(useTransform(stageScroll, [0, 0.5, 1], [15, 0, -15]), springConfig);
 
   // Shutter scroll tracking: controls the depth recessing of FAQ as shutter footer rises over it
   const { scrollYProgress: shutterScroll } = useScroll({
@@ -307,9 +259,10 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
           • Words appear one by one with micro hover scale (scale: 1.18)
           • Smooth bidirectional reversal on scroll
       ────────────────────────────────────────────────────────────── */}
+      <div aria-hidden="true" className="h-px snap-start pointer-events-none" />
       <section
         ref={heroSectionRef}
-        className="sticky top-[58px] sm:top-[60px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-60px)] flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#08284d] text-center overflow-hidden shadow-md"
+        className="sticky top-[58px] sm:top-[72px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-72px)] flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#08284d] text-center overflow-hidden shadow-md"
       >
         <MemorableMoments3DBackground className="z-0" />
         {/* Subtle ambient gradient */}
@@ -399,57 +352,24 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7"
       >
         <div
-          className="relative rounded-3xl bg-white/12 backdrop-blur-md border border-white/25 p-5 sm:p-7 lg:p-8 overflow-hidden shadow-xl"
+          className="relative rounded-3xl bg-[#08284d]/85 backdrop-blur-md border border-white/25 p-5 sm:p-7 lg:p-8 overflow-hidden shadow-xl"
         >
-          {/* Subtle Ambient Illumination */}
-          <div className="absolute w-72 h-72 rounded-full bg-sky-200/35 blur-3xl -top-10 -left-10 pointer-events-none" />
-          <div className="absolute w-80 h-80 rounded-full bg-amber-100/40 blur-3xl -bottom-10 -right-10 pointer-events-none" />
+          <OrthoBoneBackground variant="about" theme="dark" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
 
-            {/* Showcase Poster: UK Robotics & NHS Fellowship (Slides from down to up, and moves down on scroll) */}
+            {/* Executive Profile Card: Dr. Vatsal Khetan (Fixed Left Position) */}
             <motion.div
-              layout
-              transition={{
-                layout: { duration: 1.1, ease: [0.25, 1, 0.5, 1] }
-              }}
-              onClick={() => setIsStageSwapped(prev => !prev)}
-              className={`relative flex items-center justify-center w-full cursor-pointer select-none ${isStageSwapped ? 'lg:col-span-7 lg:order-2 order-2' : 'lg:col-span-7 lg:order-1 order-1'
-                }`}
-            >
-              <div
-                className="relative w-full max-w-lg aspect-[16/10] rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-slate-950 cursor-pointer group"
-              >
-                <img
-                  src={doctorImages.fellowship}
-                  alt="Dr. Vatsal Khetan UK Robotics & NHS Fellowship"
-                  className="w-full h-full object-cover object-top"
-                />
-
-                {/* Laser Scanning Line */}
-                <motion.div
-                  className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_8px_#38bdf8] pointer-events-none z-20"
-                  animate={{ top: ['2%', '96%', '2%'] }}
-                  transition={{ duration: 3.5, repeat: Infinity, ease: 'linear' }}
-                />
-
-              </div>
-            </motion.div>
-
-            {/* Executive Profile Card: Dr. Vatsal Khetan (Smooth 1.1s glide) */}
-            <motion.div
-              layout
-              transition={{
-                layout: { duration: 1.1, ease: [0.25, 1, 0.5, 1] }
-              }}
-              onClick={() => setIsStageSwapped(prev => !prev)}
-              className={`w-full bg-white/95 border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 text-slate-900 backdrop-blur-md cursor-pointer select-none ${isStageSwapped ? 'lg:col-span-5 lg:order-1 order-1' : 'lg:col-span-5 lg:order-2 order-2'
-                }`}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="order-2 lg:order-1 w-full lg:col-span-5 bg-white/95 border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 text-slate-900 backdrop-blur-md select-none"
             >
               <div className="flex items-center gap-3.5">
                 <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl border border-slate-200 overflow-hidden bg-slate-100 shrink-0 shadow-md">
                   <img
-                    src={doctorImages.fellowship}
+                    src="/images/dr-vatsal-camp.webp"
                     alt="Dr. Vatsal Khetan — Surgical Lead"
                     className="w-full h-full object-cover object-top"
                   />
@@ -496,19 +416,42 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
               <div className="pt-1 flex items-center justify-between gap-3">
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onBookClick();
-                  }}
+                  onClick={onBookClick}
                   className="px-5 py-2 rounded-full bg-[#f59e0b] hover:bg-amber-400 text-[#071A32] text-xs font-extrabold uppercase tracking-wider transition-all shadow-sm cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>Consult Dr. Vatsal</span>
+                  <span>{t('Consult Dr. Vatsal', 'डॉ. वत्सल से मिलें')}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
 
                 <span className="text-[10px] font-mono font-bold text-slate-500">
                   NHS Audited
                 </span>
+              </div>
+            </motion.div>
+
+            {/* Right: UK Robotics & NHS Fellowship Showcase (Fixed Right Position) */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="order-1 lg:order-2 relative flex items-center justify-center w-full lg:col-span-7 select-none"
+            >
+              <div
+                className="relative w-full max-w-lg aspect-[16/10] rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-slate-950"
+              >
+                <img
+                  src={doctorImages.fellowship}
+                  alt="Dr. Vatsal Khetan UK Robotics & NHS Fellowship"
+                  className="w-full h-full object-cover object-top"
+                />
+
+                {/* Laser Scanning Line */}
+                <motion.div
+                  className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_8px_#38bdf8] pointer-events-none z-20"
+                  animate={{ top: ['2%', '96%', '2%'] }}
+                  transition={{ duration: 3.5, repeat: Infinity, ease: 'linear' }}
+                />
               </div>
             </motion.div>
 
@@ -523,12 +466,9 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
           • Sequential smooth entrance (Card 1 ➔ Card 2 ➔ Card 3)
           • Reverses backwards on scroll up
       ────────────────────────────────────────────────────────────── */}
-      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-2 sm:pb-3 select-none">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-2 sm:pb-3 select-none snap-start">
         <div className="relative rounded-3xl bg-[#08284d] border border-sky-500/30 p-6 sm:p-8 lg:p-10 shadow-2xl overflow-hidden font-sans text-white">
-          {/* Subtle Ambient Radiant Lighting */}
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-500/15 via-[#08284d] to-[#041a33]" />
-          <div className="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none" />
+          <OrthoBoneBackground variant="blogs" theme="dark" />
 
           {/* Compact Split Header */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline border-b border-white/10 pb-5">
@@ -741,7 +681,7 @@ export const MemorableMomentsPage = ({ onBookClick }) => {
         </div>
 
         {/* Shutter Footer: Heavy physical curtain rising from bottom and covering everything */}
-        <div className="relative z-20 w-full">
+        <div className="relative z-20 w-full snap-end">
           <Footer ref={footerRef} isShutter={true} onBookClick={onBookClick} />
         </div>
       </div>

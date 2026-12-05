@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, User, Phone, CheckCircle2, MessageSquare, AlertCircle } from 'lucide-react';
 import { treatmentsData, clinicInfo } from '../../data/navigationData';
+import { apiFetch } from '../../utils/api';
 
 export const AppointmentModal = ({ isOpen, onClose, initialPhone = '' }) => {
   const [formData, setFormData] = useState({
@@ -38,7 +39,7 @@ export const AppointmentModal = ({ isOpen, onClose, initialPhone = '' }) => {
     setErrorMsg('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name.trim()) {
       setErrorMsg('Please enter patient full name.');
@@ -51,6 +52,23 @@ export const AppointmentModal = ({ isOpen, onClose, initialPhone = '' }) => {
     if (!formData.treatment) {
       setErrorMsg('Please select a treatment or service.');
       return;
+    }
+
+    try {
+      await apiFetch('/api/appointments', {
+        method: 'POST',
+        body: JSON.stringify({
+          patientName: formData.name.trim(),
+          phone: `+91 ${formData.phone}`,
+          treatment: formData.treatment,
+          preferredDate: formData.date,
+          preferredSlot: formData.slot,
+          notes: formData.notes.trim(),
+          source: 'Website Modal',
+        }),
+      });
+    } catch {
+      // Non-blocking: WhatsApp dispatch still proceeds if API is unreachable
     }
 
     const msg = `*Appointment Request - Khetan Hospital (Dr. Vatsal Khetan)*%0A` +
@@ -66,9 +84,9 @@ export const AppointmentModal = ({ isOpen, onClose, initialPhone = '' }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto">
       <div 
-        className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden"
+        className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-slate-100"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="bg-[#0b2545] text-white p-5 flex items-center justify-between">

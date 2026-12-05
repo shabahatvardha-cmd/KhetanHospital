@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Clock, ArrowRight, MapPin } from 'lucide-react';
 import { allLocations } from '../../data/clinicContent';
-import JointsFloatingBackground from './JointsFloatingBackground';
+import { OrthoBoneBackground } from './OrthoBoneBackground';
 
 const LOCATION_CARD_THEMES = [
   {
@@ -116,13 +116,9 @@ export const HomeLocationsHighlight = ({ onBookClick }) => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-slate-50 border-b border-slate-200/90 pt-2 sm:pt-3 pb-4 sm:pb-6 select-none overflow-hidden"
+      className="relative w-full bg-gradient-to-br from-sky-50/90 via-white to-blue-50/50 border-b border-slate-200/80 py-12 sm:py-16 lg:py-20 select-none overflow-hidden"
     >
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/locations-bg.webp')", filter: 'blur(8px)', transform: 'scale(1.08)', opacity: 0.25 }} />
-        <div className="absolute inset-0 bg-white/70" />
-      </div>
-      <JointsFloatingBackground targetRef={sectionRef} variant="locations" />
+      <OrthoBoneBackground variant="locations" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
 
         {/* Section Header: Slides from left of screen */}

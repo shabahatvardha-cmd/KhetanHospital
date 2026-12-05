@@ -178,18 +178,22 @@ export const HomeIntroSection = forwardRef((props, forwardedRef) => {
           {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             MONTHLY FREE KNEE CHECK-UP CAMPAIGN (Official Poster & Animated Pushpin)
         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-          <div ref={campRef} className="relative z-10 bg-[#0c2647] border border-amber-400/30 rounded-3xl p-6 sm:p-10 shadow-2xl overflow-hidden">
+          <div ref={campRef} className="relative z-10 bg-[#0c2647] border border-amber-400/30 rounded-3xl p-6 sm:p-10 shadow-2xl overflow-hidden snap-start">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
               {/* Left: Poster revealed in two triangular halves on scroll */}
               <div className="lg:col-span-5 relative flex flex-col items-center">
-                <div className="relative w-full max-w-[220px]">
+                <div
+                  onClick={() => setIsPosterModalOpen(true)}
+                  className="relative w-full max-w-[220px] cursor-pointer rounded-2xl overflow-hidden group"
+                  title="Click to view full-size poster"
+                >
                   <motion.div
                     initial={{ clipPath: 'polygon(-2% -2%, 102% -2%, -2% 102%)', x: -40, opacity: 0 }}
                     whileInView={{ clipPath: 'polygon(-2% -2%, 102% -2%, -2% 102%)', x: 0, opacity: 1 }}
                     viewport={{ once: false, amount: 0.4 }}
                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0 z-10"
+                    className="absolute inset-0 z-10 pointer-events-none"
                   >
                     <img src="/images/khetan-knee-camp-poster-general.webp" alt="Free Knee Camp Poster" className="w-full h-full object-cover select-none" />
                   </motion.div>
@@ -198,7 +202,7 @@ export const HomeIntroSection = forwardRef((props, forwardedRef) => {
                     whileInView={{ clipPath: 'polygon(102% 102%, 102% -2%, -2% 102%)', x: 0, opacity: 1 }}
                     viewport={{ once: false, amount: 0.4 }}
                     transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0 z-10"
+                    className="absolute inset-0 z-10 pointer-events-none"
                   >
                     <img src="/images/khetan-knee-camp-poster-general.webp" alt="Free Knee Camp Poster" className="w-full h-full object-cover select-none" />
                   </motion.div>
@@ -207,11 +211,11 @@ export const HomeIntroSection = forwardRef((props, forwardedRef) => {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: false, amount: 0.4 }}
                     transition={{ duration: 0.3, delay: 0.75 }}
-                    className="absolute inset-0 z-20"
+                    className="absolute inset-0 z-20 pointer-events-none"
                   >
-                    <img src="/images/khetan-knee-camp-poster-general.webp" alt="Free Knee Camp Poster" className="w-full h-full object-cover select-none" />
+                    <img src="/images/khetan-knee-camp-poster-general.webp" alt="Free Knee Camp Poster" className="w-full h-full object-cover select-none group-hover:scale-[1.02] transition-transform duration-300" />
                   </motion.div>
-                  <div onClick={() => setIsPosterModalOpen(true)} className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-transparent cursor-pointer" title="Click to view full-size poster" />
+                  <div className="relative aspect-[3/4] w-full bg-transparent" />
                 </div>
                 <button
                   type="button"

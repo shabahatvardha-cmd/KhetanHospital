@@ -62,7 +62,7 @@ const RevealPanel = ({ index, total, progress, variant = 'fade', children }) => 
 
   return (
     <div
-      className="sticky top-[72px] h-[calc(100vh-72px)] w-full overflow-hidden"
+      className="sticky top-[58px] sm:top-[72px] h-[calc(100dvh-58px)] sm:h-[calc(100vh-72px)] w-full overflow-hidden"
       style={{ zIndex: index + 1, perspective: 1200 }}
     >
       <motion.div
@@ -88,9 +88,18 @@ export const PinRevealStack = ({ panels, variants = [], className = '' }) => {
 
   return (
     <div ref={containerRef} className={`relative w-full ${className}`}>
+      {/* Non-sticky snap markers at exact panel reveal offsets (avoids sticky snap fighting) */}
+      {panels.map((_, i) => (
+        <div
+          key={`snap-${i}`}
+          aria-hidden="true"
+          className="absolute inset-x-0 h-px snap-start pointer-events-none"
+          style={{ top: `${(i * 100) / panels.length}%` }}
+        />
+      ))}
       <motion.div
         style={{ scaleX: progressScaleX, transformOrigin: 'left' }}
-        className="fixed top-[72px] left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 z-[60]"
+        className="fixed top-[58px] sm:top-[72px] left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 z-[60]"
       />
       {panels.map((panel, i) => (
         <RevealPanel

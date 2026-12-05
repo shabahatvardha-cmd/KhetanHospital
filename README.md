@@ -7,27 +7,33 @@ An enterprise-grade, modern healthcare web application and administrative manage
 ## 🏛️ System Architecture
 
 ```
-Khetan Hospital/
-├── backend/                  # Node.js + Express REST API
+KhetanHospital/
+├── backend/                  # Standalone Node.js + Express REST API
+│   ├── api/
+│   │   └── index.js          # Serverless entrypoint (for independent Vercel deploy)
 │   ├── src/
 │   │   ├── routes/           # Appointments, Inquiries, Clinic details
-│   │   └── server.js         # Express server with CORS & JSON parsing
+│   │   ├── app.js            # Express app with CORS & JSON parsing
+│   │   └── server.js         # Standalone HTTP server (Port 5000)
+│   ├── .env.example
+│   ├── vercel.json
 │   └── package.json
 │
-├── frontend/                 # Vite + React 18 + Tailwind CSS + Lucide Icons
+├── frontend/                 # Standalone Vite + React 18 + Tailwind CSS app
 │   ├── src/
-│   │   ├── components/
-│   │   │   ├── layout/       # ✨ 2026 Modern Navbar, MegaMenu, QuickSearch, MobileDrawer
-│   │   │   ├── common/       # AppointmentModal (WhatsApp & API dispatch)
-│   │   │   └── ui/
-│   │   ├── admin/            # Doctor & Staff Admin Portal (Live Appointments & CRM)
-│   │   ├── data/             # Complete Clinic Info, Procedures, Doctors, Timings
-│   │   ├── App.jsx           # Public site + Hero + Treatments + Admin toggle
+│   │   ├── components/       # UI, Layout, Motion, Pages
+│   │   ├── admin/            # Doctor & Staff Admin Portal
+│   │   ├── data/             # Clinic Info, Procedures, Doctors, Timings
+│   │   ├── utils/            # API client (VITE_API_URL) & helpers
+│   │   ├── App.jsx
 │   │   └── main.jsx
+│   ├── .env.example
 │   ├── index.html
+│   ├── vercel.json
+│   ├── vite.config.js
 │   └── package.json
 │
-└── package.json              # Monorepo management scripts
+└── package.json              # Optional root helper scripts
 ```
 
 ---

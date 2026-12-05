@@ -11,6 +11,7 @@ import { HorizontalMarquee } from '../components/motion/HorizontalMarquee';
 import { ScrollSplitTypography } from '../components/motion/ScrollSplitTypography';
 import { PinRevealStack } from '../components/motion/PinRevealStack';
 import { Footer } from '../components/layout/Footer';
+import { useDesktopMandatorySnap } from '../utils/useDesktopMandatorySnap';
 
 /**
  * 🏥 KHETAN HOSPITAL — MASTER HOMEPAGE FLOW
@@ -26,6 +27,7 @@ import { Footer } from '../components/layout/Footer';
  * 9. Comprehensive Full-Screen Hospital Shutter Footer (Covers everything on scroll)
  */
 export const HomePage = ({ onBookClick }) => {
+  useDesktopMandatorySnap();
   const footerRef = useRef(null);
   const shutterContainerRef = useRef(null);
   const introRef = useRef(null);
@@ -87,7 +89,7 @@ export const HomePage = ({ onBookClick }) => {
       />
 
       {/* Scroll-split typography — always visible, no blank gap */}
-      <div className="w-full">
+      <div className="w-full snap-start">
         <ScrollSplitTypography
           key="type"
           line1={["SUB-MILLIMETER", "ROBOTIC", "PRECISION"]}
@@ -113,7 +115,7 @@ export const HomePage = ({ onBookClick }) => {
       />
 
       {/* 5. CLINICAL OVERVIEW, EXPERTISE, FREE KNEE CAMP & CASHLESS TRUST */}
-      <div ref={introRef}>
+      <div ref={introRef} className="snap-start">
         <HomeIntroSection
           onNextClick={scrollToFooter}
           onExpandModal={(idx) => openVideoModal(idx)}
@@ -121,11 +123,14 @@ export const HomePage = ({ onBookClick }) => {
       </div>
 
       {/* 6. OUTREACH — normal scroll section */}
-      <HomeLocationsHighlight onBookClick={onBookClick} />
+      <div className="snap-start">
+        <HomeLocationsHighlight onBookClick={onBookClick} />
+      </div>
 
       {/* 8 & 9. PATIENT GUIDES pinned + SHUTTER FOOTER rising to cover it */}
       <div ref={shutterContainerRef} className="relative w-full" style={{ height: '130vh' }}>
-        <div className="sticky top-[72px] z-10 h-[calc(100vh-72px)] w-full overflow-hidden bg-white">
+        <div aria-hidden="true" className="absolute top-0 inset-x-0 h-px snap-start pointer-events-none" />
+        <div className="sticky top-[58px] sm:top-[72px] z-10 h-[calc(100dvh-58px)] sm:h-[calc(100vh-72px)] w-full overflow-hidden bg-white">
           <motion.div
             style={{ scale: blogsScale, opacity: blogsOpacity, y: blogsY, transformOrigin: 'center center' }}
             className="h-full w-full will-change-transform"
@@ -139,6 +144,7 @@ export const HomePage = ({ onBookClick }) => {
             <Footer ref={footerRef} isShutter={true} onBookClick={onBookClick} />
           </motion.div>
         </div>
+        <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-px snap-end pointer-events-none" />
       </div>
 
       {/* 10. FULLSCREEN HIGH-RES DOCTOR REEL MODAL */}

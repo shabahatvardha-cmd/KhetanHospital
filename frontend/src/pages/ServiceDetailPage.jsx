@@ -398,14 +398,14 @@ export const ServiceDetailPage = ({ onBookClick }) => {
           - Left Panel: Distinct Tint (#eae7df), STICKY PINNED in viewport
           - Right Panel: Warm Ivory (#faf8f5), SCROLLS INDEPENDENTLY
       ────────────────────────────────────────────────────────────── */}
-      <section className="relative w-full border-b border-slate-300/80">
+      <section className="relative w-full border-b border-slate-300/80 snap-start">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
 
           {/* ══════════════════════════════════════════════════════════
               LEFT PANEL (5 Cols): STICKY PINNED VIEWPORT COMPARTMENT
               Distinct background tint matching Tubik 00:00 - 00:06
           ══════════════════════════════════════════════════════════ */}
-          <div className="lg:col-span-5 bg-[#eae7df] lg:sticky lg:top-[60px] lg:h-[calc(100vh-60px)] flex flex-col justify-between p-6 sm:p-8 lg:p-12 border-b lg:border-b-0 lg:border-r border-slate-300/80 z-20">
+          <div className="lg:col-span-5 bg-[#eae7df] lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)] flex flex-col justify-between p-6 sm:p-8 lg:p-12 border-b lg:border-b-0 lg:border-r border-slate-300/80 z-20">
 
             {/* Top Left: Minimalist Back Link */}
             <div className="shrink-0">
@@ -536,7 +536,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
           SECTION 2: STACKED HALF-AND-HALF CARDS WITH 4 CLINICAL POINTS
           Spacious horizontal banners with alternating zigzag layout (Card 1: text left, pic right | Card 2: pic left, text right)
       ────────────────────────────────────────────────────────────── */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12 sm:space-y-16">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12 sm:space-y-16 snap-start">
 
         {spec.cards.map((card, cIdx) => {
           const isReversed = cIdx % 2 === 1; // Last part swaps: picture on left, text on right
@@ -610,7 +610,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
           SECTION 3: BALANCED DUAL-DIRECTION NAVIGATION BANNER
           Tubik 00:11 Style: Previous Procedure on Left, Next Procedure on Right
       ────────────────────────────────────────────────────────────── */}
-      <section className="w-full border-t border-b border-black/10 overflow-hidden">
+      <section className="w-full border-t border-b border-black/10 overflow-hidden snap-start">
         <div className={`grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black/15 ${spec.bannerBg}`}>
 
           {/* ══════════════════════════════════════════════════════════
@@ -746,7 +746,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
         </section>
       )}
         </div>
-        <div ref={shutterTriggerRef} className="h-[45vh] pointer-events-none" />
+        <div ref={shutterTriggerRef} className="h-[45vh] pointer-events-none snap-end" />
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
@@ -754,7 +754,7 @@ export const ServiceDetailPage = ({ onBookClick }) => {
       ────────────────────────────────────────────────────────────── */}
       <motion.div
         style={{ y: footerY }}
-        className="fixed inset-x-0 bottom-0 z-20 h-[calc(100vh-72px)] overflow-y-auto shadow-[0_-25px_50px_rgba(0,0,0,0.45)] will-change-transform"
+        className="fixed inset-x-0 bottom-0 z-20 h-[calc(100dvh-58px)] sm:h-[calc(100vh-72px)] overflow-y-auto shadow-[0_-25px_50px_rgba(0,0,0,0.45)] will-change-transform"
       >
         <Footer isShutter={true} onBookClick={onBookClick} themeSpec={spec} serviceTitle={service.title} />
       </motion.div>

@@ -13,9 +13,12 @@ import { clinicInfo, treatmentsData } from '../data/navigationData';
 import Contact3DBackground from '../components/contact/Contact3DBackground';
 import { Footer } from '../components/layout/Footer';
 import { useLanguage } from '../context/LanguageContext';
+import { apiFetch } from '../utils/api';
+import { useDesktopMandatorySnap } from '../utils/useDesktopMandatorySnap';
 
 
 export const ContactPage = () => {
+  useDesktopMandatorySnap();
   const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
@@ -42,7 +45,7 @@ export const ContactPage = () => {
     setErrorMsg('');
   };
 
-  const handleSend = (e) => {
+  const handleSend = async (e) => {
     e.preventDefault();
     if (!formData.name.trim()) {
       setErrorMsg('Please enter patient full name.');
@@ -55,6 +58,20 @@ export const ContactPage = () => {
     if (!formData.service) {
       setErrorMsg('Please select a treatment or service.');
       return;
+    }
+
+    try {
+      await apiFetch('/api/inquiries', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          phone: `+91 ${formData.phone}`,
+          subject: `${formData.service} (${formData.city || 'Gorakhpur'})`,
+          message: formData.message.trim() || 'General consultation request',
+        }),
+      });
+    } catch {
+      // Non-blocking: WhatsApp dispatch still proceeds if API is unreachable
     }
 
     const msg = `*New Inquiry - Khetan Hospital (Dr. Vatsal Khetan)*%0A` +
@@ -72,7 +89,8 @@ export const ContactPage = () => {
     <div className="bg-slate-50 min-h-screen select-none flex flex-col">
 
       {/* 1. Full-Screen Sticky Intro Banner with 3D Movable Background */}
-      <section className="sticky top-[58px] sm:top-[60px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-60px)] flex flex-col justify-center items-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#0a2a52] text-center overflow-hidden shadow-md">
+      <div aria-hidden="true" className="h-px snap-start pointer-events-none" />
+      <section className="sticky top-[58px] sm:top-[72px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-72px)] flex flex-col justify-center items-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#0a2a52] text-center overflow-hidden shadow-md">
         <Contact3DBackground className="z-0" />
 
         <div className="relative z-10 max-w-3xl mx-auto space-y-4 px-6 py-8 sm:px-10 sm:py-10 rounded-3xl bg-white/65 backdrop-blur-md border border-white/80 shadow-xl">
@@ -90,7 +108,7 @@ export const ContactPage = () => {
 
       {/* 2. Rising Shutter Sheet: Main Grid & Bargadwa Map */}
       <div className="relative z-10 bg-[#f8fafc] rounded-t-[28px] shadow-[0_-20px_50px_rgba(8,40,77,0.2)]">
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 snap-start">
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
 
@@ -319,7 +337,9 @@ export const ContactPage = () => {
           </div>
 
         </section>
-      <Footer />
+      <div className="snap-end">
+        <Footer />
+      </div>
       </div>
 
     </div>

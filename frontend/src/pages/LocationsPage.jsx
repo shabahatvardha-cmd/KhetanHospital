@@ -313,7 +313,8 @@ export const LocationsPage = ({ onBookClick }) => {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 1: FULL-SCREEN STICKY EDITORIAL HEADER & INSTANT SEARCH
       ────────────────────────────────────────────────────────────── */}
-      <section className="sticky top-[58px] sm:top-[60px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-60px)] flex flex-col justify-center border-b border-cyan-500/20 py-8 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden">
+      <div aria-hidden="true" className="h-px snap-start pointer-events-none" />
+      <section className="sticky top-[58px] sm:top-[72px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-72px)] flex flex-col justify-center border-b border-cyan-500/20 py-8 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden">
         <Locations3DBackground />
         <div className="relative z-10 max-w-7xl mx-auto w-full space-y-3.5">
 
@@ -391,7 +392,7 @@ export const LocationsPage = ({ onBookClick }) => {
           SECTION 2: RISING SHUTTER LOCATIONS GRID (Covers Header on Scroll)
       ────────────────────────────────────────────────────────────── */}
       <div className="relative z-10 bg-[#f1f5f9]/65 backdrop-blur-[2px] rounded-t-[28px] sm:rounded-t-[40px] shadow-[0_-20px_50px_rgba(15,23,42,0.12)]">
-        <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-2 sm:pb-3 space-y-4 sm:space-y-5">
+        <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-2 sm:pb-3 space-y-4 sm:space-y-5 snap-start">
 
           {/* ═════════════════════════════════════════════════════════════════
             TOP FIRST CARD: DESIGNED LIKE THE FIRST SECTION OF HOME PAGE
@@ -798,7 +799,7 @@ export const LocationsPage = ({ onBookClick }) => {
       ────────────────────────────────────────────────────────────── */}
         <div ref={shutterContainerRef} className="relative w-full">
           {/* FAQ Stage */}
-          <div className="sticky top-[58px] sm:top-[60px] z-10 w-full py-10 sm:py-16 bg-[#f8fafc] overflow-hidden">
+          <div className="sticky top-[58px] sm:top-[72px] z-10 w-full py-10 sm:py-16 bg-[#f8fafc] overflow-hidden">
             <motion.div
               style={prefersReducedMotion ? {} : {
                 scale: faqScale,
@@ -866,7 +867,7 @@ export const LocationsPage = ({ onBookClick }) => {
           </div>
 
           {/* Shutter Footer: Heavy physical curtain rising from bottom and covering everything */}
-          <div className="relative z-20 w-full">
+          <div className="relative z-20 w-full snap-end">
             <Footer ref={footerRef} isShutter={true} onBookClick={onBookClick} />
           </div>
         </div>

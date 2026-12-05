@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, ShieldCheck, ChevronUp } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ShieldCheck, ChevronUp, ArrowUpRight } from 'lucide-react';
 import { clinicInfo } from '../../data/navigationData';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -22,7 +22,7 @@ export const Footer = forwardRef(({ onBookClick, isShutter = false, shutterDirec
       className={`w-full bg-slate-900 text-slate-300 text-xs select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${isShutter
         ? isHorizontal
           ? 'h-full min-h-full flex flex-col justify-between shadow-[-35px_0_80px_rgba(0,0,0,0.9)] rounded-l-[36px] sm:rounded-l-[48px] border-l-2 border-sky-500/40 py-6 sm:py-8 z-20'
-          : 'h-[calc(100dvh-58px)] sm:h-[calc(100vh-72px)] overflow-y-auto md:overflow-hidden flex flex-col justify-between shadow-[0_-35px_80px_rgba(0,0,0,0.9)] rounded-t-[28px] sm:rounded-t-[48px] border-t-2 border-sky-500/40 pt-3 pb-4 sm:pt-5 sm:pb-8 z-20'
+          : 'h-auto max-h-[calc(100dvh-58px)] sm:max-h-[calc(100vh-72px)] overflow-y-auto flex flex-col shadow-[0_-35px_80px_rgba(0,0,0,0.9)] rounded-t-[28px] sm:rounded-t-[48px] border-t-2 border-sky-500/40 pt-4 pb-6 sm:pt-6 sm:pb-10 z-20'
         : 'border-t border-slate-800 py-10 sm:py-12'
         }`}
     >
@@ -36,7 +36,7 @@ export const Footer = forwardRef(({ onBookClick, isShutter = false, shutterDirec
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-6 sm:space-y-8 my-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-5 sm:space-y-6">
 
         {/* 24/7 Clinical Excellence Banner (Shutter Mode) */}
         {isShutter && (
@@ -144,6 +144,18 @@ export const Footer = forwardRef(({ onBookClick, isShutter = false, shutterDirec
         {/* Bottom Copyright & Accreditation */}
         <div className="pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 font-mono">
           <span>&copy; {new Date().getFullYear()} Khetan Multi Speciality And Medical Research Centre. All Rights Reserved.</span>
+          <a
+            href="https://web.vardha.live"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-slate-300 hover:text-white transition-colors group"
+          >
+            <span>Designed and Developed by</span>
+            <span className="text-sky-400 font-semibold underline decoration-sky-400/80 underline-offset-4 group-hover:text-sky-300 transition-colors">
+              Vardha Technologies
+            </span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
           <span>Gorakhpur, Uttar Pradesh</span>
         </div>
 

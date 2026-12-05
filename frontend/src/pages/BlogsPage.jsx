@@ -13,7 +13,7 @@ import {
 import { allBlogs, clinicInfo } from '../data/clinicContent';
 import { KineticDualTitle } from '../components/motion/KineticDualTitle';
 import { Footer } from '../components/layout/Footer';
-import { BlogsIntro3DBackground } from '../components/blogs/BlogsIntro3DBackground';
+import { OrthoBoneBackground } from '../components/home/OrthoBoneBackground';
 
 /**
  * 🏥 BLOGS & PATIENT EDUCATION HUB
@@ -186,8 +186,9 @@ export const BlogsPage = ({ onBookClick }) => {
         {/* ─────────────────────────────────────────────────────────────
           SECTION 1: FULL-SCREEN STICKY EDITORIAL HEADER & QUICK SEARCH
       ────────────────────────────────────────────────────────────── */}
-        <section className="sticky top-[58px] sm:top-[60px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-60px)] flex flex-col justify-center border-b border-cyan-500/20 py-8 px-4 sm:px-6 lg:px-8 bg-[#020b18] overflow-hidden">
-          <BlogsIntro3DBackground />
+        <div aria-hidden="true" className="h-px snap-start pointer-events-none" />
+        <section className="sticky top-[58px] sm:top-[72px] z-0 w-full min-h-[calc(100dvh-58px)] sm:min-h-[calc(100vh-72px)] flex flex-col justify-center border-b border-cyan-500/20 py-8 px-4 sm:px-6 lg:px-8 bg-[#020b18] overflow-hidden">
+          <OrthoBoneBackground variant="locations" theme="dark" />
           <div className="relative z-10 max-w-7xl mx-auto w-full space-y-5">
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
@@ -271,8 +272,9 @@ export const BlogsPage = ({ onBookClick }) => {
         {/* ─────────────────────────────────────────────────────────────
           SECTION 2: RISING SHUTTER MASONRY GRID (Covers Header on Scroll)
       ────────────────────────────────────────────────────────────── */}
-        <div className="relative z-10 bg-[#f1f5f9]/65 backdrop-blur-[2px] rounded-t-[28px] sm:rounded-t-[40px] shadow-[0_-20px_50px_rgba(15,23,42,0.22)]">
-          <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-10">
+        <div className="relative z-10 bg-gradient-to-br from-sky-50/95 via-white to-blue-50/75 rounded-t-[28px] sm:rounded-t-[40px] shadow-[0_-20px_50px_rgba(15,23,42,0.22)] overflow-hidden">
+          <OrthoBoneBackground variant="blogs" />
+          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-10 snap-start">
 
             {/* Clean, tight feed header */}
             <div className="flex items-baseline justify-between pb-3 sm:pb-4">
@@ -474,7 +476,7 @@ export const BlogsPage = ({ onBookClick }) => {
         </div>
       )}
 
-      <div className="relative z-20">
+      <div className="relative z-20 snap-end">
         <Footer isShutter={false} onBookClick={onBookClick} />
       </div>
     </div>

@@ -21,7 +21,8 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 58px;
     font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, sans-serif;
     color: var(--navy);
     -webkit-text-size-adjust: 100%;
@@ -29,6 +30,18 @@
     -moz-osx-font-smoothing: grayscale;
     scrollbar-width: none !important;
     -ms-overflow-style: none !important;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 72px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html.snap-mandatory-desktop {
+      scroll-snap-type: y mandatory;
+    }
   }
 
   body {
