@@ -99,8 +99,8 @@ export const ContactPage = () => {
           </h1>
           <p className="text-xs sm:text-sm lg:text-base text-slate-950 font-bold leading-relaxed max-w-2xl mx-auto">
             {t(
-              'Priority hospital desk • Vikas Nagar, Bargadawa, Gorakhpur. Reach our surgical & orthopaedic team directly.',
-              'प्राथमिकता अस्पताल डेस्क • विकास नगर, बरगदवा, गोरखपुर। हमारी सर्जिकल और ऑर्थोपेडिक टीम से सीधे संपर्क करें।'
+              'Priority hospital desk • Vistar Colony, Gorakhpur, Uttar Pradesh 273007. Reach our surgical & orthopaedic team directly.',
+              'प्राथमिकता अस्पताल डेस्क • विस्तार कॉलोनी, गोरखपुर, उत्तर प्रदेश 273007। हमारी सर्जिकल और ऑर्थोपेडिक टीम से सीधे संपर्क करें।'
             )}
           </p>
         </div>

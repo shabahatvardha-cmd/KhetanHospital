@@ -130,7 +130,7 @@ export const clinicInfo = {
   clinicName: "Khetan Multi Speciality",
   hospitalName: "Khetan Multi Speciality And Medical Research Centre",
   subtitle: "And Medical Research Centre",
-  location: "Vikas Nagar Bargadawa Gorakhpur, Gorakhpur, Uttar Pradesh, 273015",
+  location: "Vistar Colony, Gorakhpur, Uttar Pradesh 273007",
   phone: "+91 96623 65917",
   emergencyPhone: "+91 96623 65917",
   email: "drvatsalkhetan@gmail.com",
@@ -157,7 +157,7 @@ export const treatmentsData = [
 ];
 
 export const outreachLocations = [
-  { city: "Gorakhpur", note: "Primary Hospital - Vikas Nagar, Bargadawa", isMain: true },
+  { city: "Gorakhpur", note: "Primary Hospital - Vistar Colony, Gorakhpur", isMain: true },
   { city: "Deoria", note: "Regular Consultation Outreach" },
   { city: "Basti", note: "Patient Consultation Centre" },
   { city: "Kushinagar", note: "Patient Consultation Outreach" },

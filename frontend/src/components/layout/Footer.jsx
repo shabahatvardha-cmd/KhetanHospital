@@ -120,7 +120,7 @@ export const Footer = forwardRef(({ onBookClick, isShutter = false, shutterDirec
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
-                <span>Vikas Nagar, Bargadawa, Gorakhpur, UP 273015</span>
+                <span>Vistar Colony, Gorakhpur, Uttar Pradesh 273007</span>
               </div>
               <div className="flex items-start gap-2">
                 <Clock className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />

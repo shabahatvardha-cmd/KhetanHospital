@@ -26,10 +26,10 @@ clinicRouter.get('/details', (req, res) => {
       },
       location: {
         clinic: 'Khetan Multi Speciality And Medical Research Centre',
-        address: 'Vikas Nagar, Bargadawa, Gorakhpur, Uttar Pradesh 273015',
+        address: 'Vistar Colony, Gorakhpur, Uttar Pradesh 273007',
         city: 'Gorakhpur',
         state: 'Uttar Pradesh',
-        pincode: '273015',
+        pincode: '273007',
       },
     },
   });

@@ -10,7 +10,7 @@ export const clinicInfo = {
   phone: "9662365917",
   phoneFormatted: "+91 96623 65917",
   email: "drvatsalkhetan@gmail.com",
-  address: "Vikas Nagar Bargadawa Gorakhpur, Gorakhpur, Uttar Pradesh, 273015",
+  address: "Vistar Colony, Gorakhpur, Uttar Pradesh 273007",
   stats: {
     experienceYears: "12+",
     kneeReplacements: "1,500+",
@@ -857,7 +857,7 @@ export const allServices = [
       "FRCS Edinburgh & UK NHS specialist trauma training",
       "Comprehensive digital imaging and modular surgical instrumentation",
       "Over 10,000 successful orthopaedic surgical cases managed",
-      "Round-the-clock emergency hospital admission in Vikas Nagar, Bargadawa, Gorakhpur"
+      "Round-the-clock emergency hospital admission in Vistar Colony, Gorakhpur"
     ],
     recovery: "Tailored to fracture pattern. Stable fixation enables early bedside physiotherapy within 24-48 hours to preserve muscle tone."
   }
@@ -874,7 +874,7 @@ export const allLocations = [
     city: "Gorakhpur",
     isMain: true,
     title: "Main Surgical Centre — Bargadawa, Gorakhpur",
-    address: "Vikas Nagar Bargadawa Gorakhpur, Gorakhpur, Uttar Pradesh, 273015",
+    address: "Vistar Colony, Gorakhpur, Uttar Pradesh 273007",
     timings: "Monday - Saturday: 9:00 AM - 1:00 PM | 2:00 PM - 8:00 PM",
     phone: "+91 96623 65917",
     servicesAvailable: "Full OPD, Robotic Joint Replacement, Keyhole Arthroscopy, Digital X-Rays, Cashless TPA Desk",

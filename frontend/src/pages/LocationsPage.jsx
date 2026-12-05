@@ -109,7 +109,7 @@ const regionalFaqs = [
   },
   {
     q: 'How do out-of-district patients reach the main hospital in Bargadawa, Gorakhpur?',
-    a: 'Khetan Hospital is centrally situated in Vikas Nagar, Bargadawa on the Gorakhpur–Nepal highway (NH24), easily accessible within 15–20 minutes from Gorakhpur Junction Railway Station and the Interstate Bus Terminal (ISBT).'
+    a: 'Khetan Hospital is situated in Vistar Colony, Gorakhpur (273007), easily accessible within 15–20 minutes from Gorakhpur Junction Railway Station and the Interstate Bus Terminal (ISBT).'
   }
 ];
 
