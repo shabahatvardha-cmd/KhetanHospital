@@ -5,6 +5,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { AppointmentModal } from './components/common/AppointmentModal';
+import { PreviewActivationController } from './components/common/PreviewActivationPopup';
 import { FloatingActions } from './components/common/FloatingActions';
 import { AdminDashboard } from './admin/AdminDashboard';
 
@@ -127,6 +128,9 @@ function AppShell({ onBookClick, isAppointmentModalOpen, setIsAppointmentModalOp
         onClose={() => setIsAppointmentModalOpen(false)}
         initialPhone={prefilledPhone}
       />
+
+      {/* Client Website Preview & Activation Popup (Public Routes Only) */}
+      <PreviewActivationController />
     </div>
   );
 }
